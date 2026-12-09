@@ -84,7 +84,9 @@ export default function BlogsPage() {
                 className="inline-flex items-center gap-2 flex-shrink-0 px-3 py-2 rounded-lg border border-brand-navy/15 text-brand-navy hover:text-brand-amber hover:border-brand-amber/50 transition-colors"
               >
                 <HiRss size={20} />
-                <span className="hidden sm:inline text-sm font-medium">RSS</span>
+                <span className="hidden sm:inline text-sm font-medium">
+                  RSS
+                </span>
               </a>
             </div>
             <p className="text-lg text-brand-navy max-w-2xl">

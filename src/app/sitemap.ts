@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import blogsData from "@/data/blogs.json";
+import { getBlogModifiedDate } from "@/lib/blog-utils";
 
 export const dynamic = "force-static";
 
@@ -8,7 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const blogPages = blogsData.map((blog) => ({
     url: `${baseUrl}/blogs/${blog.slug}`,
-    lastModified: new Date(blog.date),
+    lastModified: new Date(getBlogModifiedDate(blog)),
     changeFrequency: "monthly" as const,
     priority: 0.8,
   }));

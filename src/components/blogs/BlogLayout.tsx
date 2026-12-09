@@ -10,9 +10,11 @@ import {
 } from "react-icons/hi";
 import GiscusComments from "@/components/blogs/GiscusComments";
 import ReadingProgressBar from "@/components/blogs/ReadingProgressBar";
+import TableOfContents, { TocList } from "@/components/blogs/TableOfContents";
 import BlogJsonLd from "@/components/ui/BlogJsonLd";
 import blogsData from "@/data/blogs.json";
-import { getBlogCoverImage } from "@/lib/blog-utils";
+import { getBlogToc } from "@/lib/blog-toc";
+import { getBlogCoverImage, getBlogModifiedDate } from "@/lib/blog-utils";
 
 interface BlogLayoutProps {
   children: React.ReactNode;
@@ -39,6 +41,9 @@ export default function BlogLayout({ children, slug }: BlogLayoutProps) {
   const readingTime = blogData?.readingTime || "5 min read";
   const image = blogData ? getBlogCoverImage(blogData.slug) : undefined;
   const mediumUrl = blogData?.url;
+  const toc = blogData ? getBlogToc(slug) : [];
+  const updatedAt = blogData ? getBlogModifiedDate(blogData) : undefined;
+  const wasUpdated = Boolean(updatedAt && updatedAt !== publishedAt);
 
   return (
     <>
@@ -48,6 +53,7 @@ export default function BlogLayout({ children, slug }: BlogLayoutProps) {
           title={title}
           description={summary || ""}
           date={publishedAt || ""}
+          updated={updatedAt}
           url={`https://hiteshshetty.com/blogs/${slug}`}
           image={`https://hiteshshetty.com${image}`}
           tags={tags}
@@ -82,7 +88,19 @@ export default function BlogLayout({ children, slug }: BlogLayoutProps) {
                 {publishedAt && (
                   <div className="flex items-center gap-2">
                     <HiCalendar size={18} />
-                    <span>{formatDate(publishedAt)}</span>
+                    <span>
+                      <time dateTime={publishedAt}>
+                        {formatDate(publishedAt)}
+                      </time>
+                      {wasUpdated && updatedAt && (
+                        <>
+                          {" · Updated "}
+                          <time dateTime={updatedAt}>
+                            {formatDate(updatedAt)}
+                          </time>
+                        </>
+                      )}
+                    </span>
                   </div>
                 )}
 
@@ -111,55 +129,74 @@ export default function BlogLayout({ children, slug }: BlogLayoutProps) {
           </div>
         </header>
 
-        {image && (
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-            <div className="relative aspect-video rounded-lg overflow-hidden">
-              <Image
-                src={image}
-                alt={title}
-                fill
-                className="object-cover"
-                priority
-                sizes="(max-width: 896px) 100vw, 896px"
-              />
-            </div>
-          </div>
-        )}
-
-        <article
-          className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8"
-          data-reading-content
-        >
-          <div className="prose prose-sm sm:prose-base lg:prose-lg xl:prose-xl prose-code:before:content-none prose-code:after:content-none max-w-none overflow-x-hidden">
-            {children}
-          </div>
-
-          {mediumUrl && (
-            <div className="mt-12 p-4 sm:p-6 bg-brand-navy/5 rounded-lg border border-brand-navy/10">
-              <div className="flex items-center justify-between">
-                <div>
-                  <h3 className="text-lg font-semibold text-brand-navy mb-2">
-                    Also available on Medium
-                  </h3>
-                  <p className="text-brand-navy text-sm">
-                    This article is also published on Medium for interaction and
-                    feedback.
-                  </p>
+        <div className="max-w-4xl xl:max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 xl:grid xl:grid-cols-[minmax(0,1fr)_15rem] xl:gap-12">
+          <div className="min-w-0">
+            {image && (
+              <div className="py-8">
+                <div className="relative aspect-video rounded-lg overflow-hidden">
+                  <Image
+                    src={image}
+                    alt={title}
+                    fill
+                    className="object-cover"
+                    priority
+                    sizes="(max-width: 896px) 100vw, 896px"
+                  />
                 </div>
-                <a
-                  href={mediumUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2 bg-brand-navy text-brand-beige font-medium rounded-lg hover:bg-brand-navy/90 transition-colors sm:text-base text-xs"
-                >
-                  <span className="hidden sm:block">Read on Medium</span>
-                  <span className="block sm:hidden">Medium</span>
-                  <HiExternalLink size={16} />
-                </a>
               </div>
-            </div>
+            )}
+
+            <article className="py-8" data-reading-content>
+              {toc.length > 0 && (
+                <details className="xl:hidden mb-8 rounded-lg border border-brand-navy/10 bg-white/60 p-4">
+                  <summary className="cursor-pointer font-semibold text-brand-navy">
+                    On this page
+                  </summary>
+                  <div className="mt-4 text-sm">
+                    <TocList items={toc} />
+                  </div>
+                </details>
+              )}
+              <div className="prose prose-sm sm:prose-base lg:prose-lg xl:prose-xl prose-code:before:content-none prose-code:after:content-none max-w-none overflow-x-hidden">
+                {children}
+              </div>
+
+              {mediumUrl && (
+                <div className="mt-12 p-4 sm:p-6 bg-brand-navy/5 rounded-lg border border-brand-navy/10">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <h3 className="text-lg font-semibold text-brand-navy mb-2">
+                        Also available on Medium
+                      </h3>
+                      <p className="text-brand-navy text-sm">
+                        This article is also published on Medium for interaction
+                        and feedback.
+                      </p>
+                    </div>
+                    <a
+                      href={mediumUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-4 py-2 bg-brand-navy text-brand-beige font-medium rounded-lg hover:bg-brand-navy/90 transition-colors sm:text-base text-xs"
+                    >
+                      <span className="hidden sm:block">Read on Medium</span>
+                      <span className="block sm:hidden">Medium</span>
+                      <HiExternalLink size={16} />
+                    </a>
+                  </div>
+                </div>
+              )}
+            </article>
+          </div>
+
+          {toc.length > 0 && (
+            <aside className="hidden xl:block">
+              <div className="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto py-8">
+                <TableOfContents items={toc} />
+              </div>
+            </aside>
           )}
-        </article>
+        </div>
 
         <GiscusComments />
 
@@ -196,7 +233,7 @@ export default function BlogLayout({ children, slug }: BlogLayoutProps) {
                     <div className="flex items-center gap-4 text-sm text-brand-steel mt-auto">
                       <span>{formatDate(blog.date)}</span>
                       <span>•</span>
-                      <span>5 min read</span>
+                      <span>{blog.readingTime}</span>
                     </div>
                   </Link>
                 ))}

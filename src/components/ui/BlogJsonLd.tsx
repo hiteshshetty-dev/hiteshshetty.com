@@ -9,6 +9,8 @@ interface BlogJsonLdProps {
   title: string;
   description: string;
   date: string;
+  /** Last meaningful update (YYYY-MM-DD); defaults to `date`. */
+  updated?: string;
   url: string;
   image: string;
   tags: string[];
@@ -19,6 +21,7 @@ export default function BlogJsonLd({
   title,
   description,
   date,
+  updated,
   url,
   image,
   tags,
@@ -38,7 +41,7 @@ export default function BlogJsonLd({
           height: 788,
         },
         datePublished: new Date(date).toISOString(),
-        dateModified: new Date(date).toISOString(),
+        dateModified: new Date(updated ?? date).toISOString(),
         author: generatePersonSchema(),
         publisher: generateOrganizationSchema(),
         mainEntityOfPage: {

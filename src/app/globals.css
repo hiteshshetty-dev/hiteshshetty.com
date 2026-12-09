@@ -97,6 +97,12 @@ h6 {
   margin-left: -30px;
 }
 
+/* Keep headings clear of the sticky site header when jumping to them
+   from the table of contents. */
+.prose :where(h2, h3)[id] {
+  scroll-margin-top: 6rem;
+}
+
 /* Honour the OS "reduce motion" setting: show content in its final state
    and stop the endless footer marquee. */
 @media (prefers-reduced-motion: reduce) {

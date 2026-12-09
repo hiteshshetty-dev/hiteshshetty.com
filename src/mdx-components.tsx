@@ -1,5 +1,7 @@
 import type { MDXComponents } from "mdx/types";
 import Image, { type ImageProps } from "next/image";
+import Callout from "@/components/blogs/Callout";
+import CodeBlock from "@/components/blogs/CodeBlock";
 
 function DotSeparator(props: React.HTMLAttributes<HTMLHRElement>) {
   return (
@@ -32,10 +34,9 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
         {...props}
       />
     ),
-    pre: (props) => (
-      <pre className="rounded-lg p-4 overflow-x-auto my-6" {...props} />
-    ),
+    pre: (props) => <CodeBlock {...props} />,
     hr: (props) => <DotSeparator {...props} />,
+    Callout,
     ...components,
   };
 }

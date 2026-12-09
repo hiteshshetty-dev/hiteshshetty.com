@@ -29,6 +29,11 @@
         "format": "date",
         "description": "Publication date in YYYY-MM-DD format"
       },
+      "updated": {
+        "type": "string",
+        "format": "date",
+        "description": "Optional date of the last meaningful update, in YYYY-MM-DD format"
+      },
       "readingTime": {
         "type": "string",
         "description": "Estimated reading time",
