@@ -13,5 +13,5 @@ export function getBlogCoverImage(slug: string): string {
  * @returns The Open Graph image path
  */
 export function getBlogOgImage(slug: string): string {
-  return `/images/blogs/${slug}/og-image.webp`;
+  return `/images/blogs/${slug}/og-image.jpg`;
 }

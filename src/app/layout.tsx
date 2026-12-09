@@ -103,7 +103,7 @@ export const metadata: Metadata = {
     description: profileData.description,
     images: [
       {
-        url: "/images/og-image.webp",
+        url: "/images/og-image.jpg",
         width: 1200,
         height: 630,
         alt: "Hitesh Shetty - Senior Software Engineer Portfolio",
@@ -114,7 +114,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: title,
     description: profileData.description,
-    images: ["/images/og-image.webp"],
+    images: ["/images/og-image.jpg"],
     creator: "@hiteshshettydev",
     site: "@hiteshshettydev",
   },

@@ -91,9 +91,25 @@ h6 {
   will-change: transform, margin-left;
 }
 
-.marquee-section:hover .marquee-content {
+.marquee-section:hover .marquee-content,
+.marquee-section:focus-within .marquee-content {
   animation-play-state: paused;
   margin-left: -30px;
+}
+
+/* Honour the OS "reduce motion" setting: show content in its final state
+   and stop the endless footer marquee. */
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in-up {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .marquee-content {
+    animation: none;
+    transition: none;
+  }
 }
 
 /* biome-ignore-start lint/correctness/noUnknownFunction: Tailwind theme Prose theme customization */
