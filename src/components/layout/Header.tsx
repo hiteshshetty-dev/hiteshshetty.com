@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { FaLinkedin } from "react-icons/fa";
 import { HiMenu, HiX } from "react-icons/hi";
-import { SiLinkedin } from "react-icons/si";
 import LogoMarkInverted from "@/components/layout/LogoMarkInverted";
 import profileData from "@/data/profile.json";
 
@@ -68,7 +68,7 @@ export default function Header() {
               data-testid="header-lets-talk-link"
               data-umami-event="Let's Talk"
             >
-              <SiLinkedin size={20} aria-hidden className="shrink-0" />
+              <FaLinkedin size={20} aria-hidden className="shrink-0" />
               Let's Talk
             </a>
 
@@ -109,7 +109,7 @@ export default function Header() {
                 data-testid="header-mobile-lets-talk-link"
                 data-umami-event="Let's Talk"
               >
-                <SiLinkedin size={20} aria-hidden className="shrink-0" />
+                <FaLinkedin size={20} aria-hidden className="shrink-0" />
                 Let's Talk
               </a>
             </div>

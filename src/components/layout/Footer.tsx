@@ -1,6 +1,7 @@
 import Image from "next/image";
+import { FaLinkedin } from "react-icons/fa";
 import { HiMail } from "react-icons/hi";
-import { SiGithub, SiLinkedin } from "react-icons/si";
+import { SiGithub } from "react-icons/si";
 import profileData from "@/data/profile.json";
 
 export default function Footer() {
@@ -56,7 +57,7 @@ export default function Footer() {
                 className="text-brand-beige/70 hover:text-brand-amber transition-colors p-1.5 rounded-full hover:bg-brand-steel/20"
                 aria-label="LinkedIn"
               >
-                <SiLinkedin size={18} />
+                <FaLinkedin size={18} />
               </a>
             </div>
           </div>

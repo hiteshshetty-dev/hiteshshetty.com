@@ -1,6 +1,7 @@
 import Image from "next/image";
+import { FaCodepen, FaLinkedin } from "react-icons/fa";
 import { HiEye, HiMail } from "react-icons/hi";
-import { SiCodepen, SiGithub, SiLeetcode, SiLinkedin } from "react-icons/si";
+import { SiGithub, SiLeetcode } from "react-icons/si";
 import profileData from "@/data/profile.json";
 
 export default function Hero() {
@@ -33,7 +34,7 @@ export default function Hero() {
                 data-umami-event="Let's Talk"
                 data-testid="hero-lets-talk-link"
               >
-                <SiLinkedin size={20} />
+                <FaLinkedin size={20} />
                 Let's Talk
               </a>
               <a
@@ -76,7 +77,7 @@ export default function Hero() {
                 aria-label="Codepen"
                 data-testid="hero-codepen-link"
               >
-                <SiCodepen size={24} />
+                <FaCodepen size={24} />
               </a>
               <a
                 href={profileData.leetcode}

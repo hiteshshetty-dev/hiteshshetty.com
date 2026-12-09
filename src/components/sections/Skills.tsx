@@ -1,8 +1,8 @@
 import type { IconType } from "react-icons";
+import { FaAws } from "react-icons/fa";
 import { GrTest } from "react-icons/gr";
 import {
-  SiAmazon,
-  SiCss3,
+  SiCss,
   SiDocker,
   SiExpress,
   SiFigma,
@@ -33,7 +33,7 @@ const iconMap: Record<string, IconType> = {
   typescript: SiTypescript,
   javascript: SiJavascript,
   html5: SiHtml5,
-  css3: SiCss3,
+  css3: SiCss,
   nextjs: SiNextdotjs,
   redux: SiRedux,
   tailwindcss: SiTailwindcss,
@@ -45,7 +45,7 @@ const iconMap: Record<string, IconType> = {
   postgresql: SiPostgresql,
   docker: SiDocker,
   kubernetes: SiKubernetes,
-  aws: SiAmazon,
+  aws: FaAws,
   redis: SiRedis,
   git: SiGit,
   github: SiGithub,
