@@ -2,6 +2,7 @@
 
 import { type ComponentPropsWithoutRef, useRef, useState } from "react";
 import { HiCheck, HiClipboardCopy } from "react-icons/hi";
+import { playSound } from "@/lib/sound";
 
 /**
  * Code block for MDX posts: the highlighted <pre> from rehype-pretty-code,
@@ -19,6 +20,7 @@ export default function CodeBlock({
     try {
       await navigator.clipboard.writeText(text.replace(/\n$/, ""));
       setCopied(true);
+      playSound("pop");
       window.setTimeout(() => setCopied(false), 2000);
     } catch {
       // Clipboard can be blocked (permissions, insecure context); leave the button as is.

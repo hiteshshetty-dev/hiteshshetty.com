@@ -6,7 +6,9 @@ import { useState } from "react";
 import { FaLinkedin } from "react-icons/fa";
 import { HiMenu, HiX } from "react-icons/hi";
 import LogoMarkInverted from "@/components/layout/LogoMarkInverted";
+import SoundToggle from "@/components/layout/SoundToggle";
 import profileData from "@/data/profile.json";
+import { playSound } from "@/lib/sound";
 
 const navLinks = [
   { href: "/", label: "Home" },
@@ -59,7 +61,9 @@ export default function Header() {
             </div>
           </div>
 
-          <div className="flex items-center space-x-4">
+          <div className="flex items-center space-x-2 md:space-x-4">
+            <SoundToggle />
+
             <a
               href={profileData.linkedin}
               target="_blank"
@@ -74,7 +78,10 @@ export default function Header() {
 
             <button
               type="button"
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              onClick={() => {
+                playSound("click");
+                setIsMenuOpen(!isMenuOpen);
+              }}
               className="md:hidden text-brand-beige p-2 rounded-lg hover:bg-brand-steel/20 transition-colors"
               aria-label="Toggle menu"
             >
