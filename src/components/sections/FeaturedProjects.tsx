@@ -53,6 +53,7 @@ export default function FeaturedProjects() {
             href="/projects"
             className="inline-flex items-center gap-2 px-8 py-3 bg-brand-navy text-brand-beige font-medium rounded-lg hover:bg-brand-navy/90 transition-colors shadow-lg group"
             data-testid="featured-projects-view-all-link"
+            data-hover-sound="thup"
           >
             View All Projects
             <HiArrowRight

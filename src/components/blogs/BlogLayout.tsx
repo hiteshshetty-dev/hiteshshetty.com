@@ -208,6 +208,7 @@ export default function BlogLayout({ children, slug }: BlogLayoutProps) {
               </h2>
               <Link
                 href="/blogs"
+                data-hover-sound="thup"
                 className="inline-flex items-center gap-2 px-4 py-2 bg-brand-amber text-brand-charcoal font-medium rounded-lg hover:bg-brand-amber/90 transition-colors"
               >
                 View All Blogs

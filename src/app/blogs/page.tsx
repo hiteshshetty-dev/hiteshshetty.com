@@ -148,7 +148,10 @@ export default function BlogsPage() {
                       ))}
                     </div>
 
-                    <div className="flex items-center gap-2 text-brand-steel font-medium">
+                    <div
+                      className="flex items-center gap-2 text-brand-steel font-medium self-start"
+                      data-hover-sound="rise"
+                    >
                       <span>Read Article</span>
                       <HiExternalLink
                         className="group-hover:translate-x-1 transition-transform [will-change:transform]"

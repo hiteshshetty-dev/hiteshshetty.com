@@ -1,12 +1,19 @@
 /**
  * Small UI sounds, synthesized with the Web Audio API (no audio files to
- * download). Sounds only play in response to a click, and the visitor can
- * turn them off with the header toggle; the choice is saved in localStorage.
+ * download). Most sounds play in response to a click; a few quieter ones play
+ * on mouse hover (see HoverSounds). The visitor can turn all of them off with
+ * the header toggle; the choice is saved in localStorage.
  *
  * Client-only: import from "use client" components.
  */
 
-export type SoundName = "click" | "pop" | "toggleOn" | "toggleOff";
+export type SoundName =
+  | "click"
+  | "pop"
+  | "toggleOn"
+  | "toggleOff"
+  | "rise"
+  | "thup";
 
 const STORAGE_KEY = "hs-sound-enabled";
 const MASTER_VOLUME = 0.25;
@@ -16,7 +23,11 @@ const MIN_REPEAT_MS = 100;
 const PITCH_VARIATION = 0.05;
 const VOLUME_VARIATION = 0.1;
 
+/** Suspend the audio context after this long without a sound, to free audio resources. */
+const IDLE_SUSPEND_MS = 30_000;
+
 const lastPlayedAt = new Map<SoundName, number>();
+let idleTimer: ReturnType<typeof setTimeout> | undefined;
 
 let enabled: boolean | null = null;
 const listeners = new Set<() => void>();
@@ -62,6 +73,13 @@ function getAudioContext(): AudioContext | null {
   }
   audioContext ??= new AudioContext();
   if (audioContext.state === "suspended") void audioContext.resume();
+
+  clearTimeout(idleTimer);
+  const ctx = audioContext;
+  idleTimer = setTimeout(() => {
+    if (ctx.state === "running") void ctx.suspend();
+  }, IDLE_SUSPEND_MS);
+
   return audioContext;
 }
 
@@ -127,6 +145,14 @@ const SOUNDS: Record<SoundName, Tone[]> = {
     { from: 660, duration: 0.08, volume: 0.4 },
     { from: 990, start: 0.07, duration: 0.11, volume: 0.4 },
   ],
+  // Hover: three quick rising blips, for "Read Article" links. Quieter than clicks.
+  rise: [
+    { from: 900, duration: 0.03, volume: 0.15 },
+    { from: 1100, start: 0.045, duration: 0.03, volume: 0.15 },
+    { from: 1350, start: 0.09, duration: 0.035, volume: 0.15 },
+  ],
+  // Hover: a soft, low "thup", for the "View all" buttons.
+  thup: [{ from: 950, to: 600, duration: 0.06, volume: 0.22 }],
   // Two falling notes when sound is switched off.
   toggleOff: [
     { from: 990, duration: 0.08, volume: 0.4 },

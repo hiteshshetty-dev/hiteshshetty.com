@@ -5,6 +5,7 @@ import Analytics from "@/components/Analytics/Analytics";
 import ImageErrorTrackerClient from "@/components/Analytics/ImageErrorTrackerClient";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
+import HoverSounds from "@/components/layout/HoverSounds";
 import Marquee from "@/components/layout/Marquee";
 import profileData from "@/data/profile.json";
 
@@ -144,6 +145,7 @@ export default function RootLayout({
         <Footer />
         <Analytics />
         <ImageErrorTrackerClient />
+        <HoverSounds />
       </body>
     </html>
   );
