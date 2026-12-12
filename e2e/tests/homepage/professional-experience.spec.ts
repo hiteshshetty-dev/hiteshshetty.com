@@ -37,8 +37,8 @@ test.describe("Homepage - Professional Experience Section", () => {
     await page.waitForTimeout(500);
     
     // Check for additional roles
-    await expect(page.getByRole("heading", { name: "Software Engineer 2", level: 4, exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Software Engineer II", level: 4, exact: true })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Associate Software Engineer", level: 4 })).toBeVisible();
-    await expect(page.getByRole("heading", { name: "Fullstack Consultant", level: 4 })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Full-Stack Consultant", level: 4 })).toBeVisible();
   });
 });

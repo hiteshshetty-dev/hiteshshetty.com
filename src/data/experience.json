@@ -6,40 +6,40 @@
     "roles": [
       {
         "uuid": "senior-software-engineer-2",
-        "title": "Senior Software Engineer 2",
+        "title": "Senior Software Engineer II",
         "period": "Feb 2024 – Present",
         "achievements": [
-          "Manage 5 direct reports across Live Preview, Visual Editor, Timeline and Auto Draft: monthly 1:1s, goal setting, sprint and epic ownership, and release sign-off.",
-          "Designed and built an AI-agent delivery workflow on Claude Code for an 11-engineer group: agents for planning, architecture, coding, code review, QA and SRE take a feature from requirements to release-ready, with a person approving every stage. First feature went from request to deploy-ready in 3.2 days (6.5 hours of agent time); 5 features and 150+ tickets have run through it since.",
-          "Cut end-to-end regression time from about 80 minutes to 6–12 minutes (about 88% faster) by splitting a 670-test Playwright suite into 11 parallel groups, rolled out to 4 staging and 10 production pipelines.",
-          "Reduced Preview API latency by caching access-control checks and batching reads: auth service p95 fell 54% (154 ms to 71 ms), response p95 fell 22%, and auth calls per request dropped 36%. Added p95 latency alerts across 7 clusters.",
-          "Led security remediation across 9 repositories: 138 merged fixes, cutting the open backlog from 95 to 2 in three weeks.",
-          "Led architecture of the Visual Editing Platform with a team of 5: micro-frontends with Module Federation, iframe sandboxing with postMessage for live inline editing, and lossless partial-data patching. React Query caching removed 20% of redundant API calls."
+          "Manage 5 direct reports across Live Preview, Visual Builder, Timeline and Auto Draft: monthly 1:1s, goal setting, sprint and epic ownership, and release sign-off.",
+          "Designed and built an AI-agent delivery workflow on Claude Code for an 11-engineer group: planning, architecture, coding, code review, QA and SRE agents take a feature from requirements to release-ready, with human approval at every stage. The first feature reached release-ready in 3.2 days (6.5 hours of agent time); 5 features and 150+ tickets have run through it since.",
+          "Cut end-to-end regression time from about 80 minutes to 6–12 minutes (about 88% faster) by splitting a 670-test Playwright suite into 11 parallel groups. Rolled out to 4 staging and 10 production pipelines.",
+          "Reduced Preview API latency by caching access-control checks and batching reads: auth service p95 fell 54% (154 ms to 71 ms), API response p95 fell 22%, and auth calls per request dropped 36%. Added p95 latency alerts across 7 clusters.",
+          "Cut the open security backlog from 95 issues to 2 in 3 weeks (138 merged fixes across 9 repositories).",
+          "Led the architecture of Visual Builder with a team of 5: micro-frontends with Module Federation, iframe sandboxing with postMessage for live inline editing, and partial-data patching. Cut API calls by 20% by deduplicating fetches with React Query."
         ]
       },
       {
         "uuid": "senior-software-engineer-1",
-        "title": "Senior Software Engineer 1",
+        "title": "Senior Software Engineer I",
         "period": "Feb 2023 – Feb 2024",
         "achievements": [
           "Co-led the first AI writing assistant in the CMS editor (OpenAI API): generate, rewrite and translate content in place, through a NestJS proxy that keeps API keys server-side and streams responses. Editor productivity rose about 20%.",
-          "Rebuilt the Preview Service API layer in NestJS: 30+ REST endpoints and 8+ GraphQL resolvers with schema introspection and query planning.",
-          "Added gRPC services and OPA policies for preview access control, bringing preview to more content workflows; feature adoption rose 25%."
+          "Rebuilt the Preview API layer in NestJS: 30+ REST endpoints and 8+ GraphQL resolvers with introspection and query planning.",
+          "Added gRPC services and OPA policies for preview access control; feature adoption rose 25%."
         ]
       },
       {
         "uuid": "software-engineer-2",
-        "title": "Software Engineer 2",
+        "title": "Software Engineer II",
         "period": "Feb 2022 – Feb 2023",
         "achievements": [
           "Cut API response times by 61% for medium and 94% for large content by restructuring the APIs around copy-on-write.",
-          "Designed and built comments in the rich text editor, backend and UI: comment, reply and resolve in real time."
+          "Designed and built real-time comments (add, reply, resolve) for the rich text editor, across backend and UI."
         ]
       },
       {
         "uuid": "associate-software-engineer",
         "title": "Associate Software Engineer",
-        "period": "July 2021 – Feb 2022",
+        "period": "Jul 2021 – Feb 2022",
         "achievements": [
           "Built the storage backend for the JSON rich text editor: block-level diffs, versioning, indexes tuned for large documents, transactions for correctness, and background jobs for heavy operations.",
           "Wrote open-source libraries that convert rich text between JSON and HTML (20k+ weekly npm downloads)."
@@ -47,11 +47,11 @@
       },
       {
         "uuid": "fullstack-consultant",
-        "title": "Fullstack Consultant",
-        "period": "Aug 2020 – July 2021",
+        "title": "Full-Stack Consultant",
+        "period": "Aug 2020 – Jul 2021",
         "achievements": [
-          "Built a JSON-based rich text editor with drag-and-drop, tables, and paste from Google Docs and Word; rendering work made large documents about 40% faster.",
-          "Shipped editor components used across core CMS products by 1,000+ concurrent users a day, with HTML and Markdown variants built on the same core."
+          "Built a JSON-based rich text editor with drag-and-drop, tables and paste from Google Docs and Word; optimized rendering so large documents render about 40% faster.",
+          "Shipped editor components used across core CMS products by 1,000+ concurrent users, with HTML and Markdown variants built on the same core."
         ]
       }
     ]
