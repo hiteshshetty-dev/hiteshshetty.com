@@ -9,11 +9,12 @@
         "title": "Senior Software Engineer 2",
         "period": "Feb 2024 – Present",
         "achievements": [
-          "Led architecture and end-to-end development of the flagship Visual Editing Platform with a team of 5 engineers, driving system design, cross-team collaboration, and delivery timelines.",
-          "Implemented a modular micro-frontend architecture using Module Federation and a lossless partial-data patching system, enabling secure real-time inline editing via iframe sandboxing and postMessage communication. Reduced redundant calls by 20% using React Query.",
-          "Established a comprehensive testing framework using React Testing Library and Playwright, integrating Slack alerts, reducing regression issues by 15% and increasing release throughput by 20%.",
-          "Architected an automated Starter App deployment pipeline using AWS API Gateway, SQS with DLQ handling, Lambda, and ECR. The system forks repositories, deploys website using Contentstack Launch for stakeholder testing with email notifications.",
-          "Co-led integration of Lytics CDP within Contentstack, delivering advanced visual dashboards using Highcharts and D3.js to provide actionable audience insights, enhancing the DXP customer experience and enabling data-driven decisions."
+          "Manage 5 direct reports across Live Preview, Visual Editor, Timeline and Auto Draft: monthly 1:1s, goal setting, sprint and epic ownership, and release sign-off.",
+          "Designed and built an AI-agent delivery workflow on Claude Code for an 11-engineer group: 6 agents take a feature from requirements to a reviewed pull request, with a person approving every stage. First feature went from request to deploy-ready in 3.2 days (6.5 hours of agent time); 5 features and 150+ tickets have run through it since.",
+          "Cut end-to-end regression time from about 80 minutes to 6–12 minutes (about 88% faster) by splitting a 670-test Playwright suite into 11 parallel groups, rolled out to 4 staging and 10 production pipelines.",
+          "Reduced Preview API latency by caching access-control checks and batching reads: auth service p95 fell 54% (154 ms to 71 ms), response p95 fell 22%, and auth calls per request dropped 36%. Added p95 latency alerts across 7 clusters.",
+          "Led security remediation across 9 repositories: 138 merged fixes, cutting the open backlog from 95 to 2 in three weeks.",
+          "Led architecture of the Visual Editing Platform with a team of 5: micro-frontends with Module Federation, iframe sandboxing with postMessage for live inline editing, and lossless partial-data patching. React Query caching removed 20% of redundant API calls."
         ]
       },
       {
@@ -21,9 +22,9 @@
         "title": "Senior Software Engineer 1",
         "period": "Feb 2023 – Feb 2024",
         "achievements": [
-          "Co-led the first AI integration within the CMS, leveraging OpenAI APIs to enable on-demand content generation, rewriting, and translation directly within the editor, boosting editor productivity by 20% through contextual, AI-driven suggestions.",
-          "Modernized the Preview Service architecture by introducing dedicated REST and GraphQL APIs in NestJS (30+ endpoints, 8+ resolvers) with schema introspection and optimized query planning for scalable data fetching.",
-          "Integrated gRPC-based microservices and OPA policies for access control, expanding preview support across multiple content workflows and boosting feature adoption by 25%."
+          "Co-led the first AI writing assistant in the CMS editor (OpenAI API): generate, rewrite and translate content in place, through a NestJS proxy that keeps API keys server-side and streams responses. Editor productivity rose about 20%.",
+          "Rebuilt the Preview Service API layer in NestJS: 30+ REST endpoints and 8+ GraphQL resolvers with schema introspection and query planning.",
+          "Added gRPC services and OPA policies for preview access control, bringing preview to more content workflows; feature adoption rose 25%."
         ]
       },
       {
@@ -31,8 +32,8 @@
         "title": "Software Engineer 2",
         "period": "Feb 2022 – Feb 2023",
         "achievements": [
-          "Reduced medium-content and large-content response times by 61% and 94%, respectively, by applying a Copy-on-Write (CoW) strategy and restructuring APIs.",
-          "Architected and delivered commenting support in RTE, designing backend APIs and UI workflows, enabling users to comment, reply, and resolve feedback in real-time."
+          "Cut API response times by 61% for medium and 94% for large content by restructuring the APIs around copy-on-write.",
+          "Designed and built comments in the rich text editor, backend and UI: comment, reply and resolve in real time."
         ]
       },
       {
@@ -40,9 +41,8 @@
         "title": "Associate Software Engineer",
         "period": "July 2021 – Feb 2022",
         "achievements": [
-          "Built the backend architecture for a JSON-based Rich Text Editor, with block-structured diff storage, versioning, and tuned indexing to support scalable document editing. Applied transactions for correctness and offloaded heavy operations to background jobs with eventual consistency, ensuring reliable performance on large documents.",
-          "Authored open-source libraries enabling seamless conversion between JSON and HTML RTE formats, with 20k+ weekly downloads.",
-          "Built a lightweight image editing app with advanced features (crop, rotate, focal point selection), improving content customization in the CMS."
+          "Built the storage backend for the JSON rich text editor: block-level diffs, versioning, indexes tuned for large documents, transactions for correctness, and background jobs for heavy operations.",
+          "Wrote open-source libraries that convert rich text between JSON and HTML (20k+ weekly npm downloads)."
         ]
       },
       {
@@ -50,9 +50,8 @@
         "title": "Fullstack Consultant",
         "period": "Aug 2020 – July 2021",
         "achievements": [
-          "Designed and developed a JSON-based Rich Text Editor (RTE) with advanced features such as drag-and-drop, table support, and seamless copy-paste from Google Docs, Microsoft Word, and other sources. Optimized rendering to handle large documents with minimal latency, improving editor performance by ~40%.",
-          "Created reusable higher-order components (HOCs) to extend the JSON RTE into HTML and Markdown variants, enabling flexible integration across multiple workflows.",
-          "Delivered editor components widely adopted in core CMS products, supporting 1,000+ concurrent users daily with high reliability."
+          "Built a JSON-based rich text editor with drag-and-drop, tables, and paste from Google Docs and Word; rendering work made large documents about 40% faster.",
+          "Shipped editor components used across core CMS products by 1,000+ concurrent users a day, with HTML and Markdown variants built on the same core."
         ]
       }
     ]

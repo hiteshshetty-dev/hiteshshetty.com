@@ -1,18 +1,23 @@
 import type { IconType } from "react-icons";
 import { FaAws } from "react-icons/fa";
 import { GrTest } from "react-icons/gr";
+import { HiChip } from "react-icons/hi";
 import {
+  SiAnthropic,
+  SiClaude,
   SiCss,
   SiDocker,
   SiExpress,
   SiFigma,
   SiGit,
   SiGithub,
+  SiGithubactions,
   SiGraphql,
   SiHtml5,
   SiJavascript,
   SiJest,
   SiKubernetes,
+  SiModelcontextprotocol,
   SiMongodb,
   SiNestjs,
   SiNextdotjs,
@@ -54,6 +59,11 @@ const iconMap: Record<string, IconType> = {
   "react-testing-library": SiTestinglibrary,
   playwright: GrTest,
   "react-query": SiReactquery,
+  claude: SiClaude,
+  anthropic: SiAnthropic,
+  mcp: SiModelcontextprotocol,
+  "ai-agents": HiChip,
+  "github-actions": SiGithubactions,
 };
 
 export default function Skills() {
