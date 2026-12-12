@@ -56,7 +56,7 @@ test.describe("Homepage - Open Source Contributions Section", () => {
     const stylexCard = page.getByTestId("open-source-card-stylex");
     const stars = stylexCard.getByTestId("open-source-stars-stylex");
     await expect(stars).toBeVisible();
-    await expect(stars).toContainText("8k+");
+    await expect(stars).toContainText("10k+");
   });
 
   test("should have correct link for Stylex", async ({ page }) => {

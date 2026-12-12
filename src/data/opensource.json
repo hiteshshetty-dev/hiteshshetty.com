@@ -12,7 +12,7 @@
     "name": "Stylex",
     "icon": "/icons/meta-logomark.svg",
     "description": "Contributed enhancements and fixes to Meta's CSS-in-JS styling library",
-    "stars": "8k+",
+    "stars": "10k+",
     "url": "https://github.com/facebook/stylex/pulls?q=is%3Apr+author%3Ahiteshshetty-dev",
     "contributions": "Bug fixes and enhancements"
   },
@@ -22,7 +22,8 @@
     "description": "Open-source package for reliable offline/online detection in browsers",
     "stars": "",
     "url": "https://github.com/hiteshshetty-dev/offline-detector",
-    "contributions": "Author & Maintainer"
+    "contributions": "Author & Maintainer",
+    "weeklyDownloads": "500+"
   },
   {
     "uuid": "contentstack-live-preview-utils",
@@ -30,7 +31,7 @@
     "description": "Open-source package for real-time content preview and visual editing, connecting Contentstack with websites for live updates",
     "icon": "/icons/contentstack-logomark.svg",
     "stars": "",
-    "weeklyDownloads": "27k+",
+    "weeklyDownloads": "35k+",
     "url": "https://github.com/contentstack/live-preview-sdk",
     "contributions": "Maintainer",
     "professional": true
@@ -41,7 +42,7 @@
     "description": "Open-source npm package for converting JSON Rich Text Editor content between JSON and HTML formats, enabling seamless data transformation",
     "icon": "/icons/contentstack-logomark.svg",
     "stars": "",
-    "weeklyDownloads": "23k+",
+    "weeklyDownloads": "20k+",
     "url": "https://github.com/contentstack/json-rte-serializer",
     "contributions": "Author",
     "professional": true

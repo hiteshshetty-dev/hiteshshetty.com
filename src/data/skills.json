@@ -112,6 +112,10 @@
           "icon": "claude"
         },
         {
+          "name": "Claude Managed Agents",
+          "icon": "anthropic"
+        },
+        {
           "name": "Claude API",
           "icon": "anthropic"
         },
