@@ -10,7 +10,7 @@
         "period": "Feb 2024 – Present",
         "achievements": [
           "Manage 5 direct reports across Live Preview, Visual Editor, Timeline and Auto Draft: monthly 1:1s, goal setting, sprint and epic ownership, and release sign-off.",
-          "Designed and built an AI-agent delivery workflow on Claude Code for an 11-engineer group: 6 agents take a feature from requirements to a reviewed pull request, with a person approving every stage. First feature went from request to deploy-ready in 3.2 days (6.5 hours of agent time); 5 features and 150+ tickets have run through it since.",
+          "Designed and built an AI-agent delivery workflow on Claude Code for an 11-engineer group: agents for planning, architecture, coding, code review, QA and SRE take a feature from requirements to release-ready, with a person approving every stage. First feature went from request to deploy-ready in 3.2 days (6.5 hours of agent time); 5 features and 150+ tickets have run through it since.",
           "Cut end-to-end regression time from about 80 minutes to 6–12 minutes (about 88% faster) by splitting a 670-test Playwright suite into 11 parallel groups, rolled out to 4 staging and 10 production pipelines.",
           "Reduced Preview API latency by caching access-control checks and batching reads: auth service p95 fell 54% (154 ms to 71 ms), response p95 fell 22%, and auth calls per request dropped 36%. Added p95 latency alerts across 7 clusters.",
           "Led security remediation across 9 repositories: 138 merged fixes, cutting the open backlog from 95 to 2 in three weeks.",
