@@ -2,35 +2,35 @@
   {
     "uuid": "above-and-beyond-award-3x",
     "title": "Above and Beyond Award (3x)",
-    "description": "Recognized for exceptional performance and contributions across Q1 2023, Q1 2025, and Q2 2025.",
+    "description": "Q1 2023, Q1 2025 and Q2 2025.",
     "year": "2023-2025",
     "type": "project"
   },
   {
     "uuid": "winner-of-devfest-2023",
-    "title": "Winner of Devfest 2023",
-    "description": "Built a 3D immersive asset editor, improving the experience for 3D assets.",
+    "title": "Winner, DevFest 2023",
+    "description": "Built a 3D asset viewer and editor.",
     "year": "2023",
     "type": "hackathon"
   },
   {
     "uuid": "winner-of-security-bug-bounty-2023",
-    "title": "Winner of Security Bug Bounty 2023",
-    "description": "Reported a high-severity vulnerability in the production system.",
+    "title": "Winner, Security Bug Bounty 2023",
+    "description": "Reported a high-severity production vulnerability.",
     "year": "2023",
     "type": "security"
   },
   {
     "uuid": "winner-of-vcet-national-level-project-showcase",
-    "title": "Winner of VCET National Level Project Showcase",
-    "description": "Blockchain-based certificate verification system preventing counterfeiting.",
+    "title": "Winner, VCET National Level Project Showcase",
+    "description": "Blockchain-based certificate verification.",
     "year": "2021",
     "type": "project"
   },
   {
     "uuid": "winner-of-elixir-open-source-software-demonstration",
-    "title": "Winner of Elixir Open Source Software Demonstration",
-    "description": "Outstanding presentation on NGINX load balancing with 3 GCP instances (reverse proxy + 2 servers).",
+    "title": "Winner, Elixir Open Source Software Demonstration",
+    "description": "Presented NGINX load balancing across 3 GCP instances (a reverse proxy and 2 servers).",
     "year": "2020",
     "type": "project"
   }

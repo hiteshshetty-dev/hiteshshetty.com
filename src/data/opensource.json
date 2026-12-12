@@ -2,24 +2,24 @@
   {
     "uuid": "slate-js",
     "name": "Slate.js",
-    "description": "Contributed fixes to Slate.js, a leading React-based rich text editor",
+    "description": "Bug fixes and improvements to Slate.js, a widely used React rich text editor",
     "stars": "30k+",
     "url": "https://github.com/ianstormtaylor/slate/pulls?q=is%3Apr+author%3Ahiteshshetty-dev",
-    "contributions": "Bug fixes and enhancements"
+    "contributions": "Bug fixes and improvements"
   },
   {
     "uuid": "stylex",
-    "name": "Stylex",
+    "name": "StyleX",
     "icon": "/icons/meta-logomark.svg",
-    "description": "Contributed enhancements and fixes to Meta's CSS-in-JS styling library",
+    "description": "Fixes and improvements to Meta's CSS-in-JS library",
     "stars": "10k+",
     "url": "https://github.com/facebook/stylex/pulls?q=is%3Apr+author%3Ahiteshshetty-dev",
-    "contributions": "Bug fixes and enhancements"
+    "contributions": "Bug fixes and improvements"
   },
   {
     "uuid": "offline-detector",
     "name": "Offline Detector",
-    "description": "Open-source package for reliable offline/online detection in browsers",
+    "description": "Open-source package for reliable online/offline detection in browsers",
     "stars": "",
     "url": "https://github.com/hiteshshetty-dev/offline-detector",
     "contributions": "Author & Maintainer",
@@ -28,7 +28,7 @@
   {
     "uuid": "contentstack-live-preview-utils",
     "name": "Live Preview SDK",
-    "description": "Open-source package for real-time content preview and visual editing, connecting Contentstack with websites for live updates",
+    "description": "Open-source SDK that connects websites to Contentstack for live content preview and visual editing",
     "icon": "/icons/contentstack-logomark.svg",
     "stars": "",
     "weeklyDownloads": "35k+",
@@ -39,7 +39,7 @@
   {
     "uuid": "contentstack-json-rte-serializer",
     "name": "JSON RTE Serializer",
-    "description": "Open-source npm package for converting JSON Rich Text Editor content between JSON and HTML formats, enabling seamless data transformation",
+    "description": "Open-source npm package that converts JSON rich text editor content to and from HTML",
     "icon": "/icons/contentstack-logomark.svg",
     "stars": "",
     "weeklyDownloads": "20k+",

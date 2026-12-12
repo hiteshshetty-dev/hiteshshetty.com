@@ -29,7 +29,7 @@ test.describe("Homepage - Open Source Contributions Section", () => {
     
     const description = slateCard.getByTestId("open-source-description-slate-js");
     await expect(description).toBeVisible();
-    await expect(description).toContainText("Contributed fixes to Slate.js");
+    await expect(description).toContainText("Bug fixes and improvements to Slate.js");
   });
 
   test("should display stars count for Slate.js", async ({ page }) => {
@@ -48,7 +48,7 @@ test.describe("Homepage - Open Source Contributions Section", () => {
     const stylexCard = page.getByTestId("open-source-card-stylex");
     await expect(stylexCard).toBeVisible();
     
-    const contribution = stylexCard.getByRole("heading", { name: "Stylex", level: 3 });
+    const contribution = stylexCard.getByRole("heading", { name: "StyleX", level: 3 });
     await expect(contribution).toBeVisible();
   });
 
@@ -73,7 +73,7 @@ test.describe("Homepage - Open Source Contributions Section", () => {
     
     const description = offlineDetectorCard.getByTestId("open-source-description-offline-detector");
     await expect(description).toBeVisible();
-    await expect(description).toContainText("Open-source package for reliable offline");
+    await expect(description).toContainText("Open-source package for reliable online/offline");
   });
 
   test("should display contributions for Offline Detector", async ({ page }) => {

@@ -33,14 +33,14 @@ test.describe("Homepage - Achievements & Awards Section", () => {
     
     const description = page.getByTestId("achievement-description-above-and-beyond-award-3x");
     await expect(description).toBeVisible();
-    await expect(description).toContainText("Recognized for exceptional performance");
+    await expect(description).toContainText("Q1 2023, Q1 2025 and Q2 2025");
   });
 
-  test("should display Devfest 2023 award", async ({ page }) => {
+  test("should display DevFest 2023 award", async ({ page }) => {
     const awardCard = page.getByTestId("achievement-card-winner-of-devfest-2023");
     await expect(awardCard).toBeVisible();
     
-    const award = page.getByRole("heading", { name: /Winner of Devfest 2023/i, level: 3 });
+    const award = page.getByRole("heading", { name: /Winner, DevFest 2023/i, level: 3 });
     await expect(award).toBeVisible();
     
     const year = page.getByTestId("achievement-year-winner-of-devfest-2023");
@@ -52,7 +52,7 @@ test.describe("Homepage - Achievements & Awards Section", () => {
     const awardCard = page.getByTestId("achievement-card-winner-of-security-bug-bounty-2023");
     await expect(awardCard).toBeVisible();
     
-    const award = page.getByRole("heading", { name: /Winner of Security Bug Bounty 2023/i, level: 3 });
+    const award = page.getByRole("heading", { name: /Winner, Security Bug Bounty 2023/i, level: 3 });
     await expect(award).toBeVisible();
     
     const year = page.getByTestId("achievement-year-winner-of-security-bug-bounty-2023");
@@ -64,7 +64,7 @@ test.describe("Homepage - Achievements & Awards Section", () => {
     const awardCard = page.getByTestId("achievement-card-winner-of-vcet-national-level-project-showcase");
     await expect(awardCard).toBeVisible();
     
-    const award = page.getByRole("heading", { name: /Winner of VCET National Level Project Showcase/i, level: 3 });
+    const award = page.getByRole("heading", { name: /Winner, VCET National Level Project Showcase/i, level: 3 });
     await expect(award).toBeVisible();
     
     const year = page.getByTestId("achievement-year-winner-of-vcet-national-level-project-showcase");
@@ -76,7 +76,7 @@ test.describe("Homepage - Achievements & Awards Section", () => {
     const awardCard = page.getByTestId("achievement-card-winner-of-elixir-open-source-software-demonstration");
     await expect(awardCard).toBeVisible();
     
-    const award = page.getByRole("heading", { name: /Winner of Elixir Open Source Software Demonstration/i, level: 3 });
+    const award = page.getByRole("heading", { name: /Winner, Elixir Open Source Software Demonstration/i, level: 3 });
     await expect(award).toBeVisible();
     
     const year = page.getByTestId("achievement-year-winner-of-elixir-open-source-software-demonstration");

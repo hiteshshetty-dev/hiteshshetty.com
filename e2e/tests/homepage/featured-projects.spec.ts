@@ -52,7 +52,7 @@ test.describe("Homepage - Featured Projects Section", () => {
     
     const subtitle = offlineDetectorCard.getByTestId("project-subtitle-offline-detector");
     await expect(subtitle).toBeVisible();
-    await expect(subtitle).toContainText("Open Source NPM Package");
+    await expect(subtitle).toContainText("Open-Source npm Package");
   });
 
   test("should have GitHub, Demo, and npm links for Offline Detector", async ({ page }) => {
@@ -71,11 +71,11 @@ test.describe("Homepage - Featured Projects Section", () => {
     await expect(npmLink).toHaveAttribute("href", "https://www.npmjs.com/package/offline-detector");
   });
 
-  test("should display Visual Editing Platform project", async ({ page }) => {
+  test("should display Visual Builder project", async ({ page }) => {
     const visualEditingCard = page.getByTestId("project-card-visual-editing-platform");
     await expect(visualEditingCard).toBeVisible();
     
-    const projectHeading = visualEditingCard.getByRole("heading", { name: "Visual Editing Platform", level: 3 });
+    const projectHeading = visualEditingCard.getByRole("heading", { name: "Visual Builder", level: 3 });
     await expect(projectHeading).toBeVisible();
     
     const projectType = visualEditingCard.getByTestId("project-type-tag-visual-editing-platform");

@@ -3,8 +3,15 @@
     "uuid": "virtual-ig",
     "title": "Virtual IG",
     "subtitle": "Real-time Interview Platform",
-    "description": "Developed a collaborative coding platform for remote technical interviews, featuring a real-time editor. Enabled live, multi-user code editing without screen sharing, improving interview experience for both interviewer and candidate.",
-    "tech": ["WebSockets", "Yjs", "Slate.js", "React", "Nest.js", "MongoDB"],
+    "description": "Collaborative coding platform for remote technical interviews: interviewer and candidate edit the same code live, with no screen sharing, in private rooms shared by link.",
+    "tech": [
+      "WebSockets",
+      "Yjs",
+      "Slate.js",
+      "React",
+      "NestJS",
+      "MongoDB"
+    ],
     "type": "personal",
     "featured": true,
     "links": {
@@ -18,9 +25,15 @@
   {
     "uuid": "offline-detector",
     "title": "Offline Detector",
-    "subtitle": "Open Source NPM Package",
-    "description": "Built and published an open-source package to provide reliable offline/online detection in browsers, addressing inconsistencies across Chrome, Firefox, and Safari. Designed with a lightweight API and fallback strategies to ensure resilience in real-world network conditions.",
-    "tech": ["TypeScript", "Next.js", "Lerna", "Rollup", "npm"],
+    "subtitle": "Open-Source npm Package",
+    "description": "1 KB TypeScript package for reliable online/offline detection across Chrome, Firefox and Safari, with fallbacks for inconsistent browser network states. 500+ weekly npm downloads.",
+    "tech": [
+      "TypeScript",
+      "Next.js",
+      "Lerna",
+      "Rollup",
+      "npm"
+    ],
     "type": "personal",
     "featured": true,
     "links": {
@@ -35,9 +48,9 @@
   },
   {
     "uuid": "visual-editing-platform",
-    "title": "Visual Editing Platform",
-    "subtitle": "Seamless Content Editing Platform",
-    "description": "Led development of the flagship Visual Editing Platform using Module Federation, enabling secure real-time inline editing with iframe sandboxing and postMessage communication, optimized with React Query.",
+    "title": "Visual Builder",
+    "subtitle": "Live Visual Editing for Contentstack",
+    "description": "Led the architecture of Visual Builder, Contentstack's visual editor: micro-frontends with Module Federation, iframe sandboxing with postMessage for live inline editing, and partial-data patching. Cut API calls by 20% by deduplicating fetches with React Query.",
     "tech": [
       "React",
       "Module Federation",
@@ -58,9 +71,15 @@
   {
     "uuid": "json-rich-text-editor",
     "title": "JSON Rich Text Editor",
-    "subtitle": "Advanced Document Editor",
-    "description": "Designed and developed a JSON-based Rich Text Editor with advanced features such as drag-and-drop, table support, and seamless copy-paste from Google Docs and MS Word.",
-    "tech": ["React", "Slate.js", "React-DND", "Prism.js", "Storybook"],
+    "subtitle": "Block-Based Document Editor",
+    "description": "Designed and built a JSON-based rich text editor with drag-and-drop, tables, and paste from Google Docs and Word. Optimized rendering so large documents render about 40% faster.",
+    "tech": [
+      "React",
+      "Slate.js",
+      "React-DND",
+      "Prism.js",
+      "Storybook"
+    ],
     "type": "professional",
     "featured": true,
     "company": "Contentstack",
@@ -74,9 +93,14 @@
   {
     "uuid": "ai-assistant",
     "title": "AI Assistant",
-    "subtitle": "OpenAI Integration",
-    "description": "Led the first AI integration within the CMS, leveraging OpenAI APIs to enable content generation. Designed and hosted a secure backend proxy to handle API key protection, streaming responses, and ensure reliability at scale.",
-    "tech": ["OpenAI API", "NestJS", "React", "TypeScript"],
+    "subtitle": "AI Writing Assistant",
+    "description": "Co-led the first AI writing assistant in the CMS editor: generate, rewrite and translate content in place, through a NestJS proxy that keeps API keys server-side and streams responses.",
+    "tech": [
+      "OpenAI API",
+      "NestJS",
+      "React",
+      "TypeScript"
+    ],
     "type": "professional",
     "featured": false,
     "company": "Contentstack",
