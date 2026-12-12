@@ -9,8 +9,12 @@ interface TableOfContentsProps {
 
 /**
  * Sticky "On this page" list for wide screens. Highlights the section the
- * reader is in: the last heading that has scrolled above the top third of
- * the viewport.
+ * reader is in: the last heading that has scrolled into the top third of the
+ * viewport or above it.
+ *
+ * Uses IntersectionObserver instead of a scroll listener, so nothing runs
+ * while scrolling between headings (Modern Web Guidance: scrollspy; its
+ * CSS-only scroll-target-group is Chrome-only for now).
  */
 export default function TableOfContents({ items }: TableOfContentsProps) {
   const [activeId, setActiveId] = useState<string | null>(null);
@@ -21,26 +25,26 @@ export default function TableOfContents({ items }: TableOfContentsProps) {
       .filter((el): el is HTMLElement => el !== null);
     if (headings.length === 0) return;
 
-    const update = () => {
-      const threshold = window.innerHeight / 3;
-      let current: string | null = null;
-      for (const heading of headings) {
-        if (heading.getBoundingClientRect().top <= threshold) {
-          current = heading.id;
-        } else {
-          break;
-        }
-      }
-      setActiveId(current);
-    };
+    // true once a heading has passed the line one third down the viewport
+    const passed = new Map<string, boolean>();
 
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    return () => {
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
-    };
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          passed.set(
+            entry.target.id,
+            entry.isIntersecting || entry.boundingClientRect.top < 0,
+          );
+        }
+        const current = headings.findLast((h) => passed.get(h.id));
+        setActiveId(current?.id ?? null);
+      },
+      // The observed area is the top third of the viewport.
+      { rootMargin: "0px 0px -66% 0px" },
+    );
+
+    for (const heading of headings) observer.observe(heading);
+    return () => observer.disconnect();
   }, [items]);
 
   return (

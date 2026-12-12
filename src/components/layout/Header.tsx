@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { FaLinkedin } from "react-icons/fa";
 import { HiMenu, HiX } from "react-icons/hi";
 import LogoMarkInverted from "@/components/layout/LogoMarkInverted";
@@ -19,6 +19,19 @@ const navLinks = [
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const pathname = usePathname();
+  const mobileMenuId = useId();
+
+  // Close the mobile menu with Esc and return focus to the menu button.
+  useEffect(() => {
+    if (!isMenuOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setIsMenuOpen(false);
+      document.getElementById(`${mobileMenuId}-button`)?.focus();
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [isMenuOpen, mobileMenuId]);
   const isActive = (href: string) => {
     if (href === "/") {
       return pathname === "/";
@@ -29,7 +42,7 @@ export default function Header() {
   return (
     <header
       data-testid="header"
-      className="sticky top-0 z-50 bg-brand-navy/95 backdrop-blur-sm border-b border-brand-steel/20"
+      className="on-dark sticky top-0 z-50 bg-brand-navy/95 backdrop-blur-sm border-b border-brand-steel/20"
     >
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
@@ -84,14 +97,24 @@ export default function Header() {
               }}
               className="md:hidden text-brand-beige p-2 rounded-lg hover:bg-brand-steel/20 transition-colors"
               aria-label="Toggle menu"
+              id={`${mobileMenuId}-button`}
+              aria-expanded={isMenuOpen}
+              aria-controls={isMenuOpen ? mobileMenuId : undefined}
             >
-              {isMenuOpen ? <HiX size={24} /> : <HiMenu size={24} />}
+              {isMenuOpen ? (
+                <HiX size={24} aria-hidden />
+              ) : (
+                <HiMenu size={24} aria-hidden />
+              )}
             </button>
           </div>
         </div>
 
         {isMenuOpen && (
-          <div className="md:hidden py-4 border-t border-brand-steel/20">
+          <div
+            id={mobileMenuId}
+            className="md:hidden py-4 border-t border-brand-steel/20"
+          >
             <div className="flex flex-col space-y-4">
               {navLinks.map((link) => (
                 <Link

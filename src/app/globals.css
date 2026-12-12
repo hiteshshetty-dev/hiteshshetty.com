@@ -97,6 +97,101 @@ h6 {
   margin-left: -30px;
 }
 
+/* Keyboard focus ring (Modern Web Guidance: accessibility). Navy on light
+   backgrounds; amber inside dark areas (header, footer, code blocks), so it
+   keeps enough contrast everywhere. Mouse clicks don't show it. */
+:focus-visible {
+  outline: 2px solid var(--focus-ring, var(--color-brand-navy));
+  outline-offset: 2px;
+}
+
+.on-dark {
+  --focus-ring: var(--color-brand-amber);
+}
+
+/* The skip link target is focused from script, not by the user. */
+#main-content:focus {
+  outline: none;
+}
+
+/* Skip link: hidden until a keyboard user tabs to it, first stop on every page. */
+.skip-link {
+  position: absolute;
+  inset-block-start: 0.5rem;
+  inset-inline-start: 0.5rem;
+  z-index: 100;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  background: var(--color-brand-amber);
+  color: var(--color-brand-charcoal);
+  font-weight: 600;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+/* Blog reading progress bar, driven by scroll in CSS (no per-scroll JS).
+   0% when the post starts entering the viewport, 100% when its end reaches
+   the bottom of the viewport. ReadingProgressBar.tsx falls back to a scroll
+   listener where animation-timeline isn't supported. */
+@keyframes reading-progress-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    body {
+      timeline-scope: --reading;
+    }
+
+    [data-reading-content] {
+      view-timeline: --reading block;
+    }
+
+    .reading-progress-bar {
+      animation: reading-progress-grow linear both;
+      animation-timeline: --reading;
+      /* Through a custom property on purpose: the build's CSS minifier
+         rewrites "cover 0% contain 100%" to "cover contain 0", which ends
+         the animation almost immediately. Custom property values are kept
+         as written. */
+      --reading-range: cover 0% contain 100%;
+      animation-range: var(--reading-range);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reading-progress {
+    display: none;
+  }
+}
+
+/* Nicer line breaks (Modern Web Guidance: improve-text-layout-and-legibility):
+   balanced headings, and no single orphaned word at the end of paragraphs. */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  text-wrap: balance;
+}
+
+p,
+li,
+blockquote,
+figcaption {
+  text-wrap: pretty;
+}
+
 /* Keep headings clear of the sticky site header when jumping to them
    from the table of contents. */
 .prose :where(h2, h3)[id] {
@@ -166,4 +261,15 @@ h6 {
       font-weight: normal;
     }
   }
+}
+
+/* Native modal dialogs (Modern Web Guidance: dialog): stop scroll on the
+   backdrop or inside the dialog from chaining to the page behind it. */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
 }

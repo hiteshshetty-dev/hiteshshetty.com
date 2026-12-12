@@ -86,7 +86,11 @@ export default function ProjectsClient() {
   return (
     <>
       <JsonLd data={generateBreadcrumbSchema(breadcrumbs)} />
-      <main className="min-h-screen bg-brand-beige">
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="min-h-screen bg-brand-beige"
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
           <Link
             href="/"

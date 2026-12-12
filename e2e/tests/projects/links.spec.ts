@@ -63,7 +63,7 @@ test.describe("Projects Page - External Links", () => {
 
     await viewDetailsButton.click();
 
-    const modal = page.locator('[role="dialog"]');
+    const modal = page.getByRole("dialog");
     await expect(modal).toBeVisible();
 
     // Check for View Code button (GitHub link)
@@ -105,7 +105,7 @@ test.describe("Projects Page - External Links", () => {
 
     await viewDetailsButton.click();
 
-    const modal = page.locator('[role="dialog"]');
+    const modal = page.getByRole("dialog");
     await expect(modal).toBeVisible();
 
     // Virtual IG only has demo link

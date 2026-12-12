@@ -60,8 +60,12 @@ export default function BlogLayout({ children, slug }: BlogLayoutProps) {
           readingTime={readingTime}
         />
       )}
-      <main className="min-h-screen bg-brand-beige">
-        <header className="bg-brand-navy text-brand-beige py-16">
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="min-h-screen bg-brand-beige"
+      >
+        <header className="bg-brand-navy text-brand-beige py-16 on-dark">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex items-center gap-4 mb-6">
               <Link

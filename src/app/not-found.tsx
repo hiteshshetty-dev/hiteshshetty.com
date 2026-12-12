@@ -25,7 +25,11 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <main className="min-h-screen flex items-center justify-center bg-gradient-to-br from-brand-beige to-white">
+    <main
+      id="main-content"
+      tabIndex={-1}
+      className="min-h-screen flex items-center justify-center bg-gradient-to-br from-brand-beige to-white"
+    >
       <div className="text-center px-4 max-w-2xl">
         <div className="mb-8">
           <h1 className="text-9xl font-bold text-brand-navy font-sora mb-4">

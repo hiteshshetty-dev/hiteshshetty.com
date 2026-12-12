@@ -28,21 +28,31 @@ export default function CodeBlock({
   };
 
   return (
-    <div className="group relative my-6">
+    <div className="group relative my-6 on-dark">
       <pre
         ref={preRef}
         className={`rounded-lg p-4 overflow-x-auto ${className ?? ""}`}
         {...props}
       />
+      {/* Visible text is the button's name ("Copy code"); it never changes, so
+          screen readers aren't confused. The confirmation is announced by the
+          separate status region below (Modern Web Guidance: copy-button). */}
       <button
         type="button"
         onClick={copy}
-        aria-label={copied ? "Copied" : "Copy code"}
-        className="absolute top-2 right-2 inline-flex items-center gap-1 rounded-md bg-brand-beige/10 px-2 py-1 text-xs font-medium text-brand-beige/80 opacity-100 backdrop-blur-sm transition hover:bg-brand-beige/20 hover:text-brand-beige focus-visible:opacity-100 sm:opacity-0 sm:group-hover:opacity-100"
+        className="absolute top-2 right-2 inline-flex min-h-6 min-w-6 items-center gap-1 rounded-md bg-brand-beige/10 px-2 py-1 text-xs font-medium text-brand-beige/80 opacity-100 backdrop-blur-sm transition hover:bg-brand-beige/20 hover:text-brand-beige focus-visible:opacity-100 sm:opacity-0 sm:group-hover:opacity-100"
       >
-        {copied ? <HiCheck size={14} /> : <HiClipboardCopy size={14} />}
-        <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
+        {copied ? (
+          <HiCheck size={14} aria-hidden />
+        ) : (
+          <HiClipboardCopy size={14} aria-hidden />
+        )}
+        <span aria-hidden>{copied ? "Copied" : "Copy"}</span>
+        <span className="sr-only">Copy code</span>
       </button>
+      <span role="status" className="sr-only">
+        {copied ? "Code copied to clipboard" : ""}
+      </span>
     </div>
   );
 }

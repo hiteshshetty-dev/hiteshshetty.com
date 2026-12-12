@@ -8,7 +8,7 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-brand-navy border-t border-brand-steel/20">
+    <footer className="bg-brand-navy border-t border-brand-steel/20 on-dark">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
         <div className="flex flex-row items-center justify-between md:items-start md:text-left">
           <div className="flex flex-row items-center space-x-3">

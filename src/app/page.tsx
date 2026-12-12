@@ -23,7 +23,7 @@ export default function Home() {
   return (
     <>
       <JsonLd data={generateHomePageSchema()} />
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <Hero />
         <Experience />
         <FeaturedProjects />

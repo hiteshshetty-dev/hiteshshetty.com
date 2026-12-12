@@ -35,7 +35,7 @@ function link(label: string, url: string, note?: string): string {
 type ProjectLinks = { demo?: string; github?: string; npm?: string };
 
 export async function GET() {
-  const posts = [...blogsData].sort(
+  const posts = blogsData.toSorted(
     (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime(),
   );
 

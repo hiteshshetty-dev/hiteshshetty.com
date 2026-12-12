@@ -19,8 +19,8 @@ function escapeXml(value: string): string {
 }
 
 export async function GET() {
-  const items = [...blogsData]
-    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+  const items = blogsData
+    .toSorted((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
     .map((blog) => {
       const postUrl = `${SITE_URL}/blogs/${blog.slug}`;
       const categories = blog.tags
