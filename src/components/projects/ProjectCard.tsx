@@ -9,12 +9,15 @@ interface ProjectCardProps {
   project: Project;
   onViewDetails: (project: Project) => void;
   variant: "personal" | "professional";
+  /** Load the screenshot at once: for a card visible before scrolling. */
+  priority?: boolean;
 }
 
 export default function ProjectCard({
   project,
   onViewDetails,
   variant,
+  priority = false,
 }: ProjectCardProps) {
   const isPersonal = variant === "personal";
   const buttonColor = isPersonal
@@ -26,7 +29,11 @@ export default function ProjectCard({
       className="relative bg-white rounded-2xl border border-brand-navy/10 hover:shadow-lg transition-shadow duration-300 overflow-hidden flex flex-col h-full"
       data-testid={`project-card-${project.uuid}`}
     >
-      <ProjectPreview previews={project.previews} title={project.title} />
+      <ProjectPreview
+        previews={project.previews}
+        title={project.title}
+        priority={priority}
+      />
 
       <div className="p-6 flex flex-col flex-1">
         <div className="mb-4 flex items-start justify-between gap-2">
@@ -57,7 +64,11 @@ export default function ProjectCard({
         </p>
 
         <ProjectTechStack tech={project.tech} />
-        <ProjectLinks links={project.links} projectUuid={project.uuid} />
+        <ProjectLinks
+          links={project.links}
+          projectUuid={project.uuid}
+          projectTitle={project.title}
+        />
       </div>
     </div>
   );

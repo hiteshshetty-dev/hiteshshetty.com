@@ -212,7 +212,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
             className="sticky top-4 right-4 float-right z-10 w-10 h-10 flex items-center justify-center rounded-full bg-brand-charcoal/80 hover:bg-brand-charcoal text-white transition-colors"
             aria-label="Close modal"
           >
-            <HiX size={24} />
+            <HiX size={24} aria-hidden />
           </button>
 
           <div className="p-6 pt-4">
@@ -298,7 +298,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 px-4 py-2 bg-brand-navy text-white rounded-lg hover:bg-brand-navy/90 transition-colors"
                   >
-                    <SiGithub size={18} />
+                    <SiGithub size={18} aria-hidden />
                     <span>View Code</span>
                   </a>
                 )}
@@ -309,7 +309,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 px-4 py-2 bg-brand-amber text-brand-charcoal rounded-lg hover:bg-brand-amber/90 transition-colors"
                   >
-                    <HiExternalLink size={18} />
+                    <HiExternalLink size={18} aria-hidden />
                     <span>Live Demo</span>
                   </a>
                 )}
@@ -320,7 +320,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 px-4 py-2 border border-brand-navy/30 text-brand-navy rounded-lg hover:border-brand-navy transition-colors"
                   >
-                    <HiExternalLink size={18} />
+                    <HiExternalLink size={18} aria-hidden />
                     <span>NPM Package</span>
                   </a>
                 )}

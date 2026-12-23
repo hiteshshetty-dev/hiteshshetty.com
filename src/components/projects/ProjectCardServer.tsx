@@ -25,6 +25,7 @@ export default function ProjectCardServer({
       <ProjectPreview
         previews={project.previews}
         title={project.title}
+        wide={wide}
         className={wide ? "lg:h-auto lg:min-h-64 lg:flex-1" : ""}
       />
 
@@ -66,7 +67,11 @@ export default function ProjectCardServer({
         <div className="hidden md:block">
           <ProjectTechStack tech={project.tech} />
         </div>
-        <ProjectLinks links={project.links} projectUuid={project.uuid} />
+        <ProjectLinks
+          links={project.links}
+          projectUuid={project.uuid}
+          projectTitle={project.title}
+        />
       </div>
     </div>
   );

@@ -45,6 +45,7 @@ export default function FeaturedProjects() {
             <HiArrowRight
               className="group-hover:translate-x-1 transition-transform [will-change:transform]"
               size={20}
+              aria-hidden
             />
           </Link>
         </div>

@@ -52,7 +52,7 @@ export default function NotFound() {
             href="/"
             className="inline-flex items-center gap-2 px-8 py-3 bg-brand-amber text-brand-charcoal font-medium rounded-lg hover:bg-brand-amber/90 transition-colors shadow-lg"
           >
-            <HiHome size={20} />
+            <HiHome size={20} aria-hidden />
             Go to Homepage
           </Link>
           <Link

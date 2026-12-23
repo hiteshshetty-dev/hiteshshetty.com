@@ -39,7 +39,7 @@ export default function Footer() {
                 className="text-brand-beige/70 hover:text-brand-amber transition-colors p-1.5 rounded-full hover:bg-brand-steel/20"
                 aria-label="Email"
               >
-                <HiMail size={18} />
+                <HiMail size={18} aria-hidden />
               </a>
               <a
                 href={profileData.github}
@@ -48,7 +48,7 @@ export default function Footer() {
                 className="text-brand-beige/70 hover:text-brand-amber transition-colors p-1.5 rounded-full hover:bg-brand-steel/20"
                 aria-label="GitHub"
               >
-                <SiGithub size={18} />
+                <SiGithub size={18} aria-hidden />
               </a>
               <a
                 href={profileData.linkedin}
@@ -57,7 +57,7 @@ export default function Footer() {
                 className="text-brand-beige/70 hover:text-brand-amber transition-colors p-1.5 rounded-full hover:bg-brand-steel/20"
                 aria-label="LinkedIn"
               >
-                <FaLinkedin size={18} />
+                <FaLinkedin size={18} aria-hidden />
               </a>
               <a
                 href={profileData.codepen}
@@ -66,7 +66,7 @@ export default function Footer() {
                 className="text-brand-beige/70 hover:text-brand-amber transition-colors p-1.5 rounded-full hover:bg-brand-steel/20"
                 aria-label="CodePen"
               >
-                <FaCodepen size={18} />
+                <FaCodepen size={18} aria-hidden />
               </a>
               <a
                 href={profileData.leetcode}
@@ -75,7 +75,7 @@ export default function Footer() {
                 className="text-brand-beige/70 hover:text-brand-amber transition-colors p-1.5 rounded-full hover:bg-brand-steel/20"
                 aria-label="LeetCode"
               >
-                <SiLeetcode size={18} />
+                <SiLeetcode size={18} aria-hidden />
               </a>
             </div>
           </div>

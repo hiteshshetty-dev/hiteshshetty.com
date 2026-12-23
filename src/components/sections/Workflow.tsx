@@ -46,7 +46,7 @@ export default function Workflow() {
             className="mt-3 flex items-center gap-2 text-sm text-brand-navy"
           >
             <span className="grid size-5 place-items-center rounded-full bg-brand-amber text-brand-charcoal">
-              <HiCheck size={14} />
+              <HiCheck size={14} aria-hidden />
             </span>
             A person approves
           </p>

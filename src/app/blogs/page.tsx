@@ -75,7 +75,7 @@ export default function BlogsPage() {
             href="/"
             className="inline-flex items-center gap-2 text-brand-navy hover:text-brand-steel-dark mb-8 transition-colors"
           >
-            <HiArrowLeft size={20} />
+            <HiArrowLeft size={20} aria-hidden />
             <span>Back to Home</span>
           </Link>
 
@@ -93,7 +93,7 @@ export default function BlogsPage() {
                 data-umami-event="RSS Click"
                 className="inline-flex items-center gap-2 flex-shrink-0 px-3 py-2 rounded-lg border border-brand-navy/15 text-brand-navy hover:border-brand-navy transition-colors"
               >
-                <HiRss size={20} />
+                <HiRss size={20} aria-hidden />
                 <span className="hidden sm:inline text-sm font-medium">
                   RSS
                 </span>
@@ -129,7 +129,7 @@ export default function BlogsPage() {
 
                   <div className="flex-1 p-6 flex flex-col justify-center">
                     <div className="flex items-center gap-2 text-brand-steel-dark text-sm mb-3">
-                      <HiCalendar size={16} />
+                      <HiCalendar size={16} aria-hidden />
                       <time dateTime={blog.date}>
                         {formatBlogDate(blog.date)}
                       </time>
@@ -179,7 +179,7 @@ export default function BlogsPage() {
               className="inline-flex items-center gap-2 px-8 py-3 bg-brand-navy text-brand-beige font-medium rounded-lg hover:bg-brand-navy/90 transition-colors shadow-lg"
             >
               All posts on Medium
-              <HiExternalLink size={20} />
+              <HiExternalLink size={20} aria-hidden />
             </a>
           </div>
         </div>

@@ -29,20 +29,23 @@ function Bar({
   className: string;
 }) {
   return (
-    <div>
-      <div className="mb-1.5 flex justify-between gap-4 text-sm text-brand-beige">
-        <dt>{measure.label}</dt>
-        <dd className="font-medium tabular-nums">{measure.display}</dd>
-      </div>
-      <div
-        aria-hidden
-        className={`impact-bar h-3 rounded-sm ${className}`}
-        style={
-          {
-            "--bar": `${(measure.value / max) * 100}%`,
-          } as React.CSSProperties
-        }
-      />
+    // A group inside <dl> may hold only <dt> and <dd>, so the bar sits in <dd>.
+    <div className="relative text-sm text-brand-beige">
+      <dt className="absolute left-0 top-0">{measure.label}</dt>
+      <dd>
+        <span className="mb-1.5 block text-right font-medium tabular-nums">
+          {measure.display}
+        </span>
+        <span
+          aria-hidden
+          className={`impact-bar block h-3 rounded-sm ${className}`}
+          style={
+            {
+              "--bar": `${(measure.value / max) * 100}%`,
+            } as React.CSSProperties
+          }
+        />
+      </dd>
     </div>
   );
 }

@@ -141,7 +141,9 @@ test.describe("Homepage - Featured Projects Section", () => {
     page,
   }) => {
     const card = page.getByTestId("project-card-visual-editing-platform");
-    await card.getByRole("link", { name: "Visual Editor" }).click();
+    await card
+      .getByRole("link", { name: "Visual Editor", exact: true })
+      .click();
     await expect(page).toHaveURL(/\/projects#visual-editing-platform$/);
 
     const dialog = page.getByRole("dialog", { name: "Visual Editor" });

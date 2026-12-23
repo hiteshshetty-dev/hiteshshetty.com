@@ -63,7 +63,7 @@ export default function ProjectsClient() {
             href="/"
             className="inline-flex items-center gap-2 text-brand-navy hover:text-brand-steel-dark mb-8 transition-colors"
           >
-            <HiArrowLeft size={20} />
+            <HiArrowLeft size={20} aria-hidden />
             <span>Back to Home</span>
           </Link>
 
@@ -82,6 +82,7 @@ export default function ProjectsClient() {
             projects={professionalProjects}
             title="At Contentstack"
             variant="professional"
+            first
             onViewDetails={openProject}
           />
 

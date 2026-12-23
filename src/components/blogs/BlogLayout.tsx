@@ -65,7 +65,7 @@ export default function BlogLayout({ children, slug }: BlogLayoutProps) {
                 href="/blogs"
                 className="inline-flex items-center gap-2 text-brand-beige hover:text-brand-amber transition-colors"
               >
-                <HiArrowLeft size={20} />
+                <HiArrowLeft size={20} aria-hidden />
                 Back to Blogs
               </Link>
             </div>
@@ -84,7 +84,7 @@ export default function BlogLayout({ children, slug }: BlogLayoutProps) {
               <div className="flex flex-wrap items-center gap-6 text-brand-beige">
                 {publishedAt && (
                   <div className="flex items-center gap-2">
-                    <HiCalendar size={18} />
+                    <HiCalendar size={18} aria-hidden />
                     <span>
                       <time dateTime={publishedAt}>
                         {formatBlogDate(publishedAt)}
@@ -102,13 +102,13 @@ export default function BlogLayout({ children, slug }: BlogLayoutProps) {
                 )}
 
                 <div className="flex items-center gap-2">
-                  <HiClock size={18} />
+                  <HiClock size={18} aria-hidden />
                   <span>{readingTime}</span>
                 </div>
 
                 {tags.length > 0 && (
                   <div className="flex items-center gap-2 flex-wrap">
-                    <HiTag size={18} />
+                    <HiTag size={18} aria-hidden />
                     <div className="flex gap-2 flex-wrap">
                       {tags.map((tag) => (
                         <span
@@ -137,6 +137,7 @@ export default function BlogLayout({ children, slug }: BlogLayoutProps) {
                     fill
                     className="object-cover"
                     preload
+                    fetchPriority="high"
                     sizes="(max-width: 896px) 100vw, 896px"
                   />
                 </div>
@@ -178,7 +179,7 @@ export default function BlogLayout({ children, slug }: BlogLayoutProps) {
                     >
                       <span className="hidden sm:block">Read on Medium</span>
                       <span className="block sm:hidden">Medium</span>
-                      <HiExternalLink size={16} />
+                      <HiExternalLink size={16} aria-hidden />
                     </a>
                   </div>
                 </div>
@@ -209,7 +210,7 @@ export default function BlogLayout({ children, slug }: BlogLayoutProps) {
                 className="inline-flex items-center gap-2 px-4 py-2 bg-brand-amber text-brand-charcoal font-medium rounded-lg hover:bg-brand-amber/90 transition-colors"
               >
                 View All Blogs
-                <HiArrowRight size={18} />
+                <HiArrowRight size={18} aria-hidden />
               </Link>
             </div>
             <div className="grid md:grid-cols-2 gap-6">

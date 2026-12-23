@@ -38,14 +38,14 @@ export default function ErrorPage({
             onClick={reset}
             className="inline-flex items-center gap-2 px-8 py-3 bg-brand-amber text-brand-charcoal font-medium rounded-lg hover:bg-brand-amber/90 transition-colors shadow-lg"
           >
-            <HiRefresh size={20} />
+            <HiRefresh size={20} aria-hidden />
             Try Again
           </button>
           <Link
             href="/"
             className="inline-flex items-center gap-2 px-8 py-3 bg-brand-navy text-brand-beige font-medium rounded-lg hover:bg-brand-navy/90 transition-colors shadow-lg"
           >
-            <HiHome size={20} />
+            <HiHome size={20} aria-hidden />
             Go to Homepage
           </Link>
         </div>

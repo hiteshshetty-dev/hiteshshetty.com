@@ -11,13 +11,18 @@ interface ProjectLinksProps {
     docs?: string;
   };
   projectUuid?: string;
+  projectTitle: string;
 }
 
 export default function ProjectLinks({
   links,
   projectUuid,
+  projectTitle,
 }: ProjectLinksProps) {
   if (!links || Object.keys(links).length === 0) return null;
+
+  // Read out after each label, so "Code" on two cards is not the same name.
+  const forProject = <span className="sr-only">: {projectTitle}</span>;
 
   return (
     // relative z-10: stays clickable above the homepage card's stretched link
@@ -33,7 +38,10 @@ export default function ProjectLinks({
           data-testid={`project-docs-link-${projectUuid}`}
         >
           <HiExternalLink size={14} aria-hidden className="shrink-0" />
-          <span>Product page</span>
+          <span>
+            Product page
+            {forProject}
+          </span>
         </a>
       )}
       {links.github && (
@@ -47,7 +55,10 @@ export default function ProjectLinks({
           data-testid={`project-github-link-${projectUuid}`}
         >
           <SiGithub size={12} aria-hidden className="shrink-0" />
-          <span>Code</span>
+          <span>
+            Code
+            {forProject}
+          </span>
         </a>
       )}
       {links.demo && (
@@ -61,7 +72,10 @@ export default function ProjectLinks({
           data-testid={`project-demo-link-${projectUuid}`}
         >
           <SlControlPlay size={12} aria-hidden className="shrink-0" />
-          <span>Demo</span>
+          <span>
+            Demo
+            {forProject}
+          </span>
         </a>
       )}
       {links.npm && (
@@ -73,7 +87,10 @@ export default function ProjectLinks({
           data-testid={`project-npm-link-${projectUuid}`}
         >
           <CgNpm size={14} aria-hidden className="shrink-0" />
-          <span>npm</span>
+          <span>
+            npm
+            {forProject}
+          </span>
         </a>
       )}
     </div>
