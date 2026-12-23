@@ -9,9 +9,9 @@
         "title": "Senior Software Engineer II",
         "period": "Feb 2024 – Present",
         "achievements": [
-          "**Manage 5 direct reports** across Live Preview, Visual Builder, Timeline and Auto Draft: monthly 1:1s, goal setting, sprint and epic ownership, and release sign-off.",
+          "**Manage 5 direct reports** across Live Preview, Visual Editor, Timeline and Auto Draft: monthly 1:1s, goal setting, sprint and epic ownership, and release sign-off.",
           "Designed and built the **AI-agent delivery workflow** that an 11-engineer group uses to take features from requirements to release-ready.",
-          "Led the **architecture of Visual Builder** with a team of 5: micro-frontends, a sandboxed iframe for live inline editing, and partial-data patching.",
+          "Led the **architecture of Visual Editor** with a team of 5: micro-frontends, a sandboxed iframe for live inline editing, and partial-data patching.",
           "Cut **end-to-end regression from about 80 minutes to 6–12**, Preview API auth latency (p95) by **54%**, and the open security backlog from **95 issues to 2**."
         ]
       },

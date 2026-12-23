@@ -1,9 +1,9 @@
 [
   {
     "uuid": "visual-editing-platform",
-    "title": "Visual Builder",
+    "title": "Visual Editor",
     "subtitle": "Live Visual Editing for Contentstack",
-    "description": "Contentstack's visual editor: authors edit content inline, on a live view of their own website. I led the architecture with a team of 5.",
+    "description": "Contentstack's inline editor, formerly called Visual Builder: authors edit content on a live view of their own website. I led the architecture with a team of 5.",
     "tech": [
       "React",
       "Module Federation",

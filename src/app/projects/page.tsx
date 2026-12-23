@@ -6,7 +6,7 @@ import { generateBreadcrumbSchema } from "@/lib/structured-data";
 const url = "https://hiteshshetty.com/projects";
 const title = "Projects - Hitesh Shetty";
 const description =
-  "Projects by Hitesh Shetty: Visual Builder, a JSON rich text editor and an AI writing assistant at Contentstack, plus Virtual IG, Offline Detector and open-source work.";
+  "Projects by Hitesh Shetty: Visual Editor, a JSON rich text editor and an AI writing assistant at Contentstack, plus Virtual IG, Offline Detector and open-source work.";
 
 export const metadata: Metadata = {
   title: "Projects",

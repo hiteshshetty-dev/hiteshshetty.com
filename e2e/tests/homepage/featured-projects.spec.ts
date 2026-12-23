@@ -112,14 +112,14 @@ test.describe("Homepage - Featured Projects Section", () => {
     );
   });
 
-  test("should display Visual Builder project", async ({ page }) => {
+  test("should display Visual Editor project", async ({ page }) => {
     const visualEditingCard = page.getByTestId(
       "project-card-visual-editing-platform",
     );
     await expect(visualEditingCard).toBeVisible();
 
     const projectHeading = visualEditingCard.getByRole("heading", {
-      name: "Visual Builder",
+      name: "Visual Editor",
       level: 3,
     });
     await expect(projectHeading).toBeVisible();
@@ -141,10 +141,10 @@ test.describe("Homepage - Featured Projects Section", () => {
     page,
   }) => {
     const card = page.getByTestId("project-card-visual-editing-platform");
-    await card.getByRole("link", { name: "Visual Builder" }).click();
+    await card.getByRole("link", { name: "Visual Editor" }).click();
     await expect(page).toHaveURL(/\/projects#visual-editing-platform$/);
 
-    const dialog = page.getByRole("dialog", { name: "Visual Builder" });
+    const dialog = page.getByRole("dialog", { name: "Visual Editor" });
     await expect(dialog).toBeVisible();
     await expect(dialog).toContainText("sandboxed iframe");
   });
