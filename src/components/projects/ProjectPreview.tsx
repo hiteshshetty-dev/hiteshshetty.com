@@ -1,10 +1,16 @@
 const WIDTHS = [480, 720, 960, 1200];
 
-/** The image host resizes on request, so offer a few widths of one screenshot. */
+/**
+ * Offer a few widths of one screenshot. The image host resizes on request
+ * (width=1200); a file in public/ needs one copy per width (name-1200.webp).
+ */
 function srcSetFor(src: string) {
-  return WIDTHS.map(
-    (width) => `${src.replace(/width=\d+/, `width=${width}`)} ${width}w`,
-  ).join(", ");
+  return WIDTHS.map((width) => {
+    const url = src
+      .replace(/width=\d+/, `width=${width}`)
+      .replace(/-\d+\.webp$/, `-${width}.webp`);
+    return `${url} ${width}w`;
+  }).join(", ");
 }
 
 interface ProjectPreviewProps {

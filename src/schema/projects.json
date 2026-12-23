@@ -90,7 +90,10 @@
         "description": "Project preview images or videos",
         "items": {
           "type": "string",
-          "format": "uri"
+          "anyOf": [
+            { "format": "uri" },
+            { "pattern": "^/images/projects/.+-1200\\.webp$" }
+          ]
         },
         "minItems": 1,
         "maxItems": 10

@@ -15,7 +15,7 @@
     "featured": true,
     "company": "Contentstack",
     "previews": [
-      "https://images.contentstack.io/v3/assets/blt1e7f8356c41ea09e/blt9a432f18e3559370/visual-builder-1?environment=production&format=webp&width=1200&quality=80",
+      "/images/projects/visual-editor-1200.webp",
       "https://images.contentstack.io/v3/assets/blt1e7f8356c41ea09e/blt4fae2eb6db0a06d6/visual-builder-2?environment=production&format=webp&width=1200&quality=80",
       "https://images.contentstack.io/v3/assets/blt1e7f8356c41ea09e/bltfb2f15f99ef07121/visual-builder-3?environment=production&format=webp&width=1200&quality=80"
     ],
