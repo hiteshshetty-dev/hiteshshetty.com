@@ -1,17 +1,23 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { HiArrowLeft, HiCalendar, HiExternalLink, HiRss } from "react-icons/hi";
+import {
+  HiArrowLeft,
+  HiArrowRight,
+  HiCalendar,
+  HiExternalLink,
+  HiRss,
+} from "react-icons/hi";
 import JsonLd from "@/components/ui/JsonLd";
 import blogsData from "@/data/blogs.json";
 import profileData from "@/data/profile.json";
-import { getBlogCoverImage } from "@/lib/blog-utils";
+import { formatBlogDate, getBlogCoverImage } from "@/lib/blog-utils";
 import { generateBreadcrumbSchema } from "@/lib/structured-data";
 
 const url = "https://hiteshshetty.com/blogs";
 const title = "Blog Posts - Hitesh Shetty";
 const description =
-  "Technical articles and insights on software development, React, TypeScript, and more.";
+  "Posts by Hitesh Shetty on real engineering problems: CI speed, a MongoDB transaction that kept retrying, SEO, GitHub Pages and two-factor authentication.";
 
 export const metadata: Metadata = {
   title: "Blog Posts",
@@ -33,7 +39,7 @@ export const metadata: Metadata = {
     description,
     images: [
       {
-        url: "/images/og-image.jpg",
+        url: "/images/og-image-blogs.jpg",
         width: 1200,
         height: 630,
         alt: title,
@@ -44,7 +50,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title,
     description,
-    images: ["/images/og-image.jpg"],
+    images: ["/images/og-image-blogs.jpg"],
     creator: "@hiteshshettydev",
     site: "@hiteshshettydev",
   },
@@ -64,19 +70,19 @@ export default function BlogsPage() {
         tabIndex={-1}
         className="min-h-screen bg-brand-beige"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-brand-navy hover:text-brand-steel mb-8 transition-colors"
+            className="inline-flex items-center gap-2 text-brand-navy hover:text-brand-steel-dark mb-8 transition-colors"
           >
             <HiArrowLeft size={20} />
             <span>Back to Home</span>
           </Link>
 
-          <div className="mb-16">
+          <div className="mb-10 md:mb-16">
             <div className="flex items-start justify-between gap-4 mb-4">
               <h1 className="text-4xl md:text-6xl font-bold text-brand-navy font-sora">
-                Blog Posts
+                Blog posts
               </h1>
               <a
                 href="/rss.xml"
@@ -85,7 +91,7 @@ export default function BlogsPage() {
                 aria-label="Subscribe via RSS"
                 title="Subscribe via RSS"
                 data-umami-event="RSS Click"
-                className="inline-flex items-center gap-2 flex-shrink-0 px-3 py-2 rounded-lg border border-brand-navy/15 text-brand-navy hover:text-brand-amber hover:border-brand-amber/50 transition-colors"
+                className="inline-flex items-center gap-2 flex-shrink-0 px-3 py-2 rounded-lg border border-brand-navy/15 text-brand-navy hover:border-brand-navy transition-colors"
               >
                 <HiRss size={20} />
                 <span className="hidden sm:inline text-sm font-medium">
@@ -94,8 +100,8 @@ export default function BlogsPage() {
               </a>
             </div>
             <p className="text-lg text-brand-navy max-w-2xl">
-              Technical articles, tutorials, and insights on software
-              development. Read the full articles here or find them on Medium.
+              Notes from real problems: what broke, what I tried, and what fixed
+              it. Also on Medium.
             </p>
           </div>
 
@@ -116,24 +122,20 @@ export default function BlogsPage() {
                       fill
                       className="object-contain p-4"
                       sizes="(max-width: 768px) 100vw, 384px"
-                      priority={index === 0}
+                      preload={index === 0}
                       fetchPriority={index === 0 ? "high" : "low"}
                     />
                   </div>
 
                   <div className="flex-1 p-6 flex flex-col justify-center">
-                    <div className="flex items-center gap-2 text-brand-steel text-sm mb-3">
+                    <div className="flex items-center gap-2 text-brand-steel-dark text-sm mb-3">
                       <HiCalendar size={16} />
                       <time dateTime={blog.date}>
-                        {new Date(blog.date).toLocaleDateString("en-US", {
-                          year: "numeric",
-                          month: "long",
-                          day: "numeric",
-                        })}
+                        {formatBlogDate(blog.date)}
                       </time>
                     </div>
 
-                    <h2 className="text-2xl font-bold text-brand-navy font-sora mb-3 group-hover:text-brand-steel transition-colors">
+                    <h2 className="text-2xl font-bold text-brand-navy font-sora mb-3 group-hover:text-brand-steel-dark transition-colors">
                       {blog.title}
                     </h2>
 
@@ -153,11 +155,12 @@ export default function BlogsPage() {
                     </div>
 
                     <div
-                      className="flex items-center gap-2 text-brand-steel font-medium self-start"
+                      className="flex items-center gap-2 text-brand-steel-dark font-medium self-start"
                       data-hover-sound="rise"
                     >
-                      <span>Read Article</span>
-                      <HiExternalLink
+                      <span>Read post</span>
+                      <HiArrowRight
+                        aria-hidden
                         className="group-hover:translate-x-1 transition-transform [will-change:transform]"
                         size={18}
                       />
@@ -175,7 +178,7 @@ export default function BlogsPage() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-8 py-3 bg-brand-navy text-brand-beige font-medium rounded-lg hover:bg-brand-navy/90 transition-colors shadow-lg"
             >
-              View All on Medium
+              All posts on Medium
               <HiExternalLink size={20} />
             </a>
           </div>

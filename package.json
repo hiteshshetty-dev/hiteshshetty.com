@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev --webpack",
-    "build": "npm run validate && next build --webpack",
+    "build": "npm run validate && next build --webpack && node scripts/add-trailing-slash-pages.js && node scripts/add-markdown-copies.js",
     "start": "next start",
     "lint": "biome check",
     "format": "biome format --write",

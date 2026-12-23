@@ -1,7 +1,7 @@
 import Image from "next/image";
-import { FaLinkedin } from "react-icons/fa";
+import { FaCodepen, FaLinkedin } from "react-icons/fa";
 import { HiMail } from "react-icons/hi";
-import { SiGithub } from "react-icons/si";
+import { SiGithub, SiLeetcode } from "react-icons/si";
 import profileData from "@/data/profile.json";
 
 export default function Footer() {
@@ -20,9 +20,9 @@ export default function Footer() {
               className="w-10 h-10"
             />
             <div className="md:text-left">
-              <h3 className="font-bold text-sm sm:text-lg text-brand-beige">
+              <p className="font-(family-name:--font-sora) font-bold text-sm sm:text-lg text-brand-beige">
                 Hitesh Shetty
-              </h3>
+              </p>
               <p className="hidden sm:block text-brand-beige/70 text-xs sm:text-sm max-w-xs">
                 {profileData.tagline}
               </p>
@@ -30,9 +30,9 @@ export default function Footer() {
           </div>
 
           <div className="flex flex-col items-end md:items-start space-y-1.5">
-            <h3 className="hidden md:block font-bold text-sm sm:text-base text-brand-beige">
+            <p className="hidden md:block font-(family-name:--font-sora) font-bold text-sm sm:text-base text-brand-beige">
               Get in Touch
-            </h3>
+            </p>
             <div className="flex items-center space-x-3">
               <a
                 href={`mailto:${profileData.email}`}
@@ -59,13 +59,32 @@ export default function Footer() {
               >
                 <FaLinkedin size={18} />
               </a>
+              <a
+                href={profileData.codepen}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-brand-beige/70 hover:text-brand-amber transition-colors p-1.5 rounded-full hover:bg-brand-steel/20"
+                aria-label="CodePen"
+              >
+                <FaCodepen size={18} />
+              </a>
+              <a
+                href={profileData.leetcode}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-brand-beige/70 hover:text-brand-amber transition-colors p-1.5 rounded-full hover:bg-brand-steel/20"
+                aria-label="LeetCode"
+              >
+                <SiLeetcode size={18} />
+              </a>
             </div>
           </div>
         </div>
 
         <div className="border-t border-brand-steel/20 mt-4 pt-4 text-center">
-          <p className="text-brand-beige/60 text-xs sm:text-sm">
-            © {currentYear} Hitesh Shetty. All rights reserved.
+          <p className="text-brand-beige/75 text-xs sm:text-sm">
+            © {currentYear} Hitesh Shetty. You've reached the footer. Thanks for
+            the scroll!
           </p>
         </div>
       </div>

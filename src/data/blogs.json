@@ -2,7 +2,7 @@
   {
     "slug": "test-sharding-cut-our-ci-wait-from-15-minutes-to-4",
     "title": "The Waiting Tax on Every PR: How Sharding Vitest Cut CI From 15 Minutes to 4.5",
-    "description": "Every pull request sat for about 15 minutes behind one long unit-test job, and the team felt it. Splitting Vitest across parallel shards in GitHub Actions cut that to roughly 4 minutes, and it only took changing four files.",
+    "description": "Every pull request sat for about 15 minutes behind one long unit-test job, and the team felt it. Splitting Vitest across parallel shards in GitHub Actions cut that to about 4.5 minutes, and it only took changing four files.",
     "date": "2026-06-25",
     "readingTime": "7 min read",
     "url": "https://medium.com/@hitesh.shetty2011/the-waiting-tax-on-every-pr-how-sharding-vitest-cut-ci-from-15-minutes-to-4-5-0e552f91253b",
@@ -12,7 +12,8 @@
       "Vitest",
       "Testing",
       "Developer Experience"
-    ]
+    ],
+    "featured": true
   },
   {
     "slug": "how-i-improved-seo-score-from-82-to-100",
@@ -27,7 +28,8 @@
       "Guides & Tutorials",
       "Open Graph & Twitter Cards",
       "Next.js"
-    ]
+    ],
+    "featured": true
   },
   {
     "slug": "deploying-a-next-js-static-site-on-github-pages-with-a-custom-domain",
@@ -41,16 +43,18 @@
   {
     "slug": "the-transaction-that-never-ended-how-duplicate-ids-turned-my-backend-into-a-cpu-hungry-monster",
     "title": "The Transaction That Never Ended: How Duplicate IDs Turned My Backend Into a CPU-Hungry Monster",
-    "description": "It was 3 PM, and my server was screaming. CPU usage at 99%, database connections maxed out, and my load testing had just turned into a load shedding nightmare. All because of a transaction that refused to give up…",
+    "description": "During a load test my server sat at 12% CPU while the database hit 99%. The cause was duplicate block IDs and a MongoDB transaction that kept retrying.",
     "date": "2025-09-21",
     "readingTime": "5 min read",
     "url": "https://medium.com/@hitesh.shetty2011/the-transaction-that-never-ended-how-duplicate-ids-turned-my-backend-into-a-cpu-hungry-monster-7ccc613832c9",
-    "tags": ["Mongodb", "Performance", "Load Testing", "Observability"]
+    "tags": ["Mongodb", "Performance", "Load Testing", "Observability"],
+    "updated": "2026-12-23",
+    "featured": true
   },
   {
     "slug": "how-two-factor-authentication-works-deep-dive",
     "title": "How Two-Factor Authentication (2FA) Works: A Deep Dive into Enhanced Security",
-    "description": "In this blog post, we'll delve into what 2FA is, why it's essential, and how it functions, using practical examples to guide you through the process.",
+    "description": "How the six-digit codes in an authenticator app are generated, step by step.",
     "date": "2024-08-25",
     "readingTime": "5 min read",
     "url": "https://medium.com/@hitesh.shetty2011/how-two-factor-authentication-2fa-works-a-deep-dive-into-enhanced-security-30dd5007ad73",

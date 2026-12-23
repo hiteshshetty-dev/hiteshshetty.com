@@ -16,7 +16,7 @@ const variants: Record<
     icon: HiInformationCircle,
     label: "Note",
     box: "border-brand-steel bg-brand-steel/10",
-    accent: "text-brand-steel",
+    accent: "text-brand-steel-dark",
   },
   tip: {
     icon: HiLightBulb,

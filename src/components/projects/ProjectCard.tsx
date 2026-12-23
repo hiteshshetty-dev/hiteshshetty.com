@@ -1,25 +1,9 @@
 import { HiEye } from "react-icons/hi";
+import type { Project } from "@/types/project";
 import ProjectLinks from "./ProjectLinks";
 import ProjectPreview from "./ProjectPreview";
 import ProjectTag from "./ProjectTag";
 import ProjectTechStack from "./ProjectTechStack";
-
-interface Project {
-  uuid: string;
-  title: string;
-  subtitle: string;
-  description: string;
-  tech: string[];
-  type: string;
-  featured: boolean;
-  company?: string;
-  previews?: string[];
-  links?: {
-    github?: string;
-    demo?: string;
-    npm?: string;
-  };
-}
 
 interface ProjectCardProps {
   project: Project;
@@ -39,27 +23,24 @@ export default function ProjectCard({
 
   return (
     <div
-      className="relative bg-white rounded-2xl border border-brand-navy/10 hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col h-full [will-change:transform,box-shadow]"
+      className="relative bg-white rounded-2xl border border-brand-navy/10 hover:shadow-lg transition-shadow duration-300 overflow-hidden flex flex-col h-full"
       data-testid={`project-card-${project.uuid}`}
     >
       <ProjectPreview previews={project.previews} title={project.title} />
 
       <div className="p-6 flex flex-col flex-1">
-        <div className="mb-4 flex items-center justify-between">
+        <div className="mb-4 flex items-start justify-between gap-2">
           <ProjectTag type={project.type} company={project.company} />
           <button
             type="button"
             onClick={() => onViewDetails(project)}
-            className={`w-8 h-8 flex items-center justify-center rounded-full transition-colors group ${buttonColor}`}
-            aria-label="View project details"
-            title="View Details"
+            className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium transition-colors ${buttonColor}`}
+            aria-label={`View project details: ${project.title}`}
             data-umami-event="View Project Details"
             data-umami-event-project-title={project.title}
           >
-            <HiEye
-              size={18}
-              className="group-hover:scale-110 transition-transform [will-change:transform]"
-            />
+            <HiEye size={16} aria-hidden />
+            Details
           </button>
         </div>
 
@@ -67,7 +48,7 @@ export default function ProjectCard({
           {project.title}
         </h3>
 
-        <p className="text-sm text-brand-steel font-medium mb-3">
+        <p className="text-sm text-brand-steel-dark font-medium mb-3">
           {project.subtitle}
         </p>
 

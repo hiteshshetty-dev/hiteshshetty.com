@@ -16,12 +16,12 @@
           "icon": "javascript"
         },
         {
-          "name": "Redux",
-          "icon": "redux"
-        },
-        {
           "name": "Next.js",
           "icon": "nextjs"
+        },
+        {
+          "name": "Redux",
+          "icon": "redux"
         },
         {
           "name": "React Query",
@@ -35,7 +35,8 @@
           "name": "CSS3",
           "icon": "css3"
         }
-      ]
+      ],
+      "more": ["Zustand", "Slate.js", "Module Federation"]
     },
     {
       "name": "Backend",
@@ -45,12 +46,12 @@
           "icon": "nodejs"
         },
         {
-          "name": "Express",
-          "icon": "express"
-        },
-        {
           "name": "NestJS",
           "icon": "nestjs"
+        },
+        {
+          "name": "Express",
+          "icon": "express"
         },
         {
           "name": "GraphQL",
@@ -59,12 +60,21 @@
         {
           "name": "MongoDB",
           "icon": "mongodb"
+        },
+        {
+          "name": "Redis",
+          "icon": "redis"
         }
-      ]
+      ],
+      "more": ["REST", "gRPC", "WebSockets", "OPA"]
     },
     {
-      "name": "DevOps & Cloud",
+      "name": "Cloud and DevOps",
       "skills": [
+        {
+          "name": "AWS",
+          "icon": "aws"
+        },
         {
           "name": "Docker",
           "icon": "docker"
@@ -74,49 +84,33 @@
           "icon": "kubernetes"
         },
         {
-          "name": "AWS",
-          "icon": "aws"
-        },
-        {
-          "name": "Redis",
-          "icon": "redis"
-        }
-      ]
-    },
-    {
-      "name": "Testing & Tools",
-      "skills": [
-        {
-          "name": "Playwright",
-          "icon": "playwright"
-        },
-        {
-          "name": "React Testing Library",
-          "icon": "react-testing-library"
-        },
-        {
-          "name": "Jest",
-          "icon": "jest"
+          "name": "GitHub Actions",
+          "icon": "github-actions"
         },
         {
           "name": "GitHub",
           "icon": "github"
+        },
+        {
+          "name": "GoCD",
+          "icon": "gocd"
         }
-      ]
+      ],
+      "more": ["Lambda", "SQS", "SNS", "API Gateway"]
     },
     {
-      "name": "AI & Automation",
+      "name": "AI",
       "skills": [
         {
           "name": "Claude Code",
           "icon": "claude"
         },
         {
-          "name": "Claude Managed Agents",
+          "name": "Claude API",
           "icon": "anthropic"
         },
         {
-          "name": "Claude API",
+          "name": "Claude Managed Agents",
           "icon": "anthropic"
         },
         {
@@ -124,12 +118,29 @@
           "icon": "mcp"
         },
         {
-          "name": "AI Agents",
+          "name": "AI agents",
           "icon": "ai-agents"
+        }
+      ]
+    },
+    {
+      "name": "Testing",
+      "skills": [
+        {
+          "name": "Playwright",
+          "icon": "playwright"
         },
         {
-          "name": "GitHub Actions",
-          "icon": "github-actions"
+          "name": "Vitest",
+          "icon": "vitest"
+        },
+        {
+          "name": "Jest",
+          "icon": "jest"
+        },
+        {
+          "name": "React Testing Library",
+          "icon": "react-testing-library"
         }
       ]
     }

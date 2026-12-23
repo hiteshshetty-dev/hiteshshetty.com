@@ -1,0 +1,67 @@
+[
+  {
+    "uuid": "regression-suite",
+    "delta": "85%+",
+    "title": "less time on end-to-end regression",
+    "before": {
+      "label": "Before",
+      "display": "~80 min",
+      "value": 80
+    },
+    "after": {
+      "label": "After",
+      "display": "6–12 min",
+      "value": 12
+    },
+    "how": "Split a 670-test Playwright suite into 11 parallel groups, then rolled it out to 4 staging and 10 production pipelines."
+  },
+  {
+    "uuid": "auth-latency",
+    "delta": "54%",
+    "title": "lower auth service p95 latency",
+    "before": {
+      "label": "Before",
+      "display": "154 ms",
+      "value": 154
+    },
+    "after": {
+      "label": "After",
+      "display": "71 ms",
+      "value": 71
+    },
+    "how": "Cached access-control checks and batched reads in the Preview API. Auth calls per request fell 36%, API response p95 fell 22%, and p95 alerts now cover 7 clusters."
+  },
+  {
+    "uuid": "security-backlog",
+    "delta": "95 to 2",
+    "title": "open security issues, in 3 weeks",
+    "before": {
+      "label": "Before",
+      "display": "95 open",
+      "value": 95
+    },
+    "after": {
+      "label": "After",
+      "display": "2 open",
+      "value": 2
+    },
+    "how": "Merged 138 fixes across 9 repositories."
+  },
+  {
+    "uuid": "ci-sharding",
+    "delta": "70%",
+    "title": "shorter unit-test wait on every pull request",
+    "before": {
+      "label": "Before",
+      "display": "15 min",
+      "value": 15
+    },
+    "after": {
+      "label": "After",
+      "display": "4.5 min",
+      "value": 4.5
+    },
+    "how": "Sharded Vitest across parallel GitHub Actions jobs by changing four files.",
+    "href": "/blogs/test-sharding-cut-our-ci-wait-from-15-minutes-to-4"
+  }
+]

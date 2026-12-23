@@ -28,7 +28,7 @@ export default function NotFound() {
     <main
       id="main-content"
       tabIndex={-1}
-      className="min-h-screen flex items-center justify-center bg-gradient-to-br from-brand-beige to-white"
+      className="min-h-[70vh] py-16 flex items-center justify-center bg-gradient-to-br from-brand-beige to-white"
     >
       <div className="text-center px-4 max-w-2xl">
         <div className="mb-8">
@@ -54,6 +54,18 @@ export default function NotFound() {
           >
             <HiHome size={20} />
             Go to Homepage
+          </Link>
+          <Link
+            href="/projects"
+            className="font-medium text-brand-navy underline underline-offset-4"
+          >
+            Projects
+          </Link>
+          <Link
+            href="/blogs"
+            className="font-medium text-brand-navy underline underline-offset-4"
+          >
+            Blog posts
           </Link>
         </div>
 

@@ -6,7 +6,6 @@ import ImageErrorTrackerClient from "@/components/Analytics/ImageErrorTrackerCli
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
 import HoverSounds from "@/components/layout/HoverSounds";
-import Marquee from "@/components/layout/Marquee";
 import profileData from "@/data/profile.json";
 
 const sora = Sora({
@@ -144,7 +143,6 @@ export default function RootLayout({
         </a>
         <Header />
         {children}
-        <Marquee />
         <Footer />
         <Analytics />
         <ImageErrorTrackerClient />

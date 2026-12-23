@@ -7,7 +7,24 @@
   },
   "files": {
     "ignoreUnknown": true,
-    "includes": ["**", "!node_modules", "!.next", "!dist", "!build", "!out"]
+    "includes": [
+      "**",
+      "!node_modules",
+      "!.next",
+      "!dist",
+      "!build",
+      "!out",
+      "!.agents",
+      "!.claude",
+      "!skills-lock.json",
+      "!next-env.d.ts",
+      "!e2e/playwright-report",
+      "!e2e/test-results",
+      "!.vscode",
+      "!tsconfig.json",
+      "!.cursor",
+      "!**/*.svg"
+    ]
   },
   "formatter": {
     "enabled": true,
@@ -29,6 +46,11 @@
       "source": {
         "organizeImports": "on"
       }
+    }
+  },
+  "css": {
+    "parser": {
+      "tailwindDirectives": true
     }
   }
 }

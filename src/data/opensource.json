@@ -1,50 +1,37 @@
 [
   {
-    "uuid": "slate-js",
-    "name": "Slate.js",
-    "description": "Bug fixes and improvements to Slate.js, a widely used React rich text editor",
-    "stars": "30k+",
-    "url": "https://github.com/ianstormtaylor/slate/pulls?q=is%3Apr+author%3Ahiteshshetty-dev",
-    "contributions": "Bug fixes and improvements"
-  },
-  {
     "uuid": "stylex",
     "name": "StyleX",
     "icon": "/icons/meta-logomark.svg",
-    "description": "Fixes and improvements to Meta's CSS-in-JS library",
+    "role": "Contributor",
+    "description": "Meta's CSS-in-JS library. I fixed the ESLint rule that flagged valid conditional styles.",
     "stars": "10k+",
-    "url": "https://github.com/facebook/stylex/pulls?q=is%3Apr+author%3Ahiteshshetty-dev",
-    "contributions": "Bug fixes and improvements"
+    "url": "https://github.com/facebook/stylex/pulls?q=is%3Apr+author%3Ahiteshshetty-dev"
   },
   {
-    "uuid": "offline-detector",
-    "name": "Offline Detector",
-    "description": "Open-source package for reliable online/offline detection in browsers",
-    "stars": "",
-    "url": "https://github.com/hiteshshetty-dev/offline-detector",
-    "contributions": "Author & Maintainer",
-    "weeklyDownloads": "500+"
+    "uuid": "slate-js",
+    "name": "Slate.js",
+    "role": "Contributor",
+    "description": "A widely used React rich text editor. I fixed bugs with nested inputs and with browser translation.",
+    "stars": "30k+",
+    "url": "https://github.com/ianstormtaylor/slate/pulls?q=is%3Apr+author%3Ahiteshshetty-dev"
   },
   {
     "uuid": "contentstack-live-preview-utils",
     "name": "Live Preview SDK",
-    "description": "Open-source SDK that connects websites to Contentstack for live content preview and visual editing",
     "icon": "/icons/contentstack-logomark.svg",
-    "stars": "",
+    "role": "Maintainer",
+    "description": "Connects websites to Contentstack for live preview and visual editing.",
     "weeklyDownloads": "35k+",
-    "url": "https://github.com/contentstack/live-preview-sdk",
-    "contributions": "Maintainer",
-    "professional": true
+    "url": "https://github.com/contentstack/live-preview-sdk"
   },
   {
     "uuid": "contentstack-json-rte-serializer",
     "name": "JSON RTE Serializer",
-    "description": "Open-source npm package that converts JSON rich text editor content to and from HTML",
     "icon": "/icons/contentstack-logomark.svg",
-    "stars": "",
+    "role": "Author",
+    "description": "Converts JSON rich text editor content to HTML and back.",
     "weeklyDownloads": "20k+",
-    "url": "https://github.com/contentstack/json-rte-serializer",
-    "contributions": "Author",
-    "professional": true
+    "url": "https://github.com/contentstack/json-rte-serializer"
   }
 ]

@@ -1,11 +1,11 @@
 @import "tailwindcss";
-/* biome-ignore lint/suspicious/noUnknownAtRules: Tailwind theme */
 @plugin "@tailwindcss/typography";
 
-/* biome-ignore lint/suspicious/noUnknownAtRules: Tailwind theme */
 @theme {
   --color-brand-navy: #1d3557;
   --color-brand-steel: #457b9d;
+  /* Steel for text: 5.4:1 on beige. Plain steel is only 4.3:1, below WCAG AA. */
+  --color-brand-steel-dark: #3a6b8a;
   --color-brand-beige: #f8f7f4;
   --color-brand-charcoal: #1c1c1c;
   --color-brand-amber: #e9c46a;
@@ -16,6 +16,9 @@
 }
 
 html {
+  /* Shows behind the iPhone status bar and when over-scrolling, next to the navy
+     header and footer. */
+  background-color: var(--color-brand-navy);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -41,60 +44,6 @@ h6 {
 ::-moz-selection {
   background-color: var(--color-brand-amber);
   color: var(--color-brand-charcoal);
-}
-
-@keyframes fade-in-up {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-fade-in-up {
-  animation: fade-in-up 0.8s ease-out forwards;
-  opacity: 0;
-  will-change: transform, opacity;
-}
-
-@keyframes marquee {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-.marquee-container {
-  display: flex;
-  width: 100%;
-  overflow: hidden;
-  mask-image: linear-gradient(
-    to right,
-    transparent,
-    black 40px,
-    black calc(100% - 40px),
-    transparent
-  );
-}
-
-.marquee-content {
-  display: inline-flex;
-  flex-shrink: 0;
-  animation: marquee 30s linear infinite;
-  margin-left: 0;
-  transition: margin-left 1s ease-out;
-  will-change: transform, margin-left;
-}
-
-.marquee-section:hover .marquee-content,
-.marquee-section:focus-within .marquee-content {
-  animation-play-state: paused;
-  margin-left: -30px;
 }
 
 /* Keyboard focus ring (Modern Web Guidance: accessibility). Navy on light
@@ -198,57 +147,25 @@ figcaption {
   scroll-margin-top: 6rem;
 }
 
-/* Honour the OS "reduce motion" setting: show content in its final state
-   and stop the endless footer marquee. */
-@media (prefers-reduced-motion: reduce) {
-  .animate-fade-in-up {
-    animation: none;
-    opacity: 1;
-    transform: none;
-  }
-
-  .marquee-content {
-    animation: none;
-    transition: none;
-  }
-}
-
 /* biome-ignore-start lint/correctness/noUnknownFunction: Tailwind theme Prose theme customization */
 .prose {
   --tw-prose-body: theme("colors.brand-navy");
   --tw-prose-headings: theme("colors.brand-navy");
   --tw-prose-lead: theme("colors.brand-navy / 0.92");
-  --tw-prose-links: theme("colors.brand-steel");
+  --tw-prose-links: theme("colors.brand-steel-dark");
   --tw-prose-bold: theme("colors.brand-navy");
   --tw-prose-counters: theme("colors.brand-steel");
   --tw-prose-hr: theme("colors.brand-steel / 0.2");
   --tw-prose-quotes: theme("colors.brand-navy / 0.92");
   --tw-prose-quote-borders: theme("colors.brand-amber");
-  --tw-prose-captions: theme("colors.brand-steel");
+  --tw-prose-captions: theme("colors.brand-steel-dark");
   --tw-prose-code: theme("colors.brand-navy");
   --tw-prose-pre-code: theme("colors.brand-beige");
-  --tw-prose-pre-bg: theme("colors.brand-navy");
+  /* Darker than navy, so comments and keywords in the code theme pass 4.5:1. */
+  --tw-prose-pre-bg: #12233b;
 }
 /* biome-ignore-end lint/correctness/noUnknownFunction: Tailwind theme Prose theme customization */
 
-.recommendation-blockquote {
-  position: relative;
-}
-
-.recommendation-blockquote::before {
-  content: "\201C";
-  position: absolute;
-  top: -0.2em;
-  left: -0.1em;
-  font-size: 4rem;
-  line-height: 1;
-  color: var(--color-brand-steel);
-  opacity: 0.10;
-  font-family: var(--font-sora), system-ui, sans-serif;
-  font-weight: 700;
-}
-
-/* biome-ignore lint/suspicious/noUnknownAtRules: Tailwind utility */
 @utility prose {
   blockquote {
     /* Disable adding quote marks to block-quotes: https://github.com/tailwindlabs/tailwindcss-typography/issues/66 */
@@ -272,4 +189,34 @@ dialog:modal {
 dialog::backdrop {
   overflow: hidden;
   overscroll-behavior: contain;
+}
+
+/* "Before / after" bars on the homepage. Full length by default; where
+   scroll-driven animations are supported and motion is welcome, they grow as
+   the section scrolls into view. */
+.impact-bar {
+  width: var(--bar);
+  min-width: 4px;
+  transform-origin: left;
+}
+
+@keyframes impact-bar-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .impact-bar {
+      animation: impact-bar-grow ease-out both;
+      animation-timeline: view();
+      /* Custom property for the same minifier reason as --reading-range. */
+      --impact-range: cover 0% cover 15%;
+      animation-range: var(--impact-range);
+    }
+  }
 }

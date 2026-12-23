@@ -1,21 +1,5 @@
+import type { Project } from "@/types/project";
 import ProjectCard from "./ProjectCard";
-
-interface Project {
-  uuid: string;
-  title: string;
-  subtitle: string;
-  description: string;
-  tech: string[];
-  type: string;
-  featured: boolean;
-  company?: string;
-  previews?: string[];
-  links?: {
-    github?: string;
-    demo?: string;
-    npm?: string;
-  };
-}
 
 interface ProjectSectionProps {
   projects: Project[];
@@ -30,13 +14,9 @@ export default function ProjectSection({
   variant,
   onViewDetails,
 }: ProjectSectionProps) {
-  const accentColor =
-    variant === "personal" ? "bg-brand-amber" : "bg-brand-rust";
-
   return (
-    <section className={variant === "personal" ? "mb-16" : ""}>
-      <h2 className="text-3xl font-bold text-brand-navy font-sora mb-8 flex items-center gap-3">
-        <span className={`w-2 h-8 ${accentColor} rounded-full`}></span>
+    <section className={variant === "professional" ? "mb-16" : ""}>
+      <h2 className="mb-8 text-3xl font-bold tracking-tight text-brand-navy md:text-4xl">
         {title}
       </h2>
 

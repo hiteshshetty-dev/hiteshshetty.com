@@ -1,96 +1,79 @@
-import { test, expect } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 
-test.describe("Homepage - Open Source Contributions Section", () => {
+const projects = [
+  {
+    uuid: "contentstack-live-preview-utils",
+    name: "Live Preview SDK",
+    role: "Maintainer",
+    metric: "35k+ weekly",
+    url: "https://github.com/contentstack/live-preview-sdk",
+  },
+  {
+    uuid: "contentstack-json-rte-serializer",
+    name: "JSON RTE Serializer",
+    role: "Author",
+    metric: "20k+ weekly",
+    url: "https://github.com/contentstack/json-rte-serializer",
+  },
+  {
+    uuid: "slate-js",
+    name: "Slate.js",
+    role: "Contributor",
+    metric: "30k+",
+    url: "https://github.com/ianstormtaylor/slate/pulls?q=is%3Apr+author%3Ahiteshshetty-dev",
+  },
+  {
+    uuid: "stylex",
+    name: "StyleX",
+    role: "Contributor",
+    metric: "10k+",
+    url: "https://github.com/facebook/stylex/pulls?q=is%3Apr+author%3Ahiteshshetty-dev",
+  },
+];
+
+test.describe("Homepage - Open Source Section", () => {
   test.beforeEach(async ({ page }) => {
     await page.goto("/");
-    await page.waitForLoadState("networkidle");
   });
 
-  test("should display Open Source Contributions section", async ({ page }) => {
-    const openSourceSection = page.getByTestId("open-source-section");
-    await expect(openSourceSection).toBeVisible();
-
-    const sectionHeading = page.getByRole("heading", { name: "Open Source Contributions", level: 2 });
-    await expect(sectionHeading).toBeVisible();
+  test("should show the heading and description", async ({ page }) => {
+    const section = page.getByTestId("open-source-section");
+    await expect(
+      section.getByRole("heading", { name: "Open source", level: 2 }),
+    ).toBeVisible();
+    await expect(page.getByTestId("open-source-description")).toContainText(
+      "maintain two npm packages",
+    );
   });
 
-  test("should display section description", async ({ page }) => {
-    const description = page.getByTestId("open-source-description");
-    await expect(description).toBeVisible();
-    await expect(description).toContainText("Contributing to the developer community");
-  });
+  for (const project of projects) {
+    test(`should show ${project.name} with role, size and link`, async ({
+      page,
+    }) => {
+      const card = page.getByTestId(`open-source-${project.uuid}`);
+      await expect(
+        card.getByRole("heading", { name: project.name, level: 3 }),
+      ).toBeVisible();
+      await expect(card).toContainText(project.role);
+      await expect(card).toContainText(project.metric);
+      await expect(card).toHaveAttribute("href", project.url);
+    });
+  }
 
-  test("should display Slate.js contribution", async ({ page }) => {
-    const slateCard = page.getByTestId("open-source-card-slate-js");
-    await expect(slateCard).toBeVisible();
-    
-    const contribution = slateCard.getByRole("heading", { name: "Slate.js", level: 3 });
-    await expect(contribution).toBeVisible();
-    
-    const description = slateCard.getByTestId("open-source-description-slate-js");
-    await expect(description).toBeVisible();
-    await expect(description).toContainText("Bug fixes and improvements to Slate.js");
-  });
-
-  test("should display stars count for Slate.js", async ({ page }) => {
-    const slateCard = page.getByTestId("open-source-card-slate-js");
-    const stars = slateCard.getByTestId("open-source-stars-slate-js");
-    await expect(stars).toBeVisible();
-    await expect(stars).toContainText("30k+");
-  });
-
-  test("should have correct link for Slate.js", async ({ page }) => {
-    const slateCard = page.getByTestId("open-source-card-slate-js");
-    await expect(slateCard).toHaveAttribute("href", "https://github.com/ianstormtaylor/slate/pulls?q=is%3Apr+author%3Ahiteshshetty-dev");
-  });
-
-  test("should display Stylex contribution", async ({ page }) => {
-    const stylexCard = page.getByTestId("open-source-card-stylex");
-    await expect(stylexCard).toBeVisible();
-    
-    const contribution = stylexCard.getByRole("heading", { name: "StyleX", level: 3 });
-    await expect(contribution).toBeVisible();
-  });
-
-  test("should display stars count for Stylex", async ({ page }) => {
-    const stylexCard = page.getByTestId("open-source-card-stylex");
-    const stars = stylexCard.getByTestId("open-source-stars-stylex");
-    await expect(stars).toBeVisible();
-    await expect(stars).toContainText("10k+");
-  });
-
-  test("should have correct link for Stylex", async ({ page }) => {
-    const stylexCard = page.getByTestId("open-source-card-stylex");
-    await expect(stylexCard).toHaveAttribute("href", "https://github.com/facebook/stylex/pulls?q=is%3Apr+author%3Ahiteshshetty-dev");
-  });
-
-  test("should display Offline Detector as open source project", async ({ page }) => {
-    const offlineDetectorCard = page.getByTestId("open-source-card-offline-detector");
-    await expect(offlineDetectorCard).toBeVisible();
-    
-    const project = offlineDetectorCard.getByRole("heading", { name: "Offline Detector", level: 3 });
-    await expect(project).toBeVisible();
-    
-    const description = offlineDetectorCard.getByTestId("open-source-description-offline-detector");
-    await expect(description).toBeVisible();
-    await expect(description).toContainText("Open-source package for reliable online/offline");
-  });
-
-  test("should display contributions for Offline Detector", async ({ page }) => {
-    const offlineDetectorCard = page.getByTestId("open-source-card-offline-detector");
-    const contributions = offlineDetectorCard.getByTestId("open-source-contributions-offline-detector");
-    await expect(contributions).toBeVisible();
-    await expect(contributions).toContainText("Author & Maintainer");
-  });
-
-  test("should have correct link for Offline Detector", async ({ page }) => {
-    const offlineDetectorCard = page.getByTestId("open-source-card-offline-detector");
-    await expect(offlineDetectorCard).toHaveAttribute("href", "https://github.com/hiteshshetty-dev/offline-detector");
+  test("should show the Meta logo on StyleX, and no pull request counts", async ({
+    page,
+  }) => {
+    const logo = page.getByTestId("open-source-stylex").locator("img");
+    await expect(logo).toBeVisible();
+    await expect(logo).toHaveAttribute("src", /meta-logomark/);
+    await expect(page.getByTestId("open-source-section")).not.toContainText(
+      /pull request/i,
+    );
   });
 
   test("should have GitHub profile link", async ({ page }) => {
-    const githubProfileLink = page.getByTestId("open-source-github-profile-link");
-    await expect(githubProfileLink).toBeVisible();
-    await expect(githubProfileLink).toHaveAttribute("href", "https://github.com/hiteshshetty-dev");
+    await expect(
+      page.getByTestId("open-source-github-profile-link"),
+    ).toHaveAttribute("href", "https://github.com/hiteshshetty-dev");
   });
 });

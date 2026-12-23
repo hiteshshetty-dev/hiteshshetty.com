@@ -1,12 +1,22 @@
+import path from "node:path";
 import createMDX from "@next/mdx";
 import type { NextConfig } from "next";
-import path from "path";
 import rehypePrettyCode from "rehype-pretty-code";
 import rehypeSlug from "rehype-slug";
 
 const nextConfig: NextConfig = {
   output: "export",
-  pageExtensions: ["js", "jsx", "md", "mdx", "ts", "tsx"],
+  // page.dev.tsx routes (the OG image generator) exist only under `next dev`,
+  // so they are never published.
+  pageExtensions: [
+    ...(process.env.NODE_ENV === "development" ? ["dev.tsx"] : []),
+    "js",
+    "jsx",
+    "md",
+    "mdx",
+    "ts",
+    "tsx",
+  ],
   images: {
     unoptimized: true,
   },

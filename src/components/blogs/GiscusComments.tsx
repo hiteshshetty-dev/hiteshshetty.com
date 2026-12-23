@@ -9,8 +9,7 @@ const repoId = process.env.NEXT_PUBLIC_GISCUS_REPO_ID;
 const category = process.env.NEXT_PUBLIC_GISCUS_CATEGORY;
 const categoryId = process.env.NEXT_PUBLIC_GISCUS_CATEGORY_ID;
 
-const isConfigured =
-  repo && repoId && category && categoryId;
+const isConfigured = repo && repoId && category && categoryId;
 
 export default function GiscusComments() {
   if (!isConfigured) {

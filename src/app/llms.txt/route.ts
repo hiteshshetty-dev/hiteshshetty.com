@@ -1,9 +1,14 @@
+import achievementsData from "@/data/achievements.json";
 import blogsData from "@/data/blogs.json";
+import educationData from "@/data/education.json";
 import experienceData from "@/data/experience.json";
+import impactData from "@/data/impact.json";
 import opensourceData from "@/data/opensource.json";
 import profileData from "@/data/profile.json";
 import projectsData from "@/data/projects.json";
+import recommendationsData from "@/data/recommendations.json";
 import skillsData from "@/data/skills.json";
+import workflowData from "@/data/workflow.json";
 
 export const dynamic = "force-static";
 
@@ -32,7 +37,12 @@ function link(label: string, url: string, note?: string): string {
   return `- [${oneLine(label)}](${url})${note ? `: ${oneLine(note)}` : ""}`;
 }
 
-type ProjectLinks = { demo?: string; github?: string; npm?: string };
+type ProjectLinks = {
+  docs?: string;
+  demo?: string;
+  github?: string;
+  npm?: string;
+};
 
 export async function GET() {
   const posts = blogsData.toSorted(
@@ -40,18 +50,50 @@ export async function GET() {
   );
 
   const roles = experienceData.flatMap((job) =>
-    job.roles.map((role) => `- ${role.title}, ${job.company} (${role.period})`),
+    job.roles.map((role) =>
+      [
+        `- ${role.title}, ${job.company} (${role.period})`,
+        ...role.achievements.map(
+          (item) => `  - ${oneLine(item.replaceAll("**", ""))}`,
+        ),
+      ].join("\n"),
+    ),
+  );
+
+  const results = impactData.map(
+    (item) =>
+      `- ${item.delta} ${item.title}: ${item.before.display} before, ${item.after.display} after. ${sentence(item.how)}`,
+  );
+
+  const workflow = `${sentence(workflowData.description)} Stages: ${workflowData.stages.join(", ")}. ${workflowData.results.map((item) => sentence(`${item.value} ${item.label}`)).join(" ")}`;
+
+  const recommendations = recommendationsData.map(
+    (item) =>
+      `- "${oneLine(item.excerpt)}" ${item.recommenderName}, ${item.recommenderTitle}, ${item.recommenderCompany} (${item.relationship})`,
+  );
+
+  const awards = achievementsData.map(
+    (item) => `- ${item.title} (${item.year}): ${sentence(item.description)}`,
+  );
+
+  const education = educationData.map(
+    (item) =>
+      `- ${item.degree} in ${item.field}, ${item.institution} (${item.period}), CGPA ${item.cgpa}/10`,
   );
 
   const skills = skillsData.categories.map(
     (category) =>
-      `- ${category.name}: ${category.skills.map((s) => s.name).join(", ")}`,
+      `- ${category.name}: ${[...category.skills.map((skill) => skill.name), ...(category.more ?? [])].join(", ")}`,
   );
 
   const projects = projectsData.map((project) => {
     const links = ("links" in project ? project.links : {}) as ProjectLinks;
     const url =
-      links.demo ?? links.github ?? links.npm ?? `${SITE_URL}/projects`;
+      links.docs ??
+      links.demo ??
+      links.github ??
+      links.npm ??
+      `${SITE_URL}/projects#${project.uuid}`;
     const kind = project.type === "professional" ? "Professional" : "Personal";
     return link(
       `${project.title}: ${project.subtitle}`,
@@ -66,6 +108,14 @@ export async function GET() {
 
 This is the personal website and blog of ${profileData.name}, a ${profileData.title} based in ${profileData.location}. ${oneLine(profileData.bio)}
 
+Measured results:
+
+${results.join("\n")}
+
+AI delivery workflow:
+
+${workflow}
+
 Experience:
 
 ${roles.join("\n")}
@@ -73,6 +123,18 @@ ${roles.join("\n")}
 Skills:
 
 ${skills.join("\n")}
+
+Recommendations from LinkedIn:
+
+${recommendations.join("\n")}
+
+Awards:
+
+${awards.join("\n")}
+
+Education:
+
+${education.join("\n")}
 
 ## Pages
 
@@ -83,7 +145,9 @@ ${link("Resume (PDF)", `${SITE_URL}/documents/resume.pdf`)}
 
 ## Blog posts
 
-${posts.map((post) => link(post.title, `${SITE_URL}/blogs/${post.slug}`, `${post.description} (${post.date})`)).join("\n")}
+Each link is a Markdown copy. Remove ".md" for the web page.
+
+${posts.map((post) => link(post.title, `${SITE_URL}/blogs/${post.slug}.md`, `${post.description} (${post.date})`)).join("\n")}
 
 ## Projects
 
@@ -91,7 +155,7 @@ ${projects.join("\n")}
 
 ## Open source contributions
 
-${opensourceData.map((repo) => link(repo.name, repo.url, `${sentence(repo.description)} ${sentence(repo.contributions)}`)).join("\n")}
+${opensourceData.map((repo) => link(repo.name, repo.url, `${sentence(repo.role)} ${sentence(repo.description)} ${repo.stars ? `${repo.stars} GitHub stars.` : `${repo.weeklyDownloads} weekly npm downloads.`}`)).join("\n")}
 
 ## Contact and profiles
 

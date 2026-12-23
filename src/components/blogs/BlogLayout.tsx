@@ -14,21 +14,15 @@ import TableOfContents, { TocList } from "@/components/blogs/TableOfContents";
 import BlogJsonLd from "@/components/ui/BlogJsonLd";
 import blogsData from "@/data/blogs.json";
 import { getBlogToc } from "@/lib/blog-toc";
-import { getBlogCoverImage, getBlogModifiedDate } from "@/lib/blog-utils";
+import {
+  formatBlogDate,
+  getBlogCoverImage,
+  getBlogModifiedDate,
+} from "@/lib/blog-utils";
 
 interface BlogLayoutProps {
   children: React.ReactNode;
   slug: string;
-}
-
-const dateFormatOptions: Intl.DateTimeFormatOptions = {
-  year: "numeric",
-  month: "long",
-  day: "numeric",
-};
-
-function formatDate(dateString: string): string {
-  return new Date(dateString).toLocaleDateString("en-US", dateFormatOptions);
 }
 
 export default function BlogLayout({ children, slug }: BlogLayoutProps) {
@@ -57,7 +51,6 @@ export default function BlogLayout({ children, slug }: BlogLayoutProps) {
           url={`https://hiteshshetty.com/blogs/${slug}`}
           image={`https://hiteshshetty.com${image}`}
           tags={tags}
-          readingTime={readingTime}
         />
       )}
       <main
@@ -66,7 +59,7 @@ export default function BlogLayout({ children, slug }: BlogLayoutProps) {
         className="min-h-screen bg-brand-beige"
       >
         <header className="bg-brand-navy text-brand-beige py-16 on-dark">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-4xl xl:max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex items-center gap-4 mb-6">
               <Link
                 href="/blogs"
@@ -94,13 +87,13 @@ export default function BlogLayout({ children, slug }: BlogLayoutProps) {
                     <HiCalendar size={18} />
                     <span>
                       <time dateTime={publishedAt}>
-                        {formatDate(publishedAt)}
+                        {formatBlogDate(publishedAt)}
                       </time>
                       {wasUpdated && updatedAt && (
                         <>
                           {" · Updated "}
                           <time dateTime={updatedAt}>
-                            {formatDate(updatedAt)}
+                            {formatBlogDate(updatedAt)}
                           </time>
                         </>
                       )}
@@ -143,7 +136,7 @@ export default function BlogLayout({ children, slug }: BlogLayoutProps) {
                     alt={title}
                     fill
                     className="object-cover"
-                    priority
+                    preload
                     sizes="(max-width: 896px) 100vw, 896px"
                   />
                 </div>
@@ -161,7 +154,7 @@ export default function BlogLayout({ children, slug }: BlogLayoutProps) {
                   </div>
                 </details>
               )}
-              <div className="prose prose-sm sm:prose-base lg:prose-lg xl:prose-xl prose-code:before:content-none prose-code:after:content-none max-w-none overflow-x-hidden">
+              <div className="prose lg:prose-lg xl:prose-xl prose-code:before:content-none prose-code:after:content-none max-w-none overflow-x-hidden">
                 {children}
               </div>
 
@@ -229,14 +222,14 @@ export default function BlogLayout({ children, slug }: BlogLayoutProps) {
                     href={`/blogs/${blog.slug}`}
                     className="group block p-6 bg-white rounded-lg border-2 border-brand-steel/10 hover:border-brand-amber/30 transition-all duration-200 hover:shadow-lg flex flex-col [will-change:transform,box-shadow]"
                   >
-                    <h3 className="text-lg md:text-xl font-semibold text-brand-navy mb-2 group-hover:text-brand-steel transition-colors flex-1">
+                    <h3 className="text-lg md:text-xl font-semibold text-brand-navy mb-2 group-hover:text-brand-steel-dark transition-colors flex-1">
                       {blog.title}
                     </h3>
                     <p className="text-brand-navy mb-3 line-clamp-2">
                       {blog.description}
                     </p>
-                    <div className="flex items-center gap-4 text-sm text-brand-steel mt-auto">
-                      <span>{formatDate(blog.date)}</span>
+                    <div className="flex items-center gap-4 text-sm text-brand-steel-dark mt-auto">
+                      <span>{formatBlogDate(blog.date)}</span>
                       <span>•</span>
                       <span>{blog.readingTime}</span>
                     </div>

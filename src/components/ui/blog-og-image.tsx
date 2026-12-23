@@ -64,7 +64,7 @@ const BlogOGImage = ({ blog }: BlogOGImageProps) => {
               <div className="flex items-center space-x-4">
                 <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-brand-amber/30">
                   <Image
-                    src="/images/profile.webp"
+                    src="/images/profile-avatar.webp"
                     alt="Hitesh Shetty"
                     width={48}
                     height={48}

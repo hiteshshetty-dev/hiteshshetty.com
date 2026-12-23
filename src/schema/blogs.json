@@ -54,6 +54,10 @@
         "minItems": 1,
         "maxItems": 10,
         "uniqueItems": true
+      },
+      "featured": {
+        "type": "boolean",
+        "description": "Show the post in the homepage writing section, in the order of this file"
       }
     },
     "required": [

@@ -1,0 +1,17 @@
+{
+  "title": "An AI workflow, with people in charge",
+  "description": "I designed and built an AI-agent delivery workflow on Claude Code for a group of 11 engineers. It takes a feature from requirements to release-ready, with human approval at every stage.",
+  "start": "Requirements",
+  "stages": ["Planning", "Architecture", "Coding", "Code review", "QA", "SRE"],
+  "end": "Release-ready",
+  "results": [
+    {
+      "value": "3.2 days",
+      "label": "for the first feature to reach release-ready, with 6.5 hours of agent time"
+    },
+    {
+      "value": "5 features, 150+ tickets",
+      "label": "have run through it since"
+    }
+  ]
+}

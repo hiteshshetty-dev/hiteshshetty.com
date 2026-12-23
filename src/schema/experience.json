@@ -62,9 +62,14 @@
           "required": ["uuid", "title", "period", "achievements"],
           "additionalProperties": false
         }
+      },
+      "logo": {
+        "type": "string",
+        "description": "Path to the company's logo in public/",
+        "pattern": "^/icons/"
       }
     },
-    "required": ["uuid", "company", "location", "roles"],
+    "required": ["uuid", "company", "location", "roles", "logo"],
     "additionalProperties": false
   }
 }

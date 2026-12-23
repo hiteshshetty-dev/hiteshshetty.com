@@ -70,6 +70,11 @@
             "type": "string",
             "format": "uri",
             "description": "NPM package URL"
+          },
+          "docs": {
+            "type": "string",
+            "format": "uri",
+            "description": "Public product page or documentation"
           }
         },
         "additionalProperties": true
@@ -89,6 +94,51 @@
         },
         "minItems": 1,
         "maxItems": 10
+      },
+      "animation": {
+        "type": "object",
+        "description": "Screen recording (GIF). Only loaded when the visitor presses play",
+        "properties": {
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "poster": {
+            "type": "string",
+            "format": "uri",
+            "description": "Still first frame"
+          },
+          "sizeMb": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "Download size shown on the play button"
+          }
+        },
+        "required": ["url", "poster", "sizeMb"],
+        "additionalProperties": false
+      },
+      "highlights": {
+        "type": "array",
+        "description": "How it works: short points shown in the details popup",
+        "minItems": 1,
+        "maxItems": 6,
+        "items": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 60
+            },
+            "text": {
+              "type": "string",
+              "minLength": 10,
+              "maxLength": 300
+            }
+          },
+          "required": ["title", "text"],
+          "additionalProperties": false
+        }
       }
     },
     "required": [

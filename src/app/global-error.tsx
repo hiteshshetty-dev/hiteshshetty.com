@@ -19,7 +19,9 @@ export default function GlobalError({
           fontFamily: "system-ui, sans-serif",
         }}
       >
-        <div style={{ textAlign: "center", padding: "2rem", maxWidth: "32rem" }}>
+        <div
+          style={{ textAlign: "center", padding: "2rem", maxWidth: "32rem" }}
+        >
           <h1
             style={{
               fontSize: "2rem",

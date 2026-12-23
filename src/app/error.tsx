@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { HiHome, HiRefresh } from "react-icons/hi";
 
-export default function Error({
+export default function ErrorPage({
   reset,
 }: {
   error: Error & { digest?: string };

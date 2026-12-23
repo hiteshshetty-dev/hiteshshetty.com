@@ -58,6 +58,12 @@
         "type": "string",
         "format": "date",
         "description": "Date when the recommendation was given in YYYY-MM-DD format"
+      },
+      "excerpt": {
+        "type": "string",
+        "description": "Word-for-word sentence(s) from recommendationText, shown first",
+        "minLength": 10,
+        "maxLength": 300
       }
     },
     "required": [
@@ -69,9 +75,9 @@
       "recommendationText",
       "recommenderLinkedIn",
       "recommenderProfilePhoto",
-      "date"
+      "date",
+      "excerpt"
     ],
     "additionalProperties": false
   }
 }
-

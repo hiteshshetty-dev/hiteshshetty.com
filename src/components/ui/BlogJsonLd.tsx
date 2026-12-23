@@ -14,7 +14,6 @@ interface BlogJsonLdProps {
   url: string;
   image: string;
   tags: string[];
-  readingTime: string;
 }
 
 export default function BlogJsonLd({
@@ -25,7 +24,6 @@ export default function BlogJsonLd({
   url,
   image,
   tags,
-  readingTime,
 }: BlogJsonLdProps) {
   const jsonLd = {
     "@context": "https://schema.org",
@@ -51,9 +49,6 @@ export default function BlogJsonLd({
         url: url,
         keywords: tags.join(", "),
         articleSection: "Technology",
-        wordCount: readingTime.includes("min")
-          ? parseInt(readingTime, 10) * 200
-          : 1000,
       },
       generateBreadcrumbSchema(
         [

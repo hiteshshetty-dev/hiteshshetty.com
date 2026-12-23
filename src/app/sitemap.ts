@@ -14,22 +14,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
+  // Home and projects have no recorded change date, so none is claimed.
+  const latestPost = blogsData
+    .map(getBlogModifiedDate)
+    .toSorted((a, b) => b.localeCompare(a))[0];
+
   return [
     {
       url: baseUrl,
-      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 1,
     },
     {
       url: `${baseUrl}/projects`,
-      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${baseUrl}/blogs`,
-      lastModified: new Date(),
+      lastModified: new Date(latestPost),
       changeFrequency: "weekly",
       priority: 0.7,
     },

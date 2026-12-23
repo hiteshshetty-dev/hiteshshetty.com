@@ -26,3 +26,16 @@ export function getBlogModifiedDate(blog: {
 }): string {
   return blog.updated ?? blog.date;
 }
+
+/**
+ * "2026-06-25" -> "June 25, 2026". Dates without a time are parsed as UTC, so
+ * format in UTC too; otherwise builds west of UTC would show the day before.
+ */
+export function formatBlogDate(date: string): string {
+  return new Date(date).toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+    timeZone: "UTC",
+  });
+}

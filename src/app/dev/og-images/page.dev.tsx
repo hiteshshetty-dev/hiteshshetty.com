@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { OG_PAGES } from "@/components/ui/open-graph-image";
 import blogs from "@/data/blogs.json";
 
 export const metadata: Metadata = {
@@ -25,6 +26,18 @@ export default function OGImagesPage() {
             Development tool to generate and preview OG images for all blogs.
             Click on any blog to view its OG image template.
           </p>
+          <ul className="flex gap-4">
+            {Object.entries(OG_PAGES).map(([page, { file }]) => (
+              <li key={page}>
+                <Link
+                  href={`/dev/og-images/pages/${page}`}
+                  className="text-blue-600 underline"
+                >
+                  {file}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
 
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">

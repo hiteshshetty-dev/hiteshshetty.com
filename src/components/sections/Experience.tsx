@@ -1,127 +1,112 @@
+import Image from "next/image";
 import { HiChevronDown } from "react-icons/hi";
+import Emphasis from "@/components/ui/Emphasis";
+import SectionHeader from "@/components/ui/SectionHeader";
 import experienceData from "@/data/experience.json";
 
-interface Role {
-  uuid: string;
-  title: string;
-  period: string;
-  achievements: string[];
-}
-
-function RoleContent({ role }: { role: { achievements: string[] } }) {
+function Achievements({ items }: { items: string[] }) {
   return (
-    <ul className="space-y-3">
-      {role.achievements.map((achievement) => (
-        <li
-          key={achievement}
-          className="flex items-start gap-3 text-brand-navy"
-        >
-          <span className="flex-shrink-0 w-1.5 h-1.5 rounded-full bg-brand-rust mt-2" />
-          <span className="leading-relaxed">{achievement}</span>
+    <ul className="max-w-3xl space-y-3">
+      {items.map((item) => (
+        <li key={item} className="flex items-start gap-3 text-brand-navy">
+          <span
+            aria-hidden
+            className="mt-2.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-brand-rust"
+          />
+          <span className="leading-relaxed">
+            <Emphasis text={item} />
+          </span>
         </li>
       ))}
     </ul>
   );
 }
 
-function RoleCard({ role, isLast = false }: { role: Role; isLast?: boolean }) {
-  return (
-    <div
-      className={`relative pl-8 pb-8 border-l-2 border-brand-steel/30 ${
-        isLast ? "last:border-0" : ""
-      }`}
-    >
-      <div className="absolute left-0 top-0 w-4 h-4 -translate-x-[9px] rounded-full bg-brand-amber border-4 border-white" />
+const row = "md:grid md:grid-cols-[11rem_minmax(0,1fr)] md:gap-8";
 
-      <div className="bg-brand-beige/50 rounded-2xl p-6 hover:shadow-lg transition-shadow [will-change:box-shadow]">
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
-          <h4 className="text-xl font-semibold text-brand-navy mb-2 md:mb-0">
-            {role.title}
-          </h4>
-          <span className="inline-flex items-center px-4 py-1 rounded-full bg-brand-navy/10 text-brand-navy text-sm font-medium">
-            {role.period}
-          </span>
-        </div>
-
-        <div className="pt-4 border-t border-brand-navy/10">
-          <RoleContent role={role} />
-        </div>
-      </div>
-    </div>
-  );
-}
-
+/** Current role in full; earlier roles show title and dates, and open on click. */
 export default function Experience() {
   return (
     <section
+      id="experience"
       data-testid="professional-experience-section"
-      className="py-20 bg-white"
+      className="bg-white py-12 md:py-20"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-brand-navy mb-4">
-            Professional Experience
-          </h2>
-          <p className="text-lg text-brand-navy max-w-2xl mx-auto">
-            My journey in software engineering and product development
-          </p>
-        </div>
+        <SectionHeader
+          title="Experience"
+          description="At Contentstack since 2020: from consultant to managing 5 engineers."
+          descriptionTestId="experience-description"
+        />
 
-        <div className="space-y-12">
-          {experienceData.map((company) => {
-            const visibleRoles = company.roles.slice(0, 2);
-            const additionalRoles = company.roles.slice(2);
-            const hasMoreRoles = additionalRoles.length > 0;
-
-            return (
-              <div key={company.uuid} className="relative">
-                <div className="mb-8">
-                  <h3 className="text-2xl font-bold text-brand-navy font-sora mb-2">
+        {experienceData.map((company) => {
+          const [current, ...earlier] = company.roles;
+          return (
+            <div key={company.uuid}>
+              <div className="mb-6 flex items-center gap-4">
+                <span className="flex size-14 flex-none items-center justify-center rounded-xl border border-brand-navy/10 p-2">
+                  <Image
+                    src={company.logo}
+                    alt=""
+                    width={48}
+                    height={48}
+                    className="size-full object-contain"
+                  />
+                </span>
+                <div>
+                  <h3 className="text-2xl font-bold text-brand-navy">
                     {company.company}
                   </h3>
-                  <p className="text-brand-steel">{company.location}</p>
-                </div>
-
-                <div className="space-y-8">
-                  {visibleRoles.map((role) => (
-                    <RoleCard key={role.uuid} role={role} />
-                  ))}
-
-                  {hasMoreRoles && (
-                    <details className="group">
-                      <summary
-                        className="cursor-pointer list-none flex justify-center"
-                        data-testid="experience-expand-button"
-                      >
-                        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-brand-navy/20 hover:border-brand-amber/50 bg-white hover:bg-brand-amber/5 text-brand-navy hover:text-brand-navy font-medium transition-all duration-200">
-                          <span>
-                            View {additionalRoles.length} More Role
-                            {additionalRoles.length > 1 ? "s" : ""}
-                          </span>
-                          <HiChevronDown
-                            size={16}
-                            className="transition-transform duration-300 group-open:rotate-180 [will-change:transform]"
-                            aria-hidden="true"
-                          />
-                        </div>
-                      </summary>
-
-                      <div className="mt-6 space-y-8">
-                        {additionalRoles.map((role, index) => (
-                          <RoleCard
-                            key={role.uuid}
-                            role={role}
-                            isLast={index === additionalRoles.length - 1}
-                          />
-                        ))}
-                      </div>
-                    </details>
-                  )}
+                  <p className="text-brand-steel-dark">{company.location}</p>
                 </div>
               </div>
-            );
-          })}
-        </div>
+
+              <div
+                data-testid={`role-${current.uuid}`}
+                className={`border-t border-brand-navy/15 py-6 ${row}`}
+              >
+                <p className="mb-1 text-brand-steel-dark tabular-nums md:mb-0 md:pt-1">
+                  {current.period}
+                </p>
+                <div>
+                  <h4 className="mb-4 text-xl font-semibold text-brand-navy">
+                    {current.title}
+                  </h4>
+                  <Achievements items={current.achievements} />
+                </div>
+              </div>
+
+              {earlier.map((role) => (
+                <details
+                  key={role.uuid}
+                  data-testid={`role-${role.uuid}`}
+                  className="group border-t border-brand-navy/15 last:border-b"
+                >
+                  <summary
+                    className={`relative cursor-pointer list-none py-4 pr-10 transition-colors hover:bg-brand-beige [&::-webkit-details-marker]:hidden ${row}`}
+                  >
+                    <span className="block text-brand-steel-dark tabular-nums md:pt-0.5">
+                      {role.period}
+                    </span>
+                    <h4 className="text-lg font-semibold text-brand-navy">
+                      {role.title}
+                    </h4>
+                    <HiChevronDown
+                      size={22}
+                      aria-hidden
+                      className="absolute right-2 top-1/2 -translate-y-1/2 text-brand-navy transition-transform group-open:rotate-180"
+                    />
+                  </summary>
+                  <div className={`pb-6 pt-1 ${row}`}>
+                    <div className="md:col-start-2">
+                      <Achievements items={role.achievements} />
+                    </div>
+                  </div>
+                </details>
+              ))}
+            </div>
+          );
+        })}
       </div>
     </section>
   );

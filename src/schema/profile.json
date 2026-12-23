@@ -74,6 +74,18 @@
       "type": "string",
       "format": "uri",
       "description": "X (Twitter) profile URL"
+    },
+    "headline": {
+      "type": "string",
+      "description": "One-line pitch shown in the hero",
+      "minLength": 10,
+      "maxLength": 120
+    },
+    "intro": {
+      "type": "string",
+      "description": "Short hero paragraph. The longer bio feeds structured data and llms.txt",
+      "minLength": 10,
+      "maxLength": 300
     }
   },
   "required": [
@@ -85,7 +97,9 @@
     "description",
     "email",
     "linkedin",
-    "github"
+    "github",
+    "headline",
+    "intro"
   ],
   "additionalProperties": false
 }

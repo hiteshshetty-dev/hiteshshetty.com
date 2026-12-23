@@ -1,24 +1,9 @@
 import Link from "next/link";
 import { HiArrowRight } from "react-icons/hi";
 import ProjectCardServer from "@/components/projects/ProjectCardServer";
+import SectionHeader from "@/components/ui/SectionHeader";
 import projectsData from "@/data/projects.json";
-
-interface Project {
-  uuid: string;
-  title: string;
-  subtitle: string;
-  description: string;
-  tech: string[];
-  type: string;
-  featured: boolean;
-  company?: string;
-  previews?: string[];
-  links?: {
-    github?: string;
-    demo?: string;
-    npm?: string;
-  };
-}
+import type { Project } from "@/types/project";
 
 export default function FeaturedProjects() {
   const featuredProjects = (projectsData as Project[]).filter(
@@ -26,24 +11,25 @@ export default function FeaturedProjects() {
   );
 
   return (
-    <section data-testid="featured-projects-section" className="py-20 bg-brand-beige">
+    <section
+      id="projects"
+      data-testid="featured-projects-section"
+      className="py-12 md:py-20 bg-brand-beige"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-brand-navy font-sora mb-4">
-            Featured Projects
-          </h2>
-          <p data-testid="featured-projects-description" className="text-lg text-brand-navy max-w-2xl mx-auto">
-            Showcase of my work in building scalable platforms and innovative
-            solutions
-          </p>
-        </div>
+        <SectionHeader
+          title="Featured projects"
+          description="Two editors I built at Contentstack, and two projects of my own."
+          descriptionTestId="featured-projects-description"
+        />
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
-          {featuredProjects.map((project) => (
+          {featuredProjects.map((project, index) => (
             <ProjectCardServer
               key={project.uuid}
               project={project}
-              variant={project.type as "personal" | "professional"}
+              // First and last card span two columns, so four cards fill two rows.
+              wide={index === 0 || index === featuredProjects.length - 1}
             />
           ))}
         </div>
@@ -55,7 +41,7 @@ export default function FeaturedProjects() {
             data-testid="featured-projects-view-all-link"
             data-hover-sound="thup"
           >
-            View All Projects
+            All projects
             <HiArrowRight
               className="group-hover:translate-x-1 transition-transform [will-change:transform]"
               size={20}

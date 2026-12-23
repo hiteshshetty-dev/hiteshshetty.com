@@ -19,26 +19,36 @@
           },
           "skills": {
             "type": "array",
-            "description": "Skills in this category",
+            "description": "Skills shown as logo tiles",
             "minItems": 1,
+            "uniqueItems": true,
             "items": {
               "type": "object",
               "properties": {
                 "name": {
                   "type": "string",
-                  "description": "Skill name",
                   "minLength": 1,
-                  "maxLength": 50
+                  "maxLength": 60
                 },
                 "icon": {
                   "type": "string",
-                  "description": "Icon identifier for the skill",
-                  "minLength": 1,
-                  "maxLength": 50
+                  "description": "Key in the iconMap of Skills.tsx",
+                  "pattern": "^[a-z0-9-]+$"
                 }
               },
               "required": ["name", "icon"],
               "additionalProperties": false
+            }
+          },
+          "more": {
+            "type": "array",
+            "description": "Skills without a well-known logo, listed as text under the tiles",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 60
             }
           }
         },

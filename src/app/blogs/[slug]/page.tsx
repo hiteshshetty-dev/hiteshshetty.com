@@ -39,6 +39,7 @@ export async function generateMetadata({
     publisher: "Hitesh Shetty",
     alternates: {
       canonical: url,
+      types: { "text/markdown": `${url}.md` },
     },
     openGraph: {
       title,

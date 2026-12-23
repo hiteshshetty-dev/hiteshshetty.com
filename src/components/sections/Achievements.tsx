@@ -1,77 +1,95 @@
 import type { IconType } from "react-icons";
 import { GiTrophy } from "react-icons/gi";
-import { HiLightningBolt, HiShieldCheck } from "react-icons/hi";
+import { HiAcademicCap, HiLightningBolt, HiShieldCheck } from "react-icons/hi";
+import SectionHeader from "@/components/ui/SectionHeader";
 import achievementsData from "@/data/achievements.json";
+import educationData from "@/data/education.json";
 
-const iconMap: Record<string, IconType> = {
-  hackathon: HiLightningBolt,
-  security: HiShieldCheck,
-  project: GiTrophy,
-};
-
-const colorMap: Record<string, { bg: string; icon: string; border: string }> = {
+const badges: Record<string, { Icon: IconType; color: string }> = {
+  project: {
+    Icon: GiTrophy,
+    color: "border-brand-steel/30 bg-brand-steel/10 text-brand-steel",
+  },
   hackathon: {
-    bg: "bg-brand-amber/10",
-    icon: "text-brand-amber",
-    border: "border-brand-amber/30",
+    Icon: HiLightningBolt,
+    color: "border-brand-amber/40 bg-brand-amber/10 text-brand-amber",
   },
   security: {
-    bg: "bg-brand-rust/10",
-    icon: "text-brand-rust",
-    border: "border-brand-rust/30",
+    Icon: HiShieldCheck,
+    color: "border-brand-rust/30 bg-brand-rust/10 text-brand-rust",
   },
-  project: {
-    bg: "bg-brand-steel/10",
-    icon: "text-brand-steel",
-    border: "border-brand-steel/30",
+  education: {
+    Icon: HiAcademicCap,
+    color: "border-brand-navy/20 bg-brand-navy/10 text-brand-navy",
   },
 };
+
+interface AwardCardProps {
+  testId: string;
+  type: string;
+  when: string;
+  title: string;
+  description: string;
+}
+
+function AwardCard({ testId, type, when, title, description }: AwardCardProps) {
+  const { Icon, color } = badges[type];
+  return (
+    <li
+      data-testid={testId}
+      className="flex gap-4 rounded-2xl border border-brand-navy/10 bg-white p-5 text-brand-navy md:flex-col md:p-6"
+    >
+      <span
+        className={`flex size-14 flex-none items-center justify-center rounded-xl border-2 ${color}`}
+      >
+        <Icon size={28} aria-hidden />
+      </span>
+      <div>
+        <p className="mb-1 text-sm text-brand-steel-dark tabular-nums">
+          {when}
+        </p>
+        <h3 className="mb-1 text-lg font-bold">{title}</h3>
+        <p className="leading-relaxed">{description}</p>
+      </div>
+    </li>
+  );
+}
 
 export default function Achievements() {
   return (
-    <section data-testid="achievements-section" className="py-20 bg-white">
+    <section
+      id="achievements"
+      data-testid="achievements-section"
+      className="bg-brand-beige py-12 md:py-20"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-brand-navy font-sora mb-4">
-            Achievements & Awards
-          </h2>
-          <p data-testid="achievements-description" className="text-lg text-brand-navy max-w-2xl mx-auto">
-            Recognition for innovation, security, and technical excellence
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {achievementsData.map((achievement) => {
-            const Icon = iconMap[achievement.type];
-            const colors = colorMap[achievement.type];
-
-            return (
-              <div
-                key={achievement.uuid}
-                data-testid={`achievement-card-${achievement.uuid}`}
-                className="bg-brand-beige/50 rounded-2xl p-6 border border-brand-navy/10 hover:shadow-lg transition-all duration-300 [will-change:box-shadow]"
-              >
-                <div
-                  className={`w-14 h-14 rounded-xl ${colors.bg} border-2 ${colors.border} flex items-center justify-center mb-4`}
-                >
-                  {Icon && <Icon className={colors.icon} size={28} />}
-                </div>
-
-                <span data-testid={`achievement-year-${achievement.uuid}`} className="inline-block px-3 py-1 rounded-full bg-brand-navy/10 text-brand-navy text-xs font-medium mb-3">
-                  {achievement.year}
-                </span>
-
-                <h3 className="text-xl font-bold text-brand-navy font-sora mb-3">
-                  {achievement.title}
-                </h3>
-
-                <p data-testid={`achievement-description-${achievement.uuid}`} className="text-brand-navy text-sm leading-relaxed">
-                  {achievement.description}
-                </p>
-              </div>
-            );
-          })}
-        </div>
+        <SectionHeader
+          title="Awards and education"
+          description="Company awards, a hackathon and a bug bounty."
+          descriptionTestId="achievements-description"
+        />
+        <ul className="grid gap-4 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
+          {achievementsData.map((achievement) => (
+            <AwardCard
+              key={achievement.uuid}
+              testId={`achievement-${achievement.uuid}`}
+              type={achievement.type}
+              when={achievement.year.replace("-", "–")}
+              title={achievement.title}
+              description={achievement.description}
+            />
+          ))}
+          {educationData.map((education) => (
+            <AwardCard
+              key={education.uuid}
+              testId={`education-${education.uuid}`}
+              type="education"
+              when={education.period}
+              title={`${education.degree} in ${education.field}`}
+              description={`${education.institution}, CGPA ${education.cgpa}/10`}
+            />
+          ))}
+        </ul>
       </div>
     </section>
   );

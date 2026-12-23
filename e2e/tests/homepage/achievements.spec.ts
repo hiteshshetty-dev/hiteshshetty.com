@@ -1,86 +1,69 @@
-import { test, expect } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 
-test.describe("Homepage - Achievements & Awards Section", () => {
+const achievements = [
+  {
+    uuid: "above-and-beyond-award-3x",
+    title: "Above and Beyond Award (3x)",
+    year: "2023–2025",
+    description: "Q1 2023, Q1 2025 and Q2 2025",
+  },
+  {
+    uuid: "winner-of-devfest-2023",
+    title: "Winner, DevFest 2023",
+    year: "2023",
+    description: "3D asset viewer",
+  },
+  {
+    uuid: "winner-of-security-bug-bounty-2023",
+    title: "Winner, Security Bug Bounty 2023",
+    year: "2023",
+    description: "high-severity production vulnerability",
+  },
+  {
+    uuid: "winner-of-vcet-national-level-project-showcase",
+    title: "Winner, VCET National Level Project Showcase",
+    year: "2021",
+    description: "certificate verification",
+  },
+  {
+    uuid: "winner-of-elixir-open-source-software-demonstration",
+    title: "Winner, Elixir Open Source Software Demonstration",
+    year: "2020",
+    description: "NGINX load balancing",
+  },
+];
+
+test.describe("Homepage - Awards and Education Section", () => {
   test.beforeEach(async ({ page }) => {
     await page.goto("/");
-    await page.waitForLoadState("networkidle");
   });
 
-  test("should display Achievements & Awards section", async ({ page }) => {
-    const achievementsSection = page.getByTestId("achievements-section");
-    await expect(achievementsSection).toBeVisible();
-
-    const sectionHeading = page.getByRole("heading", { name: "Achievements & Awards", level: 2 });
-    await expect(sectionHeading).toBeVisible();
+  test("should show the heading and description", async ({ page }) => {
+    const section = page.getByTestId("achievements-section");
+    await expect(
+      section.getByRole("heading", { name: "Awards and education", level: 2 }),
+    ).toBeVisible();
+    await expect(page.getByTestId("achievements-description")).toContainText(
+      "Company awards, a hackathon and a bug bounty",
+    );
   });
 
-  test("should display section description", async ({ page }) => {
-    const description = page.getByTestId("achievements-description");
-    await expect(description).toBeVisible();
-    await expect(description).toContainText("Recognition for innovation, security, and technical excellence");
-  });
+  for (const achievement of achievements) {
+    test(`should show ${achievement.title}`, async ({ page }) => {
+      const row = page.getByTestId(`achievement-${achievement.uuid}`);
+      await expect(
+        row.getByRole("heading", { name: achievement.title, level: 3 }),
+      ).toBeVisible();
+      await expect(row).toContainText(achievement.year);
+      await expect(row).toContainText(achievement.description);
+    });
+  }
 
-  test("should display Above and Beyond Award", async ({ page }) => {
-    const awardCard = page.getByTestId("achievement-card-above-and-beyond-award-3x");
-    await expect(awardCard).toBeVisible();
-    
-    const award = page.getByRole("heading", { name: /Above and Beyond Award/i, level: 3 });
-    await expect(award).toBeVisible();
-    
-    const year = page.getByTestId("achievement-year-above-and-beyond-award-3x");
-    await expect(year).toBeVisible();
-    await expect(year).toContainText("2023-2025");
-    
-    const description = page.getByTestId("achievement-description-above-and-beyond-award-3x");
-    await expect(description).toBeVisible();
-    await expect(description).toContainText("Q1 2023, Q1 2025 and Q2 2025");
-  });
-
-  test("should display DevFest 2023 award", async ({ page }) => {
-    const awardCard = page.getByTestId("achievement-card-winner-of-devfest-2023");
-    await expect(awardCard).toBeVisible();
-    
-    const award = page.getByRole("heading", { name: /Winner, DevFest 2023/i, level: 3 });
-    await expect(award).toBeVisible();
-    
-    const year = page.getByTestId("achievement-year-winner-of-devfest-2023");
-    await expect(year).toBeVisible();
-    await expect(year).toContainText("2023");
-  });
-
-  test("should display Security Bug Bounty 2023 award", async ({ page }) => {
-    const awardCard = page.getByTestId("achievement-card-winner-of-security-bug-bounty-2023");
-    await expect(awardCard).toBeVisible();
-    
-    const award = page.getByRole("heading", { name: /Winner, Security Bug Bounty 2023/i, level: 3 });
-    await expect(award).toBeVisible();
-    
-    const year = page.getByTestId("achievement-year-winner-of-security-bug-bounty-2023");
-    await expect(year).toBeVisible();
-    await expect(year).toContainText("2023");
-  });
-
-  test("should display VCET National Level Project Showcase award", async ({ page }) => {
-    const awardCard = page.getByTestId("achievement-card-winner-of-vcet-national-level-project-showcase");
-    await expect(awardCard).toBeVisible();
-    
-    const award = page.getByRole("heading", { name: /Winner, VCET National Level Project Showcase/i, level: 3 });
-    await expect(award).toBeVisible();
-    
-    const year = page.getByTestId("achievement-year-winner-of-vcet-national-level-project-showcase");
-    await expect(year).toBeVisible();
-    await expect(year).toContainText("2021");
-  });
-
-  test("should display Elixir Open Source Software Demonstration award", async ({ page }) => {
-    const awardCard = page.getByTestId("achievement-card-winner-of-elixir-open-source-software-demonstration");
-    await expect(awardCard).toBeVisible();
-    
-    const award = page.getByRole("heading", { name: /Winner, Elixir Open Source Software Demonstration/i, level: 3 });
-    await expect(award).toBeVisible();
-    
-    const year = page.getByTestId("achievement-year-winner-of-elixir-open-source-software-demonstration");
-    await expect(year).toBeVisible();
-    await expect(year).toContainText("2020");
+  test("should show the degree", async ({ page }) => {
+    const card = page.getByTestId("education-be-it");
+    await expect(card).toContainText(
+      "Bachelor of Engineering in Information Technology",
+    );
+    await expect(card).toContainText("Mumbai University");
   });
 });

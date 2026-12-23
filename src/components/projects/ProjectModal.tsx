@@ -1,53 +1,151 @@
 import Image from "next/image";
-import { useEffect, useId, useRef } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import {
   HiChevronLeft,
   HiChevronRight,
   HiExternalLink,
+  HiPlay,
+  HiStop,
   HiX,
 } from "react-icons/hi";
 import { SiGithub } from "react-icons/si";
-
-interface Project {
-  uuid: string;
-  title: string;
-  subtitle: string;
-  description: string;
-  tech: string[];
-  type: string;
-  featured: boolean;
-  company?: string;
-  previews?: string[];
-  links?: {
-    github?: string;
-    demo?: string;
-    npm?: string;
-  };
-}
+import type { Project } from "@/types/project";
 
 interface ProjectModalProps {
+  /** The dialog is open while a project is set. */
   project: Project | null;
-  isOpen: boolean;
   onClose: () => void;
-  currentImageIndex: number;
-  onPrevImage: () => void;
-  onNextImage: () => void;
-  onImageSelect: (index: number) => void;
-  isImageLoading: boolean;
-  onImageLoad: () => void;
 }
 
-export default function ProjectModal({
-  project,
-  isOpen,
-  onClose,
-  currentImageIndex,
-  onPrevImage,
-  onNextImage,
-  onImageSelect,
-  isImageLoading,
-  onImageLoad,
-}: ProjectModalProps) {
+const navButton =
+  "absolute top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-full bg-brand-charcoal/80 hover:bg-brand-charcoal text-white transition-colors";
+
+/**
+ * Screenshots, then the screen recording. Recordings are multi-megabyte GIFs,
+ * so that slide shows a still first frame until the visitor presses play.
+ */
+function ProjectGallery({ project }: { project: Project }) {
+  const [index, setIndex] = useState(0);
+  const [isPlaying, setIsPlaying] = useState(false);
+
+  const { animation } = project;
+  const slides = [
+    ...(project.previews ?? []),
+    ...(animation ? [animation.poster] : []),
+  ];
+  if (slides.length === 0) return null;
+
+  const isAnimationSlide = Boolean(animation) && index === slides.length - 1;
+  const src =
+    animation && isAnimationSlide && isPlaying ? animation.url : slides[index];
+
+  const goTo = (next: number) => {
+    setIndex((next + slides.length) % slides.length);
+    setIsPlaying(false);
+  };
+
+  return (
+    <div className="mb-6">
+      <div className="relative aspect-video overflow-hidden rounded-xl border border-brand-navy/10 bg-brand-navy/5">
+        <Image
+          key={src}
+          src={src}
+          alt={
+            isAnimationSlide
+              ? `Screen recording of ${project.title}`
+              : `Screenshot ${index + 1} of ${project.title}`
+          }
+          fill
+          className="object-contain"
+          sizes="(max-width: 896px) 100vw, 848px"
+          loading="eager"
+          data-project-title={project.title}
+          data-image-index={index}
+        />
+
+        {/* One button for play and stop, so keyboard focus stays on it. */}
+        {animation && isAnimationSlide && (
+          <button
+            type="button"
+            onClick={() => setIsPlaying(!isPlaying)}
+            data-umami-event={
+              isPlaying ? "Stop Project Recording" : "Play Project Recording"
+            }
+            data-umami-event-project-title={project.title}
+            className={`absolute left-1/2 inline-flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-brand-amber px-4 py-2 font-medium text-brand-charcoal shadow-lg transition-colors hover:bg-brand-beige ${
+              isPlaying
+                ? "bottom-3"
+                : "top-1/2 -translate-y-1/2 sm:px-5 sm:py-3"
+            }`}
+          >
+            {isPlaying ? (
+              <>
+                <HiStop size={22} aria-hidden />
+                <span>
+                  Stop<span className="max-sm:sr-only"> recording</span>
+                </span>
+              </>
+            ) : (
+              <>
+                <HiPlay size={22} aria-hidden />
+                <span>
+                  Play <span className="max-sm:sr-only">recording </span>(
+                  {Math.round(animation.sizeMb)} MB)
+                </span>
+              </>
+            )}
+          </button>
+        )}
+
+        {slides.length > 1 && (
+          <>
+            <button
+              type="button"
+              onClick={() => goTo(index - 1)}
+              className={`${navButton} left-2`}
+              aria-label="Previous image"
+            >
+              <HiChevronLeft size={24} aria-hidden />
+            </button>
+            <button
+              type="button"
+              onClick={() => goTo(index + 1)}
+              className={`${navButton} right-2`}
+              aria-label="Next image"
+            >
+              <HiChevronRight size={24} aria-hidden />
+            </button>
+          </>
+        )}
+      </div>
+
+      {slides.length > 1 && (
+        <div className="mt-2 flex items-center justify-center">
+          {slides.map((slide, slideIndex) => (
+            <button
+              key={slide}
+              type="button"
+              onClick={() => goTo(slideIndex)}
+              className="group flex h-8 min-w-6 items-center justify-center px-1"
+              aria-label={`Go to image ${slideIndex + 1}`}
+              aria-current={slideIndex === index}
+            >
+              <span
+                className={`h-2 rounded-full transition-all ${
+                  slideIndex === index
+                    ? "w-8 bg-brand-navy"
+                    : "w-2 bg-brand-navy/40 group-hover:bg-brand-navy/70"
+                }`}
+              />
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default function ProjectModal({ project, onClose }: ProjectModalProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
 
@@ -57,9 +155,9 @@ export default function ProjectModal({
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
-    if (isOpen && project && !dialog.open) dialog.showModal();
-    if (!isOpen && dialog.open) dialog.close();
-  }, [isOpen, project]);
+    if (project && !dialog.open) dialog.showModal();
+    if (!project && dialog.open) dialog.close();
+  }, [project]);
 
   // Keep React state in sync however the dialog closes (Esc, outside click, button).
   useEffect(() => {
@@ -122,112 +220,52 @@ export default function ProjectModal({
               <span
                 className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-medium ${
                   project.type === "professional"
-                    ? "bg-brand-rust/10 text-brand-rust"
+                    ? "bg-brand-rust/10 text-brand-navy"
                     : "bg-brand-amber/20 text-brand-navy"
                 }`}
               >
                 {project.type === "professional" ? "Professional" : "Personal"}
               </span>
               {project.company && (
-                <span className="ml-2 text-xs text-brand-steel">
+                <span className="ml-2 text-xs text-brand-steel-dark">
                   @ {project.company}
                 </span>
               )}
             </div>
 
-            <h1
+            <h2
               id={titleId}
               className="text-2xl md:text-3xl font-bold text-brand-navy font-sora mb-2"
             >
               {project.title}
-            </h1>
-            <p className="text-lg text-brand-steel font-medium mb-4">
+            </h2>
+            <p className="text-lg text-brand-steel-dark font-medium mb-4">
               {project.subtitle}
             </p>
 
-            {project.previews && project.previews.length > 0 && (
-              <div className="relative w-full max-w-2xl mx-auto mb-6">
-                <div className="relative flex items-center justify-center rounded-xl overflow-hidden bg-brand-navy/5 border border-brand-navy/10 min-h-[350px]">
-                  {isImageLoading && (
-                    <div className="absolute inset-0 w-full h-full flex items-center justify-center bg-gradient-to-r from-brand-navy/5 via-brand-navy/10 to-brand-navy/5 animate-pulse [will-change:opacity]">
-                      <div className="flex flex-col items-center gap-4">
-                        <div className="relative">
-                          <div className="w-10 h-10 border-3 border-brand-navy/20 rounded-full"></div>
-                          <div className="absolute top-0 left-0 w-10 h-10 border-3 border-transparent border-t-brand-navy rounded-full animate-spin [will-change:transform]"></div>
-                        </div>
-                        <p className="text-brand-steel text-sm font-medium">
-                          Loading preview...
-                        </p>
-                      </div>
-                    </div>
-                  )}
-
-                  <div
-                    className={`transition-all duration-500 ease-out [will-change:transform,opacity] ${
-                      isImageLoading
-                        ? "opacity-0 scale-95"
-                        : "opacity-100 scale-100"
-                    }`}
-                  >
-                    <Image
-                      src={project.previews[currentImageIndex]}
-                      alt={`Screenshot ${currentImageIndex + 1} of ${project.title} project showing ${project.description.substring(0, 100)}...`}
-                      width={600}
-                      height={350}
-                      className="w-full h-auto"
-                      sizes="(max-width: 768px) 100vw, 600px"
-                      onLoad={onImageLoad}
-                      priority={currentImageIndex === 0}
-                      data-project-title={project.title}
-                      data-image-index={currentImageIndex}
-                    />
-                  </div>
-
-                  {project.previews.length > 1 && (
-                    <>
-                      <button
-                        type="button"
-                        onClick={onPrevImage}
-                        className="absolute left-2 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-full bg-brand-charcoal/80 hover:bg-brand-charcoal text-white transition-colors"
-                        aria-label="Previous image"
-                      >
-                        <HiChevronLeft size={24} />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={onNextImage}
-                        className="absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-full bg-brand-charcoal/80 hover:bg-brand-charcoal text-white transition-colors"
-                        aria-label="Next image"
-                      >
-                        <HiChevronRight size={24} />
-                      </button>
-                    </>
-                  )}
-                </div>
-
-                {project.previews.length > 1 && (
-                  <div className="flex items-center justify-center gap-2 mt-4">
-                    {project.previews.map((preview, index) => (
-                      <button
-                        key={preview}
-                        type="button"
-                        onClick={() => onImageSelect(index)}
-                        className={`w-2 h-2 rounded-full transition-all ${
-                          index === currentImageIndex
-                            ? "bg-brand-navy w-8"
-                            : "bg-brand-navy/30 hover:bg-brand-navy/50"
-                        }`}
-                        aria-label={`Go to image ${index + 1}`}
-                      />
-                    ))}
-                  </div>
-                )}
-              </div>
-            )}
-
-            <p className="text-brand-navy/80 leading-relaxed mb-6">
+            <p className="text-brand-navy leading-relaxed mb-6">
               {project.description}
             </p>
+
+            <ProjectGallery key={project.uuid} project={project} />
+
+            {project.highlights && (
+              <dl className="mb-8 border-b border-brand-navy/15">
+                {project.highlights.map((highlight) => (
+                  <div
+                    key={highlight.title}
+                    className="border-t border-brand-navy/15 py-3 sm:grid sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-6"
+                  >
+                    <dt className="font-semibold text-brand-navy">
+                      {highlight.title}
+                    </dt>
+                    <dd className="leading-relaxed text-brand-navy">
+                      {highlight.text}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            )}
 
             <div className="flex flex-wrap gap-2 mb-6">
               {project.tech.map((tech) => (
@@ -240,10 +278,19 @@ export default function ProjectModal({
               ))}
             </div>
 
-            {(project.links?.github ||
-              project.links?.demo ||
-              project.links?.npm) && (
+            {project.links && (
               <div className="flex flex-wrap items-center gap-4 pt-4 border-t border-brand-navy/10">
+                {project.links.docs && (
+                  <a
+                    href={project.links.docs}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2 bg-brand-navy text-white rounded-lg hover:bg-brand-navy/90 transition-colors"
+                  >
+                    <HiExternalLink size={18} aria-hidden />
+                    <span>Product page</span>
+                  </a>
+                )}
                 {project.links.github && (
                   <a
                     href={project.links.github}
@@ -271,7 +318,7 @@ export default function ProjectModal({
                     href={project.links.npm}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2 bg-brand-rust text-white rounded-lg hover:bg-brand-rust/90 transition-colors"
+                    className="inline-flex items-center gap-2 px-4 py-2 border border-brand-navy/30 text-brand-navy rounded-lg hover:border-brand-navy transition-colors"
                   >
                     <HiExternalLink size={18} />
                     <span>NPM Package</span>

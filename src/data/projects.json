@@ -1,56 +1,9 @@
 [
   {
-    "uuid": "virtual-ig",
-    "title": "Virtual IG",
-    "subtitle": "Real-time Interview Platform",
-    "description": "Collaborative coding platform for remote technical interviews: interviewer and candidate edit the same code live, with no screen sharing, in private rooms shared by link.",
-    "tech": [
-      "WebSockets",
-      "Yjs",
-      "Slate.js",
-      "React",
-      "NestJS",
-      "MongoDB"
-    ],
-    "type": "personal",
-    "featured": true,
-    "links": {
-      "demo": "https://virtual-ig-ui.vercel.app/#/"
-    },
-    "previews": [
-      "https://images.contentstack.io/v3/assets/blt1e7f8356c41ea09e/blt9101ccebfecdc005/virtual-ig-1?format=webp&height=450&environment=production",
-      "https://images.contentstack.io/v3/assets/blt1e7f8356c41ea09e/bltd7fb761cd2dcd79d/virtual-ig.gif?environment=production"
-    ]
-  },
-  {
-    "uuid": "offline-detector",
-    "title": "Offline Detector",
-    "subtitle": "Open-Source npm Package",
-    "description": "1 KB TypeScript package for reliable online/offline detection across Chrome, Firefox and Safari, with fallbacks for inconsistent browser network states. 500+ weekly npm downloads.",
-    "tech": [
-      "TypeScript",
-      "Next.js",
-      "Lerna",
-      "Rollup",
-      "npm"
-    ],
-    "type": "personal",
-    "featured": true,
-    "links": {
-      "demo": "https://hiteshshetty-dev.github.io/offline-detector/",
-      "npm": "https://www.npmjs.com/package/offline-detector",
-      "github": "https://github.com/hiteshshetty-dev/offline-detector"
-    },
-    "previews": [
-      "https://images.contentstack.io/v3/assets/blt1e7f8356c41ea09e/bltaab19018d66ffed9/offline-ig-1?format=webp&height=450&environment=production",
-      "https://images.contentstack.io/v3/assets/blt1e7f8356c41ea09e/blte3b5a057f60a817b/offline-detector.gif?environment=production"
-    ]
-  },
-  {
     "uuid": "visual-editing-platform",
     "title": "Visual Builder",
     "subtitle": "Live Visual Editing for Contentstack",
-    "description": "Led the architecture of Visual Builder, Contentstack's visual editor: micro-frontends with Module Federation, iframe sandboxing with postMessage for live inline editing, and partial-data patching. Cut API calls by 20% by deduplicating fetches with React Query.",
+    "description": "Contentstack's visual editor: authors edit content inline, on a live view of their own website. I led the architecture with a team of 5.",
     "tech": [
       "React",
       "Module Federation",
@@ -62,52 +15,170 @@
     "featured": true,
     "company": "Contentstack",
     "previews": [
-      "https://images.contentstack.io/v3/assets/blt1e7f8356c41ea09e/blt9a432f18e3559370/visual-builder-1?format=webp&height=450&environment=production",
-      "https://images.contentstack.io/v3/assets/blt1e7f8356c41ea09e/blt4fae2eb6db0a06d6/visual-builder-2?format=webp&environment=production",
-      "https://images.contentstack.io/v3/assets/blt1e7f8356c41ea09e/bltfb2f15f99ef07121/visual-builder-3?format=webp&environment=production",
-      "https://images.contentstack.io/v3/assets/blt1e7f8356c41ea09e/blt9511f3e2a7d2b067/visual-builder.gif?environment=production"
+      "https://images.contentstack.io/v3/assets/blt1e7f8356c41ea09e/blt9a432f18e3559370/visual-builder-1?environment=production&format=webp&width=1200&quality=80",
+      "https://images.contentstack.io/v3/assets/blt1e7f8356c41ea09e/blt4fae2eb6db0a06d6/visual-builder-2?environment=production&format=webp&width=1200&quality=80",
+      "https://images.contentstack.io/v3/assets/blt1e7f8356c41ea09e/bltfb2f15f99ef07121/visual-builder-3?environment=production&format=webp&width=1200&quality=80"
+    ],
+    "animation": {
+      "url": "https://images.contentstack.io/v3/assets/blt1e7f8356c41ea09e/blt9511f3e2a7d2b067/visual-builder.gif?environment=production",
+      "poster": "https://images.contentstack.io/v3/assets/blt1e7f8356c41ea09e/blt9511f3e2a7d2b067/visual-builder.gif?environment=production&frame=1&format=webp&width=1200&quality=80",
+      "sizeMb": 13.4
+    },
+    "links": {
+      "docs": "https://www.contentstack.com/docs/headless-cms/about-visual-editor"
+    },
+    "highlights": [
+      {
+        "title": "Sandboxed page",
+        "text": "The website being edited runs in a sandboxed iframe. The editor and the page talk through postMessage, which carries the live inline edits."
+      },
+      {
+        "title": "Micro-frontends",
+        "text": "The editor is split into separate front ends with Module Federation."
+      },
+      {
+        "title": "Partial-data patching",
+        "text": "An edit patches only the data that changed."
+      },
+      {
+        "title": "Fewer requests",
+        "text": "Deduplicating fetches with React Query cut API calls by 20%."
+      },
+      {
+        "title": "Open-source side",
+        "text": "I also maintain the Live Preview SDK, the open-source package that connects a website to the editor."
+      }
+    ]
+  },
+  {
+    "uuid": "virtual-ig",
+    "title": "Virtual IG",
+    "subtitle": "Real-time Interview Platform",
+    "description": "A coding platform for remote technical interviews: interviewer and candidate edit the same code live, with no screen sharing.",
+    "tech": ["WebSockets", "Yjs", "Slate.js", "React", "NestJS", "MongoDB"],
+    "type": "personal",
+    "featured": true,
+    "links": {
+      "demo": "https://virtual-ig-ui.vercel.app/#/"
+    },
+    "previews": [
+      "https://images.contentstack.io/v3/assets/blt1e7f8356c41ea09e/blt9101ccebfecdc005/virtual-ig-1?environment=production&format=webp&width=1200&quality=80"
+    ],
+    "animation": {
+      "url": "https://images.contentstack.io/v3/assets/blt1e7f8356c41ea09e/bltd7fb761cd2dcd79d/virtual-ig.gif?environment=production",
+      "poster": "https://images.contentstack.io/v3/assets/blt1e7f8356c41ea09e/bltd7fb761cd2dcd79d/virtual-ig.gif?environment=production&frame=1&format=webp&width=1200&quality=80",
+      "sizeMb": 2.2
+    },
+    "highlights": [
+      {
+        "title": "Live editing",
+        "text": "Yjs and WebSockets keep the interviewer's and the candidate's code in sync."
+      },
+      {
+        "title": "Private rooms",
+        "text": "Each interview gets its own room, shared by link."
+      }
+    ]
+  },
+  {
+    "uuid": "offline-detector",
+    "title": "Offline Detector",
+    "subtitle": "Open-Source npm Package",
+    "description": "A 1 KB TypeScript package that tells a web app whether the browser is online, in Chrome, Firefox and Safari. About 500 weekly npm downloads.",
+    "tech": ["TypeScript", "Next.js", "Lerna", "Rollup", "npm"],
+    "type": "personal",
+    "featured": true,
+    "links": {
+      "demo": "https://hiteshshetty-dev.github.io/offline-detector/",
+      "npm": "https://www.npmjs.com/package/offline-detector",
+      "github": "https://github.com/hiteshshetty-dev/offline-detector"
+    },
+    "previews": [
+      "https://images.contentstack.io/v3/assets/blt1e7f8356c41ea09e/bltaab19018d66ffed9/offline-ig-1?environment=production&format=webp&width=1200&quality=80"
+    ],
+    "animation": {
+      "url": "https://images.contentstack.io/v3/assets/blt1e7f8356c41ea09e/blte3b5a057f60a817b/offline-detector.gif?environment=production",
+      "poster": "https://images.contentstack.io/v3/assets/blt1e7f8356c41ea09e/blte3b5a057f60a817b/offline-detector.gif?environment=production&frame=1&format=webp&width=1200&quality=80",
+      "sizeMb": 2.1
+    },
+    "highlights": [
+      {
+        "title": "Fallbacks",
+        "text": "Built-in fallbacks cover browsers that report their network state inconsistently."
+      }
     ]
   },
   {
     "uuid": "json-rich-text-editor",
     "title": "JSON Rich Text Editor",
     "subtitle": "Block-Based Document Editor",
-    "description": "Designed and built a JSON-based rich text editor with drag-and-drop, tables, and paste from Google Docs and Word. Optimized rendering so large documents render about 40% faster.",
-    "tech": [
-      "React",
-      "Slate.js",
-      "React-DND",
-      "Prism.js",
-      "Storybook"
-    ],
+    "description": "A JSON-based rich text editor with drag-and-drop, tables, and paste from Google Docs and Word. Used across core CMS products by 1,000+ concurrent users.",
+    "tech": ["React", "Slate.js", "React-DND", "Prism.js", "Storybook"],
     "type": "professional",
     "featured": true,
     "company": "Contentstack",
     "previews": [
-      "https://images.contentstack.io/v3/assets/blt1e7f8356c41ea09e/bltef37faa695e787f6/json-rte-1?format=webp&height=450&environment=production",
-      "https://images.contentstack.io/v3/assets/blt1e7f8356c41ea09e/bltb94921c951d079f4/json-rte-2?format=webp&environment=production",
-      "https://images.contentstack.io/v3/assets/blt1e7f8356c41ea09e/blt264e35b54825c716/json-rte-3?format=webp&environment=production",
-      "https://images.contentstack.io/v3/assets/blt1e7f8356c41ea09e/blt856bac9033613a12/json-rte?environment=production"
+      "https://images.contentstack.io/v3/assets/blt1e7f8356c41ea09e/bltef37faa695e787f6/json-rte-1?environment=production&format=webp&width=1200&quality=80",
+      "https://images.contentstack.io/v3/assets/blt1e7f8356c41ea09e/bltb94921c951d079f4/json-rte-2?environment=production&format=webp&width=1200&quality=80",
+      "https://images.contentstack.io/v3/assets/blt1e7f8356c41ea09e/blt264e35b54825c716/json-rte-3?environment=production&format=webp&width=1200&quality=80"
+    ],
+    "animation": {
+      "url": "https://images.contentstack.io/v3/assets/blt1e7f8356c41ea09e/blt856bac9033613a12/json-rte?environment=production",
+      "poster": "https://images.contentstack.io/v3/assets/blt1e7f8356c41ea09e/blt856bac9033613a12/json-rte?environment=production&frame=1&format=webp&width=1200&quality=80",
+      "sizeMb": 2.1
+    },
+    "links": {
+      "docs": "https://www.contentstack.com/docs/headless-cms/about-json-rich-text-editor"
+    },
+    "highlights": [
+      {
+        "title": "Rendering",
+        "text": "Optimized rendering so large documents render about 40% faster."
+      },
+      {
+        "title": "Storage",
+        "text": "Built the backend on Express and MongoDB: block-level diffs, versioning, indexes tuned for large documents, transactions, and background jobs for heavy operations."
+      },
+      {
+        "title": "Comments",
+        "text": "Designed and built real-time comments (add, reply, resolve) across the backend and the UI."
+      },
+      {
+        "title": "Conversion",
+        "text": "Wrote the open-source libraries that convert its content between JSON and HTML (20k+ weekly npm downloads)."
+      }
     ]
   },
   {
     "uuid": "ai-assistant",
     "title": "AI Assistant",
     "subtitle": "AI Writing Assistant",
-    "description": "Co-led the first AI writing assistant in the CMS editor: generate, rewrite and translate content in place, through a NestJS proxy that keeps API keys server-side and streams responses.",
-    "tech": [
-      "OpenAI API",
-      "NestJS",
-      "React",
-      "TypeScript"
-    ],
+    "description": "The first AI writing assistant in the CMS editor: generate, rewrite and translate content in place. I co-led the build.",
+    "tech": ["OpenAI API", "NestJS", "React", "TypeScript"],
     "type": "professional",
     "featured": false,
     "company": "Contentstack",
     "previews": [
-      "https://images.contentstack.io/v3/assets/blt1e7f8356c41ea09e/bltc45949d85a023c74/ai-assistant-1?format=webp&height=450&environment=production",
-      "https://images.contentstack.io/v3/assets/blt1e7f8356c41ea09e/blt08395d1512cb07b5/ai-assistant-2?format=webp&environment=production",
-      "https://images.contentstack.io/v3/assets/blt1e7f8356c41ea09e/blt573d9d73aa957c0b/ai-assistant.gif?environment=production"
+      "https://images.contentstack.io/v3/assets/blt1e7f8356c41ea09e/bltc45949d85a023c74/ai-assistant-1?environment=production&format=webp&width=1200&quality=80",
+      "https://images.contentstack.io/v3/assets/blt1e7f8356c41ea09e/blt08395d1512cb07b5/ai-assistant-2?environment=production&format=webp&width=1200&quality=80"
+    ],
+    "animation": {
+      "url": "https://images.contentstack.io/v3/assets/blt1e7f8356c41ea09e/blt573d9d73aa957c0b/ai-assistant.gif?environment=production",
+      "poster": "https://images.contentstack.io/v3/assets/blt1e7f8356c41ea09e/blt573d9d73aa957c0b/ai-assistant.gif?environment=production&frame=1&format=webp&width=1200&quality=80",
+      "sizeMb": 3.9
+    },
+    "links": {
+      "docs": "https://www.contentstack.com/marketplace/ai-assistant"
+    },
+    "highlights": [
+      {
+        "title": "Keys stay on the server",
+        "text": "A NestJS proxy sits between the editor and the OpenAI API, so API keys never reach the browser."
+      },
+      {
+        "title": "Streaming",
+        "text": "The proxy streams each response into the editor."
+      }
     ]
   }
 ]

@@ -25,22 +25,20 @@ export default function TableOfContents({ items }: TableOfContentsProps) {
       .filter((el): el is HTMLElement => el !== null);
     if (headings.length === 0) return;
 
-    // true once a heading has passed the line one third down the viewport
+    // true while a heading is above the line one third down the viewport
     const passed = new Map<string, boolean>();
 
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          passed.set(
-            entry.target.id,
-            entry.isIntersecting || entry.boundingClientRect.top < 0,
-          );
+          passed.set(entry.target.id, entry.isIntersecting);
         }
         const current = headings.findLast((h) => passed.get(h.id));
         setActiveId(current?.id ?? null);
       },
-      // The observed area is the top third of the viewport.
-      { rootMargin: "0px 0px -66% 0px" },
+      // The observed area is the top third of the viewport and everything above
+      // it, so a jump (End, Home, a link) can't skip past a heading unnoticed.
+      { rootMargin: "1000000px 0px -66% 0px" },
     );
 
     for (const heading of headings) observer.observe(heading);
@@ -51,7 +49,7 @@ export default function TableOfContents({ items }: TableOfContentsProps) {
     <nav aria-labelledby="toc-heading" className="text-sm">
       <h2
         id="toc-heading"
-        className="mb-4 text-xs font-semibold uppercase tracking-widest text-brand-steel"
+        className="mb-4 text-xs font-semibold uppercase tracking-widest text-brand-steel-dark"
       >
         On this page
       </h2>

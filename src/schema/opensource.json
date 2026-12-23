@@ -25,36 +25,44 @@
         "minLength": 10,
         "maxLength": 500
       },
-      "stars": {
-        "type": "string",
-        "description": "Number of stars or popularity indicator"
-      },
-      "weeklyDownloads": {
-        "type": "string",
-        "description": "Number of weekly downloads for npm packages"
-      },
       "url": {
         "type": "string",
         "format": "uri",
         "description": "URL to the project or contribution"
       },
-      "contributions": {
+      "role": {
         "type": "string",
-        "description": "Type of contributions made",
+        "description": "Hitesh's part in the project, such as Maintainer or Contributor. No pull request counts: they go out of date.",
         "minLength": 1,
-        "maxLength": 200
-      },
-      "professional": {
-        "type": "boolean",
-        "description": "Whether this is a professional open source package",
-        "default": false
+        "maxLength": 100
       },
       "icon": {
         "type": "string",
-        "description": "Complete URI or path string to the organization/project icon image"
+        "description": "Path to the project's logo in public/. The GitHub mark is shown without it.",
+        "pattern": "^/icons/"
+      },
+      "stars": {
+        "type": "string",
+        "description": "GitHub stars, such as \"30k+\"",
+        "minLength": 1,
+        "maxLength": 20
+      },
+      "weeklyDownloads": {
+        "type": "string",
+        "description": "Weekly npm downloads, such as \"20k+\"",
+        "minLength": 1,
+        "maxLength": 20
       }
     },
-    "required": ["uuid", "name", "description", "url", "contributions"],
-    "additionalProperties": false
+    "required": ["uuid", "name", "role", "description", "url"],
+    "additionalProperties": false,
+    "anyOf": [
+      {
+        "required": ["stars"]
+      },
+      {
+        "required": ["weeklyDownloads"]
+      }
+    ]
   }
 }

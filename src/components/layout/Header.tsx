@@ -3,8 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useState } from "react";
-import { FaLinkedin } from "react-icons/fa";
-import { HiMenu, HiX } from "react-icons/hi";
+import { HiMail, HiMenu, HiX } from "react-icons/hi";
 import LogoMarkInverted from "@/components/layout/LogoMarkInverted";
 import SoundToggle from "@/components/layout/SoundToggle";
 import profileData from "@/data/profile.json";
@@ -78,15 +77,13 @@ export default function Header() {
             <SoundToggle />
 
             <a
-              href={profileData.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={`mailto:${profileData.email}`}
               className="hidden md:inline-flex items-center gap-2 px-6 py-2 bg-brand-amber text-brand-charcoal font-medium rounded-lg hover:bg-brand-amber/90 transition-colors"
-              data-testid="header-lets-talk-link"
-              data-umami-event="Let's Talk"
+              data-testid="header-email-link"
+              data-umami-event="Header Email"
             >
-              <FaLinkedin size={20} aria-hidden className="shrink-0" />
-              Let's Talk
+              <HiMail size={20} aria-hidden className="shrink-0" />
+              Email me
             </a>
 
             <button
@@ -132,15 +129,13 @@ export default function Header() {
                 </Link>
               ))}
               <a
-                href={profileData.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={`mailto:${profileData.email}`}
                 className="inline-flex justify-center items-center gap-2 px-6 py-2 bg-brand-amber text-brand-charcoal font-medium rounded-lg hover:bg-brand-amber/90 transition-colors mt-2"
-                data-testid="header-mobile-lets-talk-link"
-                data-umami-event="Let's Talk"
+                data-testid="header-mobile-email-link"
+                data-umami-event="Header Email"
               >
-                <FaLinkedin size={20} aria-hidden className="shrink-0" />
-                Let's Talk
+                <HiMail size={20} aria-hidden className="shrink-0" />
+                Email me
               </a>
             </div>
           </div>

@@ -8,10 +8,9 @@ import {
   SiCss,
   SiDocker,
   SiExpress,
-  SiFigma,
-  SiGit,
   SiGithub,
   SiGithubactions,
+  SiGocd,
   SiGraphql,
   SiHtml5,
   SiJavascript,
@@ -22,15 +21,15 @@ import {
   SiNestjs,
   SiNextdotjs,
   SiNodedotjs,
-  SiPostgresql,
   SiReact,
   SiReactquery,
   SiRedis,
   SiRedux,
-  SiTailwindcss,
   SiTestinglibrary,
   SiTypescript,
+  SiVitest,
 } from "react-icons/si";
+import SectionHeader from "@/components/ui/SectionHeader";
 import skillsData from "@/data/skills.json";
 
 const iconMap: Record<string, IconType> = {
@@ -41,75 +40,75 @@ const iconMap: Record<string, IconType> = {
   css3: SiCss,
   nextjs: SiNextdotjs,
   redux: SiRedux,
-  tailwindcss: SiTailwindcss,
+  "react-query": SiReactquery,
   nodejs: SiNodedotjs,
   express: SiExpress,
   nestjs: SiNestjs,
   graphql: SiGraphql,
   mongodb: SiMongodb,
-  postgresql: SiPostgresql,
+  redis: SiRedis,
   docker: SiDocker,
   kubernetes: SiKubernetes,
   aws: FaAws,
-  redis: SiRedis,
-  git: SiGit,
   github: SiGithub,
-  figma: SiFigma,
+  "github-actions": SiGithubactions,
+  gocd: SiGocd,
+  playwright: GrTest,
+  vitest: SiVitest,
   jest: SiJest,
   "react-testing-library": SiTestinglibrary,
-  playwright: GrTest,
-  "react-query": SiReactquery,
   claude: SiClaude,
   anthropic: SiAnthropic,
   mcp: SiModelcontextprotocol,
   "ai-agents": HiChip,
-  "github-actions": SiGithubactions,
 };
+
+interface SkillCategory {
+  name: string;
+  skills: { name: string; icon: string }[];
+  more?: string[];
+}
+
+const categories: SkillCategory[] = skillsData.categories;
 
 export default function Skills() {
   return (
-    <section className="py-20 bg-brand-beige">
+    <section
+      id="skills"
+      data-testid="skills-section"
+      className="bg-white py-12 md:py-20"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-brand-navy font-sora mb-4">
-            Skills & Technologies
-          </h2>
-          <p className="text-lg text-brand-navy max-w-2xl mx-auto">
-            Tools and technologies I work with to build modern applications
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {skillsData.categories.map((category) => (
+        <SectionHeader title="Skills" />
+        <div className="grid gap-6 md:grid-cols-2">
+          {categories.map((category) => (
             <div
               key={category.name}
-              className="bg-white rounded-2xl p-6 border border-brand-navy/10"
+              data-testid={`skills-${category.name.toLowerCase().replaceAll(" ", "-")}`}
+              className="rounded-2xl border border-brand-navy/10 bg-brand-beige p-4 sm:p-6 md:last:odd:col-span-2"
             >
-              <h3 className="text-xl font-bold text-brand-navy font-sora mb-6">
+              <h3 className="mb-4 text-xl font-bold text-brand-navy">
                 {category.name}
               </h3>
-
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+              <ul className="grid grid-cols-3 gap-2 sm:gap-3 lg:grid-cols-4">
                 {category.skills.map((skill) => {
                   const Icon = iconMap[skill.icon];
                   return (
-                    <div
+                    <li
                       key={skill.name}
-                      className="flex flex-col items-center justify-center p-4 rounded-xl bg-brand-beige/50 hover:bg-brand-amber/10 hover:shadow-md transition-all duration-300 group [will-change:background-color,box-shadow]"
+                      className="flex flex-col items-center gap-2 rounded-xl bg-white px-1 py-4 text-center text-sm font-medium text-brand-navy"
                     >
-                      {Icon && (
-                        <Icon
-                          className="text-brand-navy group-hover:text-brand-steel transition-colors mb-2"
-                          size={32}
-                        />
-                      )}
-                      <span className="text-sm font-medium text-brand-navy text-center">
-                        {skill.name}
-                      </span>
-                    </div>
+                      {Icon && <Icon size={32} aria-hidden />}
+                      {skill.name}
+                    </li>
                   );
                 })}
-              </div>
+              </ul>
+              {category.more && (
+                <p className="mt-4 text-sm text-brand-navy">
+                  Also {category.more.join(", ")}
+                </p>
+              )}
             </div>
           ))}
         </div>

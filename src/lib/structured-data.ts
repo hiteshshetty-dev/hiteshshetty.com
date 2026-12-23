@@ -64,7 +64,7 @@ export function generatePersonSchema() {
       "@type": "Organization",
       name: "Contentstack",
     },
-    additionalName: ["hiteshshetty-dev", "hitesh.shetty2011"],
+    alternateName: ["hiteshshetty-dev", "hitesh.shetty2011"],
   };
 }
 
@@ -169,6 +169,14 @@ export function generateHomePageSchema() {
   return {
     "@context": "https://schema.org",
     "@graph": [
+      {
+        "@type": "ProfilePage",
+        "@id": "https://hiteshshetty.com/#profilepage",
+        url: "https://hiteshshetty.com",
+        name: `${profileData.name} - ${profileData.title}`,
+        isPartOf: { "@id": "https://hiteshshetty.com/#website" },
+        mainEntity: { "@id": "https://hiteshshetty.com/#person" },
+      },
       {
         ...generatePersonSchema(),
         worksFor: generateWorkHistory(),

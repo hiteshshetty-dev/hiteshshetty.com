@@ -1,4 +1,5 @@
 import { CgNpm } from "react-icons/cg";
+import { HiExternalLink } from "react-icons/hi";
 import { SiGithub } from "react-icons/si";
 import { SlControlPlay } from "react-icons/sl";
 
@@ -7,6 +8,7 @@ interface ProjectLinksProps {
     github?: string;
     demo?: string;
     npm?: string;
+    docs?: string;
   };
   projectUuid?: string;
 }
@@ -15,10 +17,25 @@ export default function ProjectLinks({
   links,
   projectUuid,
 }: ProjectLinksProps) {
-  if (!links?.github && !links?.demo && !links?.npm) return null;
+  if (!links || Object.keys(links).length === 0) return null;
 
   return (
-    <div className="flex items-center gap-3 pt-3 border-t border-brand-navy/10">
+    // relative z-10: stays clickable above the homepage card's stretched link
+    <div className="relative z-10 flex items-center gap-3 pt-3 border-t border-brand-navy/10">
+      {links.docs && (
+        <a
+          href={links.docs}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1 px-2 py-1 rounded-md border border-brand-navy/20 hover:border-brand-amber/50 bg-white hover:bg-brand-amber/10 text-brand-navy text-xs font-medium transition-all duration-200"
+          data-umami-event="Product Page"
+          data-umami-event-project-title={links.docs}
+          data-testid={`project-docs-link-${projectUuid}`}
+        >
+          <HiExternalLink size={14} aria-hidden className="shrink-0" />
+          <span>Product page</span>
+        </a>
+      )}
       {links.github && (
         <a
           href={links.github}
