@@ -18,7 +18,7 @@ export const OG_PAGES = {
 export default function OpenGraphImage({ headline }: { headline: string }) {
   return (
     <div
-      className="flex h-[630px] w-[1200px] items-end gap-14 overflow-hidden bg-brand-beige px-16"
+      className="flex h-[630px] w-[1200px] items-end overflow-hidden bg-brand-beige px-16"
       id="og-image-preview"
     >
       <div className="flex h-full flex-1 flex-col justify-center text-brand-navy">
@@ -36,15 +36,13 @@ export default function OpenGraphImage({ headline }: { headline: string }) {
           <span className="mt-1 block font-semibold">hiteshshetty.com</span>
         </p>
       </div>
-      <div className="relative h-[528px] w-[400px] shrink-0 overflow-hidden rounded-t-full">
-        <Image
-          src="/images/profile-portrait.webp"
-          alt=""
-          fill
-          className="object-cover"
-          sizes="400px"
-        />
-      </div>
+      <Image
+        src="/images/profile-cutout-652.webp"
+        alt=""
+        width={652}
+        height={594}
+        className="-mr-12 w-[560px] shrink-0"
+      />
     </div>
   );
 }
