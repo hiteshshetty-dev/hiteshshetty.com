@@ -5,26 +5,14 @@ import SectionHeader from "@/components/ui/SectionHeader";
 import achievementsData from "@/data/achievements.json";
 import educationData from "@/data/education.json";
 
-const badges: Record<string, { Icon: IconType; color: string }> = {
-  project: {
-    Icon: GiTrophy,
-    color: "border-brand-steel/30 bg-brand-steel/10 text-brand-steel",
-  },
-  hackathon: {
-    Icon: HiLightningBolt,
-    color: "border-brand-amber/40 bg-brand-amber/10 text-brand-amber",
-  },
-  security: {
-    Icon: HiShieldCheck,
-    color: "border-brand-rust/30 bg-brand-rust/10 text-brand-rust",
-  },
-  education: {
-    Icon: HiAcademicCap,
-    color: "border-brand-navy/20 bg-brand-navy/10 text-brand-navy",
-  },
+const icons: Record<string, IconType> = {
+  project: GiTrophy,
+  hackathon: HiLightningBolt,
+  security: HiShieldCheck,
+  education: HiAcademicCap,
 };
 
-interface AwardCardProps {
+interface AwardRowProps {
   testId: string;
   type: string;
   when: string;
@@ -32,25 +20,17 @@ interface AwardCardProps {
   description: string;
 }
 
-function AwardCard({ testId, type, when, title, description }: AwardCardProps) {
-  const { Icon, color } = badges[type];
+function AwardRow({ testId, type, when, title, description }: AwardRowProps) {
+  const Icon = icons[type];
   return (
     <li
       data-testid={testId}
-      className="flex gap-4 rounded-2xl border border-brand-navy/10 bg-white p-5 text-brand-navy md:flex-col md:p-6"
+      className="grid grid-cols-[1.5rem_minmax(0,1fr)] gap-x-4 border-t border-brand-navy/15 py-4 text-brand-navy last:border-b md:grid-cols-[1.5rem_11rem_minmax(0,1.1fr)_minmax(0,1fr)] md:gap-x-6 md:leading-7"
     >
-      <span
-        className={`flex size-14 flex-none items-center justify-center rounded-xl border-2 ${color}`}
-      >
-        <Icon size={28} aria-hidden />
-      </span>
-      <div>
-        <p className="mb-1 text-sm text-brand-steel-dark tabular-nums">
-          {when}
-        </p>
-        <h3 className="mb-1 text-lg font-bold">{title}</h3>
-        <p className="leading-relaxed">{description}</p>
-      </div>
+      <Icon size={24} aria-hidden className="row-span-3 mt-0.5 md:row-span-1" />
+      <p className="text-brand-steel-dark tabular-nums">{when}</p>
+      <h3 className="text-lg font-semibold leading-7">{title}</h3>
+      <p>{description}</p>
     </li>
   );
 }
@@ -68,9 +48,9 @@ export default function Achievements() {
           description="Company awards, a hackathon and a bug bounty."
           descriptionTestId="achievements-description"
         />
-        <ul className="grid gap-4 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
+        <ul>
           {achievementsData.map((achievement) => (
-            <AwardCard
+            <AwardRow
               key={achievement.uuid}
               testId={`achievement-${achievement.uuid}`}
               type={achievement.type}
@@ -80,7 +60,7 @@ export default function Achievements() {
             />
           ))}
           {educationData.map((education) => (
-            <AwardCard
+            <AwardRow
               key={education.uuid}
               testId={`education-${education.uuid}`}
               type="education"
