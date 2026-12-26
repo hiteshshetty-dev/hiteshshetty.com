@@ -1,14 +1,15 @@
 import Link from "next/link";
-import ProjectCardServer from "@/components/projects/ProjectCardServer";
+import ProjectFeature from "@/components/projects/ProjectFeature";
 import SectionHeader from "@/components/ui/SectionHeader";
 import projectsData from "@/data/projects.json";
 import type { Project } from "@/types/project";
 
-export default function FeaturedProjects() {
-  const featuredProjects = (projectsData as Project[]).filter(
-    (project) => project.featured,
-  );
+/** The AI workflow has the section above to itself. */
+const featuredProjects = (projectsData as Project[]).filter(
+  (project) => project.featured,
+);
 
+export default function FeaturedProjects() {
   return (
     <section
       id="projects"
@@ -18,9 +19,9 @@ export default function FeaturedProjects() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader title="Featured projects" />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+        <div className="mb-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {featuredProjects.map((project, index) => (
-            <ProjectCardServer
+            <ProjectFeature
               key={project.uuid}
               project={project}
               // First and last card span two columns, so four cards fill two rows.

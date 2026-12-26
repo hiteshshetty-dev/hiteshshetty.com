@@ -11,6 +11,9 @@ import type { Project } from "@/types/project";
 
 const projects = projectsData as Project[];
 
+/** Shown first, in their own group. */
+const AI_PROJECTS = ["ai-workflow", "ai-assistant"];
+
 /** /projects#<uuid> opens that project's details, so each one can be linked to. */
 function projectFromHash(): Project | null {
   const uuid = window.location.hash.slice(1);
@@ -46,8 +49,9 @@ export default function ProjectsClient() {
     setHash(null);
   }, []);
 
+  const aiProjects = projects.filter((p) => AI_PROJECTS.includes(p.uuid));
   const professionalProjects = projects.filter(
-    (p) => p.type === "professional",
+    (p) => p.type === "professional" && !AI_PROJECTS.includes(p.uuid),
   );
   const personalProjects = projects.filter((p) => p.type === "personal");
 
@@ -79,10 +83,17 @@ export default function ProjectsClient() {
           </div>
 
           <ProjectSection
-            projects={professionalProjects}
-            title="At Contentstack"
+            projects={aiProjects}
+            title="AI engineering"
             variant="professional"
             first
+            onViewDetails={openProject}
+          />
+
+          <ProjectSection
+            projects={professionalProjects}
+            title="Editors at Contentstack"
+            variant="professional"
             onViewDetails={openProject}
           />
 

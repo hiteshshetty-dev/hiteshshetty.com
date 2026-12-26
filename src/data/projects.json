@@ -1,9 +1,42 @@
 [
   {
+    "uuid": "ai-workflow",
+    "title": "AI Agent Workflow",
+    "subtitle": "From Requirements to Release-Ready",
+    "description": "AI agents take a feature from requirements to release-ready, and a person approves every stage. I designed and built it on Claude Code for a group of 11 engineers.",
+    "does": "AI agents take a feature from requirements to release-ready.",
+    "myPart": "designed and built it for a group of 11 engineers.",
+    "tech": ["Claude Code"],
+    "type": "professional",
+    "featured": false,
+    "company": "Contentstack",
+    "diagram": "workflow",
+    "highlights": [
+      {
+        "title": "Six stages",
+        "text": "Planning, architecture, coding, code review, QA and SRE."
+      },
+      {
+        "title": "Human approval",
+        "text": "A person approves every stage."
+      },
+      {
+        "title": "First feature",
+        "text": "3.2 days to reach release-ready, with 6.5 hours of agent time."
+      },
+      {
+        "title": "Since then",
+        "text": "5 features and 150+ tickets have run through it."
+      }
+    ]
+  },
+  {
     "uuid": "visual-editing-platform",
     "title": "Visual Editor",
     "subtitle": "Live Visual Editing for Contentstack",
     "description": "Contentstack's inline editor, formerly called Visual Builder: authors edit content on a live view of their own website. I led the architecture with a team of 5.",
+    "does": "Authors edit content on a live view of their own website.",
+    "myPart": "led the architecture with a team of 5.",
     "tech": [
       "React",
       "Module Federation",
@@ -51,10 +84,46 @@
     ]
   },
   {
+    "uuid": "ai-assistant",
+    "title": "AI Assistant",
+    "subtitle": "AI Writing Assistant",
+    "description": "The first AI writing assistant in the CMS editor: generate, rewrite and translate content in place. I co-led the build.",
+    "does": "Generates, rewrites and translates content inside the CMS editor.",
+    "myPart": "co-led the build, with streamed responses and API keys kept on the server.",
+    "tech": ["OpenAI API", "NestJS", "React", "TypeScript"],
+    "type": "professional",
+    "featured": true,
+    "company": "Contentstack",
+    "previews": [
+      "/images/projects/ai-assistant-1200.webp",
+      "https://images.contentstack.io/v3/assets/blt1e7f8356c41ea09e/blt08395d1512cb07b5/ai-assistant-2?environment=production&format=webp&width=1200&quality=80"
+    ],
+    "animation": {
+      "url": "https://images.contentstack.io/v3/assets/blt1e7f8356c41ea09e/blt573d9d73aa957c0b/ai-assistant.gif?environment=production",
+      "poster": "https://images.contentstack.io/v3/assets/blt1e7f8356c41ea09e/blt573d9d73aa957c0b/ai-assistant.gif?environment=production&frame=1&format=webp&width=1200&quality=80",
+      "sizeMb": 3.9
+    },
+    "links": {
+      "docs": "https://www.contentstack.com/marketplace/ai-assistant"
+    },
+    "highlights": [
+      {
+        "title": "Keys stay on the server",
+        "text": "A NestJS proxy sits between the editor and the OpenAI API, so API keys never reach the browser."
+      },
+      {
+        "title": "Streaming",
+        "text": "The proxy streams each response into the editor."
+      }
+    ]
+  },
+  {
     "uuid": "virtual-ig",
     "title": "Virtual IG",
     "subtitle": "Real-time Interview Platform",
     "description": "A coding platform for remote technical interviews: interviewer and candidate edit the same code live, with no screen sharing.",
+    "does": "Interviewer and candidate edit the same code live.",
+    "myPart": "live sync with Yjs, and a private room for each interview.",
     "tech": ["WebSockets", "Yjs", "Slate.js", "React", "NestJS", "MongoDB"],
     "type": "personal",
     "featured": true,
@@ -81,38 +150,12 @@
     ]
   },
   {
-    "uuid": "offline-detector",
-    "title": "Offline Detector",
-    "subtitle": "Open-Source npm Package",
-    "description": "A 1 KB TypeScript package that tells a web app whether the browser is online, in Chrome, Firefox and Safari. About 500 weekly npm downloads.",
-    "tech": ["TypeScript", "Next.js", "Lerna", "Rollup", "npm"],
-    "type": "personal",
-    "featured": true,
-    "links": {
-      "demo": "https://hiteshshetty-dev.github.io/offline-detector/",
-      "npm": "https://www.npmjs.com/package/offline-detector",
-      "github": "https://github.com/hiteshshetty-dev/offline-detector"
-    },
-    "previews": [
-      "https://images.contentstack.io/v3/assets/blt1e7f8356c41ea09e/bltaab19018d66ffed9/offline-ig-1?environment=production&format=webp&width=1200&quality=80"
-    ],
-    "animation": {
-      "url": "https://images.contentstack.io/v3/assets/blt1e7f8356c41ea09e/blte3b5a057f60a817b/offline-detector.gif?environment=production",
-      "poster": "https://images.contentstack.io/v3/assets/blt1e7f8356c41ea09e/blte3b5a057f60a817b/offline-detector.gif?environment=production&frame=1&format=webp&width=1200&quality=80",
-      "sizeMb": 2.1
-    },
-    "highlights": [
-      {
-        "title": "Fallbacks",
-        "text": "Built-in fallbacks cover browsers that report their network state inconsistently."
-      }
-    ]
-  },
-  {
     "uuid": "json-rich-text-editor",
     "title": "JSON Rich Text Editor",
     "subtitle": "Block-Based Document Editor",
     "description": "A JSON-based rich text editor with drag-and-drop, tables, and paste from Google Docs and Word. Used across core CMS products by 1,000+ concurrent users.",
+    "does": "A rich text editor used by 1,000+ concurrent users.",
+    "myPart": "built the editor, its storage backend and real-time comments.",
     "tech": ["React", "Slate.js", "React-DND", "Prism.js", "Storybook"],
     "type": "professional",
     "featured": true,
@@ -150,34 +193,32 @@
     ]
   },
   {
-    "uuid": "ai-assistant",
-    "title": "AI Assistant",
-    "subtitle": "AI Writing Assistant",
-    "description": "The first AI writing assistant in the CMS editor: generate, rewrite and translate content in place. I co-led the build.",
-    "tech": ["OpenAI API", "NestJS", "React", "TypeScript"],
-    "type": "professional",
+    "uuid": "offline-detector",
+    "title": "Offline Detector",
+    "subtitle": "Open-Source npm Package",
+    "description": "A 1 KB TypeScript package that tells a web app whether the browser is online, in Chrome, Firefox and Safari. About 500 weekly npm downloads.",
+    "does": "Tells a web app whether the browser is online. About 500 weekly npm downloads.",
+    "myPart": "a 1 KB TypeScript package with built-in browser fallbacks.",
+    "tech": ["TypeScript", "Next.js", "Lerna", "Rollup", "npm"],
+    "type": "personal",
     "featured": false,
-    "company": "Contentstack",
+    "links": {
+      "demo": "https://hiteshshetty-dev.github.io/offline-detector/",
+      "npm": "https://www.npmjs.com/package/offline-detector",
+      "github": "https://github.com/hiteshshetty-dev/offline-detector"
+    },
     "previews": [
-      "https://images.contentstack.io/v3/assets/blt1e7f8356c41ea09e/bltc45949d85a023c74/ai-assistant-1?environment=production&format=webp&width=1200&quality=80",
-      "https://images.contentstack.io/v3/assets/blt1e7f8356c41ea09e/blt08395d1512cb07b5/ai-assistant-2?environment=production&format=webp&width=1200&quality=80"
+      "https://images.contentstack.io/v3/assets/blt1e7f8356c41ea09e/bltaab19018d66ffed9/offline-ig-1?environment=production&format=webp&width=1200&quality=80"
     ],
     "animation": {
-      "url": "https://images.contentstack.io/v3/assets/blt1e7f8356c41ea09e/blt573d9d73aa957c0b/ai-assistant.gif?environment=production",
-      "poster": "https://images.contentstack.io/v3/assets/blt1e7f8356c41ea09e/blt573d9d73aa957c0b/ai-assistant.gif?environment=production&frame=1&format=webp&width=1200&quality=80",
-      "sizeMb": 3.9
-    },
-    "links": {
-      "docs": "https://www.contentstack.com/marketplace/ai-assistant"
+      "url": "https://images.contentstack.io/v3/assets/blt1e7f8356c41ea09e/blte3b5a057f60a817b/offline-detector.gif?environment=production",
+      "poster": "https://images.contentstack.io/v3/assets/blt1e7f8356c41ea09e/blte3b5a057f60a817b/offline-detector.gif?environment=production&frame=1&format=webp&width=1200&quality=80",
+      "sizeMb": 2.1
     },
     "highlights": [
       {
-        "title": "Keys stay on the server",
-        "text": "A NestJS proxy sits between the editor and the OpenAI API, so API keys never reach the browser."
-      },
-      {
-        "title": "Streaming",
-        "text": "The proxy streams each response into the editor."
+        "title": "Fallbacks",
+        "text": "Built-in fallbacks cover browsers that report their network state inconsistently."
       }
     ]
   }

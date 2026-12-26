@@ -5,22 +5,19 @@ import ProjectPreview from "./ProjectPreview";
 import ProjectTag from "./ProjectTag";
 import ProjectTechStack from "./ProjectTechStack";
 
-interface ProjectCardServerProps {
-  project: Project;
-  /** Span two of the three columns on wide screens. */
-  wide?: boolean;
-}
-
-export default function ProjectCardServer({
+/** Homepage card: what the project does, my part in it, and the tech. */
+export default function ProjectFeature({
   project,
-  wide = false,
-}: ProjectCardServerProps) {
+  wide,
+}: {
+  project: Project;
+  /** Spans two of the three columns on wide screens. */
+  wide: boolean;
+}) {
   return (
-    <div
+    <article
       data-testid={`project-card-${project.uuid}`}
-      className={`relative bg-white rounded-2xl border border-brand-navy/10 hover:border-brand-navy/40 transition-colors overflow-hidden group flex flex-col h-full ${
-        wide ? "lg:col-span-2" : ""
-      }`}
+      className={`group relative flex h-full flex-col overflow-hidden rounded-2xl border border-brand-navy/10 bg-white text-brand-navy transition-colors hover:border-brand-navy/40 ${wide ? "lg:col-span-2" : ""}`}
     >
       <ProjectPreview
         previews={project.previews}
@@ -28,11 +25,10 @@ export default function ProjectCardServer({
         wide={wide}
         className={wide ? "lg:h-auto lg:min-h-64 lg:flex-1" : ""}
       />
-
       <div
-        className={`p-6 flex flex-col ${wide ? "flex-1 lg:flex-none" : "flex-1"}`}
+        className={`flex flex-1 flex-col p-5 md:p-6 ${wide ? "lg:flex-none" : ""}`}
       >
-        <h3 className="text-xl font-bold text-brand-navy mb-1">
+        <h3 className="text-2xl font-bold">
           {/* Stretched over the whole card; opens the details popup on /projects. */}
           <Link
             href={`/projects#${project.uuid}`}
@@ -43,19 +39,18 @@ export default function ProjectCardServer({
             {project.title}
           </Link>
         </h3>
-
-        <div className="mb-3">
-          <ProjectTag
-            type={project.type}
-            company={project.company}
-            projectUuid={project.uuid}
-          />
-        </div>
-
-        <p className="text-brand-navy text-sm leading-relaxed mb-4 flex-1">
-          {project.description}
+        <ProjectTag
+          type={project.type}
+          company={project.company}
+          projectUuid={project.uuid}
+        />
+        <p className="mt-3 text-lg">{project.does}</p>
+        <p className="mb-4 mt-2 flex-1">
+          <strong className="font-semibold">
+            {project.type === "personal" ? "What I built:" : "My part:"}
+          </strong>{" "}
+          {project.myPart}
         </p>
-
         {/* On phones the list is in the details popup only, to keep the page short. */}
         <div className="hidden md:block">
           <ProjectTechStack tech={project.tech} />
@@ -66,6 +61,6 @@ export default function ProjectCardServer({
           projectTitle={project.title}
         />
       </div>
-    </div>
+    </article>
   );
 }

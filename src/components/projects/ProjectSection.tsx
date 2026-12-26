@@ -23,13 +23,13 @@ export default function ProjectSection({
         {title}
       </h2>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {projects.map((project, index) => (
           <ProjectCard
             key={project.uuid}
             project={project}
             onViewDetails={onViewDetails}
-            priority={first && index === 0}
+            priority={first && index === projects.findIndex((p) => p.previews)}
           />
         ))}
       </div>

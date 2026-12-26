@@ -3,11 +3,17 @@ export interface Project {
   title: string;
   subtitle: string;
   description: string;
+  /** What it does, in one line. */
+  does: string;
+  /** What Hitesh built; follows the words "My part:" or "What I built:". */
+  myPart: string;
   tech: string[];
   type: string;
   featured: boolean;
   company?: string;
   previews?: string[];
+  /** Drawn instead of a screenshot, for a project that has none. */
+  diagram?: "workflow";
   /** Screen recording (GIF); large, so it only loads on request. */
   animation?: {
     url: string;

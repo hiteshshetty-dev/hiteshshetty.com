@@ -11,6 +11,7 @@ import {
 import { SiGithub } from "react-icons/si";
 import type { Project } from "@/types/project";
 import ProjectTag from "./ProjectTag";
+import WorkflowDiagram from "./WorkflowDiagram";
 
 interface ProjectModalProps {
   /** The dialog is open while a project is set. */
@@ -236,6 +237,11 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
             </p>
 
             <ProjectGallery key={project.uuid} project={project} />
+            {project.diagram === "workflow" && (
+              <div className="mb-6 rounded-xl border border-brand-navy/10 bg-brand-beige p-4 text-brand-navy sm:p-6">
+                <WorkflowDiagram />
+              </div>
+            )}
 
             {project.highlights && (
               <dl className="mb-8 border-b border-brand-navy/15">

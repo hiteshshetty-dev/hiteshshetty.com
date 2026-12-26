@@ -142,6 +142,23 @@
           "required": ["title", "text"],
           "additionalProperties": false
         }
+      },
+      "does": {
+        "type": "string",
+        "description": "What it does, in one line for the homepage card",
+        "minLength": 10,
+        "maxLength": 120
+      },
+      "myPart": {
+        "type": "string",
+        "description": "What Hitesh built. Follows the words 'My part:' or 'What I built:'",
+        "minLength": 10,
+        "maxLength": 160
+      },
+      "diagram": {
+        "type": "string",
+        "description": "Drawn instead of a screenshot, for a project that has none",
+        "enum": ["workflow"]
       }
     },
     "required": [
@@ -152,8 +169,17 @@
       "tech",
       "type",
       "featured",
-      "previews"
+      "does",
+      "myPart"
     ],
-    "additionalProperties": true
+    "additionalProperties": true,
+    "anyOf": [
+      {
+        "required": ["previews"]
+      },
+      {
+        "required": ["diagram"]
+      }
+    ]
   }
 }

@@ -35,6 +35,11 @@ test.describe("Homepage - Impact, Workflow, Writing and Contact", () => {
     ]);
     await expect(workflow).toContainText("3.2 days");
     await expect(workflow).toContainText("150+ tickets");
+
+    await page.goto("/projects#ai-workflow");
+    await expect(
+      page.getByRole("dialog", { name: "AI Agent Workflow" }),
+    ).toContainText("A person approves every stage");
   });
 
   test("should show three chosen posts", async ({ page }) => {

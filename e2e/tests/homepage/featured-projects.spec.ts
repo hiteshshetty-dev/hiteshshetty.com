@@ -32,7 +32,9 @@ test.describe("Homepage - Featured Projects Section", () => {
     await expect(
       virtualIGCard.getByTestId("project-owner-virtual-ig"),
     ).toHaveText("My own project");
-    await expect(virtualIGCard).toContainText("remote technical interviews");
+    await expect(virtualIGCard).toContainText(
+      "Interviewer and candidate edit the same code live",
+    );
   });
 
   test("should have Demo link for Virtual IG project", async ({ page }) => {
@@ -45,54 +47,17 @@ test.describe("Homepage - Featured Projects Section", () => {
     );
   });
 
-  test("should display Offline Detector project", async ({ page }) => {
-    const offlineDetectorCard = page.getByTestId(
-      "project-card-offline-detector",
-    );
-    await expect(offlineDetectorCard).toBeVisible();
-
-    const projectHeading = offlineDetectorCard.getByRole("heading", {
-      name: "Offline Detector",
-      level: 3,
-    });
-    await expect(projectHeading).toBeVisible();
-
-    await expect(offlineDetectorCard).toContainText("TypeScript package");
-  });
-
-  test("should have GitHub, Demo, and npm links for Offline Detector", async ({
+  test("should put Visual Editor first and AI Assistant second", async ({
     page,
   }) => {
-    const offlineDetectorCard = page.getByTestId(
-      "project-card-offline-detector",
-    );
-
-    const githubLink = offlineDetectorCard.getByTestId(
-      "project-github-link-offline-detector",
-    );
-    await expect(githubLink).toBeVisible();
-    await expect(githubLink).toHaveAttribute(
-      "href",
-      "https://github.com/hiteshshetty-dev/offline-detector",
-    );
-
-    const demoLink = offlineDetectorCard.getByTestId(
-      "project-demo-link-offline-detector",
-    );
-    await expect(demoLink).toBeVisible();
-    await expect(demoLink).toHaveAttribute(
-      "href",
-      "https://hiteshshetty-dev.github.io/offline-detector/",
-    );
-
-    const npmLink = offlineDetectorCard.getByTestId(
-      "project-npm-link-offline-detector",
-    );
-    await expect(npmLink).toBeVisible();
-    await expect(npmLink).toHaveAttribute(
-      "href",
-      "https://www.npmjs.com/package/offline-detector",
-    );
+    const cards = page
+      .getByTestId("featured-projects-section")
+      .getByRole("article");
+    await expect(cards).toHaveCount(4);
+    await expect(cards.nth(0)).toContainText("Visual Editor");
+    await expect(cards.nth(1)).toContainText("AI Assistant");
+    await expect(cards.nth(1)).toContainText("My part: co-led the build");
+    await expect(cards.nth(1)).toContainText("At Contentstack");
   });
 
   test("should display Visual Editor project", async ({ page }) => {

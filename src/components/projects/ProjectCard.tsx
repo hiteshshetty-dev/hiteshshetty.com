@@ -2,6 +2,7 @@ import type { Project } from "@/types/project";
 import ProjectLinks from "./ProjectLinks";
 import ProjectPreview from "./ProjectPreview";
 import ProjectTechStack from "./ProjectTechStack";
+import WorkflowDiagram from "./WorkflowDiagram";
 
 interface ProjectCardProps {
   project: Project;
@@ -20,10 +21,16 @@ export default function ProjectCard({
       className="relative bg-white rounded-2xl border border-brand-navy/10 overflow-hidden flex flex-col h-full"
       data-testid={`project-card-${project.uuid}`}
     >
+      {project.diagram === "workflow" && (
+        <div className="border-b border-brand-navy/10 bg-brand-beige p-5 text-brand-navy md:min-h-64 md:p-6">
+          <WorkflowDiagram />
+        </div>
+      )}
       <ProjectPreview
         previews={project.previews}
         title={project.title}
         priority={priority}
+        className="md:h-64"
       />
 
       <div className="p-6 flex flex-col flex-1">

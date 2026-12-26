@@ -38,10 +38,8 @@ export default function ProjectPreview({
       <img
         // Before src, or some browsers fetch the full size first.
         sizes={`${
-          wide
-            ? "(min-width: 1280px) 810px, (min-width: 1024px) 66vw"
-            : "(min-width: 1280px) 390px, (min-width: 1024px) 33vw"
-        }, (min-width: 768px) 50vw, calc(100vw - 2rem)`}
+          wide ? "(min-width: 1280px) 810px, (min-width: 1024px) 66vw, " : ""
+        }(min-width: 1280px) 600px, (min-width: 768px) 50vw, calc(100vw - 2rem)`}
         srcSet={srcSetFor(previews[0])}
         src={previews[0]}
         alt={`Screenshot of ${title}`}
