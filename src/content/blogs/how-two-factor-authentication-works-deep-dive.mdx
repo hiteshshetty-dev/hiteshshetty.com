@@ -78,7 +78,7 @@ UNIX time represents the number of seconds that have elapsed since January 1, 19
 
 ![UNIX Time Visualization](/images/blogs/how-two-factor-authentication-works-deep-dive/unix-time.webp)
 
-If we used the UNIX time directly, the counter would change every second, which isn't suitable for generating OTPs. Instead, we divide the UNIX time by a period (usually 30 seconds) and use the remainder as our counter. This ensures the counter remains constant for that period. This period is configurable.
+If we used the UNIX time directly, the counter would change every second, which isn't suitable for generating OTPs. Instead, we divide the UNIX time by a period (usually 30 seconds) and use the whole number part of the result as our counter, ignoring the remainder. This ensures the counter remains constant for that period. This period is configurable.
 
 ![Time Period Division for OTP Counter](/images/blogs/how-two-factor-authentication-works-deep-dive/unix-to-counter.webp)
 
