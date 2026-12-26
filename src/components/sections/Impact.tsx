@@ -49,7 +49,10 @@ function Bar({
   );
 }
 
-/** Measured results as before/after bars, drawn to scale within each pair. */
+/**
+ * Measured results as before/after bars, drawn to scale within each pair.
+ * Where the result is a range, the bar uses its slower end.
+ */
 export default function Impact() {
   return (
     <section
@@ -58,11 +61,7 @@ export default function Impact() {
       className="on-dark bg-brand-navy py-12 md:py-20"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <SectionHeader
-          onDark
-          title="Before and after"
-          description="Bars are drawn to scale, using the slower end of a range."
-        />
+        <SectionHeader onDark title="Before and after" />
 
         <div className="grid gap-x-16 gap-y-14 md:grid-cols-2">
           {(impactData as ImpactItem[]).map((item) => {
