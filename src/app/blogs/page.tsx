@@ -94,8 +94,8 @@ export default function BlogsPage() {
               </a>
             </div>
             <p className="text-lg text-brand-navy max-w-2xl">
-              Notes from real problems: what broke, what I tried, and what fixed
-              it. Also on Medium.
+              Mostly things I ran into at work or while building this site. Also
+              on Medium.
             </p>
           </div>
 

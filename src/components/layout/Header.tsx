@@ -50,7 +50,7 @@ export default function Header() {
               href="/"
               className="flex items-center"
               data-testid="header-logo-link"
-              aria-label="Hitesh Shetty — Home"
+              aria-label="Hitesh Shetty, home page"
             >
               <LogoMarkInverted className="w-10 h-10 shrink-0" />
             </Link>

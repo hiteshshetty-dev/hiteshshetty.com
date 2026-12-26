@@ -9,12 +9,9 @@ export default function Contact() {
       className="bg-brand-amber py-12 md:py-20"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="mb-4 max-w-3xl text-3xl font-bold tracking-tight text-brand-navy md:text-5xl">
-          Working on an editor, a slow pipeline or an AI workflow?
+        <h2 className="mb-8 max-w-3xl text-3xl font-bold tracking-tight text-brand-navy md:text-5xl">
+          Send me an email, or say hi on LinkedIn
         </h2>
-        <p className="mb-8 max-w-2xl text-lg text-brand-navy">
-          Send me an email, or say hi on LinkedIn.
-        </p>
         <div className="flex flex-wrap gap-3">
           <a
             href={`mailto:${profileData.email}`}

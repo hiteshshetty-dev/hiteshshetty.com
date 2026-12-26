@@ -16,7 +16,7 @@ export default function Writing() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader
           title="Writing"
-          description="Notes from real problems: what broke, what I tried, and what fixed it."
+          description="Mostly things I ran into at work or while building this site."
           action={
             <Link
               href="/blogs"

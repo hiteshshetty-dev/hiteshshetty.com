@@ -31,7 +31,7 @@ export default function Footer() {
 
           <div className="flex flex-col items-end md:items-start space-y-1.5">
             <p className="hidden md:block font-(family-name:--font-sora) font-bold text-sm sm:text-base text-brand-beige">
-              Get in Touch
+              Get in touch
             </p>
             <div className="flex items-center space-x-3">
               <a

@@ -61,7 +61,7 @@ export default function Impact() {
         <SectionHeader
           onDark
           title="Before and after"
-          description="Four things I made faster, safer or shorter. Bars are drawn to scale, using the slower end of a range."
+          description="Bars are drawn to scale, using the slower end of a range."
         />
 
         <div className="grid gap-x-16 gap-y-14 md:grid-cols-2">
