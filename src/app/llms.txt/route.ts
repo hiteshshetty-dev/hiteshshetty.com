@@ -65,7 +65,7 @@ export async function GET() {
       `- ${item.delta} ${item.title}: ${item.before.display} before, ${item.after.display} after. ${sentence(item.how)}`,
   );
 
-  const workflow = `${sentence(workflowData.description)} Stages: ${workflowData.stages.join(", ")}. ${workflowData.results.map((item) => sentence(`${item.value} ${item.label}`)).join(" ")}`;
+  const workflow = `${sentence(workflowData.description)} It takes a feature from ${workflowData.start.toLowerCase()} to ${workflowData.end.toLowerCase()}, with human approval at every stage. Stages: ${workflowData.stages.join(", ")}. ${workflowData.results.map((item) => sentence(`${item.value} ${item.label}`)).join(" ")}`;
 
   const recommendations = recommendationsData.map(
     (item) =>

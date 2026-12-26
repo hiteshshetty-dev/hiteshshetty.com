@@ -48,7 +48,7 @@ export default function Workflow() {
             <span className="grid size-5 place-items-center rounded-full bg-brand-amber text-brand-charcoal">
               <HiCheck size={14} aria-hidden />
             </span>
-            A person approves
+            A person approves every stage
           </p>
         </div>
 

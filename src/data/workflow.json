@@ -1,6 +1,6 @@
 {
-  "title": "An AI workflow, with people in charge",
-  "description": "I designed and built an AI-agent delivery workflow on Claude Code for a group of 11 engineers. It takes a feature from requirements to release-ready, with human approval at every stage.",
+  "title": "The AI workflow I built",
+  "description": "I designed and built it on Claude Code for a group of 11 engineers.",
   "start": "Requirements",
   "stages": ["Planning", "Architecture", "Coding", "Code review", "QA", "SRE"],
   "end": "Release-ready",
