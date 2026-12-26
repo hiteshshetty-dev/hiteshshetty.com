@@ -1,13 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  HiArrowLeft,
-  HiArrowRight,
-  HiCalendar,
-  HiExternalLink,
-  HiRss,
-} from "react-icons/hi";
+import { HiArrowLeft, HiExternalLink, HiRss } from "react-icons/hi";
 import JsonLd from "@/components/ui/JsonLd";
 import blogsData from "@/data/blogs.json";
 import profileData from "@/data/profile.json";
@@ -128,12 +122,11 @@ export default function BlogsPage() {
                   </div>
 
                   <div className="flex-1 p-6 flex flex-col justify-center">
-                    <div className="flex items-center gap-2 text-brand-steel-dark text-sm mb-3">
-                      <HiCalendar size={16} aria-hidden />
+                    <p className="text-brand-steel-dark text-sm mb-3">
                       <time dateTime={blog.date}>
                         {formatBlogDate(blog.date)}
                       </time>
-                    </div>
+                    </p>
 
                     <h2 className="text-2xl font-bold text-brand-navy font-sora mb-3 group-hover:text-brand-steel-dark transition-colors">
                       {blog.title}
@@ -155,15 +148,10 @@ export default function BlogsPage() {
                     </div>
 
                     <div
-                      className="flex items-center gap-2 text-brand-steel-dark font-medium self-start"
+                      className="text-brand-steel-dark font-medium self-start underline-offset-4 group-hover:underline"
                       data-hover-sound="rise"
                     >
-                      <span>Read post</span>
-                      <HiArrowRight
-                        aria-hidden
-                        className="group-hover:translate-x-1 transition-transform [will-change:transform]"
-                        size={18}
-                      />
+                      Read post
                     </div>
                   </div>
                 </div>
@@ -176,7 +164,7 @@ export default function BlogsPage() {
               href={profileData.medium}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-8 py-3 bg-brand-navy text-brand-beige font-medium rounded-lg hover:bg-brand-navy/90 transition-colors shadow-lg"
+              className="inline-flex items-center gap-2 px-8 py-3 bg-brand-navy text-brand-beige font-medium rounded-lg hover:bg-brand-navy/90 transition-colors"
             >
               All posts on Medium
               <HiExternalLink size={20} aria-hidden />

@@ -1,5 +1,4 @@
 import { FaLinkedin } from "react-icons/fa";
-import { HiDocumentText, HiMail } from "react-icons/hi";
 import profileData from "@/data/profile.json";
 
 export default function Contact() {
@@ -23,7 +22,6 @@ export default function Contact() {
             data-testid="contact-email-link"
             className="inline-flex items-center gap-2 rounded-lg bg-brand-navy px-6 py-3 font-medium text-brand-beige transition-colors hover:bg-brand-charcoal"
           >
-            <HiMail size={20} aria-hidden />
             Email me
           </a>
           <a
@@ -43,7 +41,6 @@ export default function Contact() {
             data-umami-event="Download Resume"
             className="inline-flex items-center gap-2 rounded-lg border border-brand-navy/40 px-6 py-3 font-medium text-brand-navy transition-colors hover:border-brand-navy"
           >
-            <HiDocumentText size={20} aria-hidden />
             Resume
           </a>
         </div>

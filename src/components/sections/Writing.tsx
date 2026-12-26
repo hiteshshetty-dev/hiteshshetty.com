@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { HiArrowRight } from "react-icons/hi";
 import SectionHeader from "@/components/ui/SectionHeader";
 import blogsData from "@/data/blogs.json";
 import { formatBlogDate, getBlogCoverImage } from "@/lib/blog-utils";
@@ -23,14 +22,9 @@ export default function Writing() {
               href="/blogs"
               data-hover-sound="thup"
               data-testid="writing-view-all-link"
-              className="group inline-flex items-center gap-2 rounded-lg border border-brand-navy/20 px-5 py-2.5 font-medium text-brand-navy transition-colors hover:border-brand-navy hover:bg-white"
+              className="rounded-lg border border-brand-navy/20 px-5 py-2.5 font-medium text-brand-navy transition-colors hover:border-brand-navy hover:bg-white"
             >
               All posts
-              <HiArrowRight
-                size={18}
-                aria-hidden
-                className="transition-transform group-hover:translate-x-1"
-              />
             </Link>
           }
         />

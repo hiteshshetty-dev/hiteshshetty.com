@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { HiArrowRight } from "react-icons/hi";
 import ProjectCardServer from "@/components/projects/ProjectCardServer";
 import SectionHeader from "@/components/ui/SectionHeader";
 import projectsData from "@/data/projects.json";
@@ -33,16 +32,11 @@ export default function FeaturedProjects() {
         <div className="text-center">
           <Link
             href="/projects"
-            className="inline-flex items-center gap-2 px-8 py-3 bg-brand-navy text-brand-beige font-medium rounded-lg hover:bg-brand-navy/90 transition-colors shadow-lg group"
+            className="inline-block px-8 py-3 bg-brand-navy text-brand-beige font-medium rounded-lg hover:bg-brand-navy/90 transition-colors"
             data-testid="featured-projects-view-all-link"
             data-hover-sound="thup"
           >
             All projects
-            <HiArrowRight
-              className="group-hover:translate-x-1 transition-transform [will-change:transform]"
-              size={20}
-              aria-hidden
-            />
           </Link>
         </div>
       </div>

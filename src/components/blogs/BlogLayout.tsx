@@ -1,13 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import {
-  HiArrowLeft,
-  HiArrowRight,
-  HiCalendar,
-  HiClock,
-  HiExternalLink,
-  HiTag,
-} from "react-icons/hi";
+import { HiArrowLeft, HiExternalLink } from "react-icons/hi";
 import GiscusComments from "@/components/blogs/GiscusComments";
 import ReadingProgressBar from "@/components/blogs/ReadingProgressBar";
 import TableOfContents, { TocList } from "@/components/blogs/TableOfContents";
@@ -81,44 +74,38 @@ export default function BlogLayout({ children, slug }: BlogLayoutProps) {
                 </p>
               )}
 
-              <div className="flex flex-wrap items-center gap-6 text-brand-beige">
-                {publishedAt && (
-                  <div className="flex items-center gap-2">
-                    <HiCalendar size={18} aria-hidden />
-                    <span>
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-4 text-brand-beige">
+                <p>
+                  {publishedAt && (
+                    <>
                       <time dateTime={publishedAt}>
                         {formatBlogDate(publishedAt)}
                       </time>
-                      {wasUpdated && updatedAt && (
-                        <>
-                          {" · Updated "}
-                          <time dateTime={updatedAt}>
-                            {formatBlogDate(updatedAt)}
-                          </time>
-                        </>
-                      )}
-                    </span>
-                  </div>
-                )}
-
-                <div className="flex items-center gap-2">
-                  <HiClock size={18} aria-hidden />
-                  <span>{readingTime}</span>
-                </div>
+                      {" · "}
+                    </>
+                  )}
+                  {wasUpdated && updatedAt && (
+                    <>
+                      {"Updated "}
+                      <time dateTime={updatedAt}>
+                        {formatBlogDate(updatedAt)}
+                      </time>
+                      {" · "}
+                    </>
+                  )}
+                  {readingTime}
+                </p>
 
                 {tags.length > 0 && (
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <HiTag size={18} aria-hidden />
-                    <div className="flex gap-2 flex-wrap">
-                      {tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="px-3 py-1 bg-brand-steel/20 rounded-full text-sm"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
+                  <div className="flex gap-2 flex-wrap">
+                    {tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="px-3 py-1 bg-brand-steel/20 rounded-full text-sm"
+                      >
+                        {tag}
+                      </span>
+                    ))}
                   </div>
                 )}
               </div>
@@ -202,15 +189,14 @@ export default function BlogLayout({ children, slug }: BlogLayoutProps) {
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex items-center justify-between mb-8">
               <h2 className="text-2xl md:text-3xl font-bold text-brand-navy">
-                Latest Blogs
+                Latest posts
               </h2>
               <Link
                 href="/blogs"
                 data-hover-sound="thup"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-brand-amber text-brand-charcoal font-medium rounded-lg hover:bg-brand-amber/90 transition-colors"
+                className="px-4 py-2 bg-brand-amber text-brand-charcoal font-medium rounded-lg hover:bg-brand-amber/90 transition-colors"
               >
-                View All Blogs
-                <HiArrowRight size={18} aria-hidden />
+                All posts
               </Link>
             </div>
             <div className="grid md:grid-cols-2 gap-6">

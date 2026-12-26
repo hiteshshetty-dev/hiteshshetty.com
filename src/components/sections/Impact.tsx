@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { HiArrowRight } from "react-icons/hi";
 import SectionHeader from "@/components/ui/SectionHeader";
 import impactData from "@/data/impact.json";
 
@@ -101,14 +100,9 @@ export default function Impact() {
                   <Link
                     href={item.href}
                     data-hover-sound="rise"
-                    className="group mt-3 inline-flex items-center gap-2 self-start font-medium text-brand-amber underline-offset-4 hover:underline"
+                    className="mt-3 self-start font-medium text-brand-amber underline underline-offset-4"
                   >
                     Read how I did it
-                    <HiArrowRight
-                      size={18}
-                      aria-hidden
-                      className="transition-transform group-hover:translate-x-1"
-                    />
                   </Link>
                 )}
               </article>

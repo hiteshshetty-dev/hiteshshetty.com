@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useState } from "react";
-import { HiMail, HiMenu, HiX } from "react-icons/hi";
+import { HiMenu, HiX } from "react-icons/hi";
 import LogoMarkInverted from "@/components/layout/LogoMarkInverted";
 import SoundToggle from "@/components/layout/SoundToggle";
 import profileData from "@/data/profile.json";
@@ -82,7 +82,6 @@ export default function Header() {
               data-testid="header-email-link"
               data-umami-event="Header Email"
             >
-              <HiMail size={20} aria-hidden className="shrink-0" />
               Email me
             </a>
 
@@ -134,7 +133,6 @@ export default function Header() {
                 data-testid="header-mobile-email-link"
                 data-umami-event="Header Email"
               >
-                <HiMail size={20} aria-hidden className="shrink-0" />
                 Email me
               </a>
             </div>

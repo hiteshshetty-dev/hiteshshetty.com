@@ -1,5 +1,4 @@
 import { FaLinkedin } from "react-icons/fa";
-import { HiDocumentText, HiMail } from "react-icons/hi";
 import { SiGithub } from "react-icons/si";
 import profileData from "@/data/profile.json";
 
@@ -51,7 +50,6 @@ export default function Hero() {
                 data-umami-event="Hero Email"
                 data-testid="hero-email-link"
               >
-                <HiMail size={20} aria-hidden />
                 Email me
               </a>
               <a
@@ -62,7 +60,6 @@ export default function Hero() {
                 data-umami-event="Download Resume"
                 data-testid="hero-resume-link"
               >
-                <HiDocumentText size={20} aria-hidden />
                 View resume
               </a>
               <div className="flex items-center gap-3">
