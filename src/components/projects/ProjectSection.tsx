@@ -29,7 +29,6 @@ export default function ProjectSection({
             key={project.uuid}
             project={project}
             onViewDetails={onViewDetails}
-            variant={variant}
             priority={first && index === 0}
           />
         ))}

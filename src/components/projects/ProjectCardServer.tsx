@@ -32,15 +32,7 @@ export default function ProjectCardServer({
       <div
         className={`p-6 flex flex-col ${wide ? "flex-1 lg:flex-none" : "flex-1"}`}
       >
-        <div className="mb-4">
-          <ProjectTag
-            type={project.type}
-            company={project.company}
-            projectUuid={project.uuid}
-          />
-        </div>
-
-        <h3 className="text-xl font-bold text-brand-navy mb-2">
+        <h3 className="text-xl font-bold text-brand-navy mb-1">
           {/* Stretched over the whole card; opens the details popup on /projects. */}
           <Link
             href={`/projects#${project.uuid}`}
@@ -52,12 +44,13 @@ export default function ProjectCardServer({
           </Link>
         </h3>
 
-        <p
-          data-testid={`project-subtitle-${project.uuid}`}
-          className="text-sm text-brand-steel-dark font-medium mb-3"
-        >
-          {project.subtitle}
-        </p>
+        <div className="mb-3">
+          <ProjectTag
+            type={project.type}
+            company={project.company}
+            projectUuid={project.uuid}
+          />
+        </div>
 
         <p className="text-brand-navy text-sm leading-relaxed mb-4 flex-1">
           {project.description}

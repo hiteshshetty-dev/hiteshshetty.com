@@ -29,15 +29,10 @@ test.describe("Homepage - Featured Projects Section", () => {
     });
     await expect(projectHeading).toBeVisible();
 
-    const projectType = virtualIGCard.getByTestId(
-      "project-type-tag-virtual-ig",
-    );
-    await expect(projectType).toBeVisible();
-    await expect(projectType).toContainText("Personal");
-
-    const subtitle = virtualIGCard.getByTestId("project-subtitle-virtual-ig");
-    await expect(subtitle).toBeVisible();
-    await expect(subtitle).toContainText("Real-time Interview Platform");
+    await expect(
+      virtualIGCard.getByTestId("project-owner-virtual-ig"),
+    ).toHaveText("My own project");
+    await expect(virtualIGCard).toContainText("remote technical interviews");
   });
 
   test("should have Demo link for Virtual IG project", async ({ page }) => {
@@ -62,11 +57,7 @@ test.describe("Homepage - Featured Projects Section", () => {
     });
     await expect(projectHeading).toBeVisible();
 
-    const subtitle = offlineDetectorCard.getByTestId(
-      "project-subtitle-offline-detector",
-    );
-    await expect(subtitle).toBeVisible();
-    await expect(subtitle).toContainText("Open-Source npm Package");
+    await expect(offlineDetectorCard).toContainText("TypeScript package");
   });
 
   test("should have GitHub, Demo, and npm links for Offline Detector", async ({
@@ -116,17 +107,9 @@ test.describe("Homepage - Featured Projects Section", () => {
     });
     await expect(projectHeading).toBeVisible();
 
-    const projectType = visualEditingCard.getByTestId(
-      "project-type-tag-visual-editing-platform",
-    );
-    await expect(projectType).toBeVisible();
-    await expect(projectType).toContainText("Professional");
-
-    const companyTag = visualEditingCard.getByTestId(
-      "project-company-tag-visual-editing-platform",
-    );
-    await expect(companyTag).toBeVisible();
-    await expect(companyTag).toContainText("@ Contentstack");
+    await expect(
+      visualEditingCard.getByTestId("project-owner-visual-editing-platform"),
+    ).toHaveText("At Contentstack");
   });
 
   test("should open the project details from the homepage card", async ({

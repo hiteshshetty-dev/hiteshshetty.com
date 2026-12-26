@@ -10,6 +10,7 @@ import {
 } from "react-icons/hi";
 import { SiGithub } from "react-icons/si";
 import type { Project } from "@/types/project";
+import ProjectTag from "./ProjectTag";
 
 interface ProjectModalProps {
   /** The dialog is open while a project is set. */
@@ -216,21 +217,8 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
           </button>
 
           <div className="p-6 pt-4">
-            <div className="mb-4">
-              <span
-                className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-medium ${
-                  project.type === "professional"
-                    ? "bg-brand-rust/10 text-brand-navy"
-                    : "bg-brand-amber/20 text-brand-navy"
-                }`}
-              >
-                {project.type === "professional" ? "Professional" : "Personal"}
-              </span>
-              {project.company && (
-                <span className="ml-2 text-xs text-brand-steel-dark">
-                  @ {project.company}
-                </span>
-              )}
+            <div className="mb-2">
+              <ProjectTag type={project.type} company={project.company} />
             </div>
 
             <h2
