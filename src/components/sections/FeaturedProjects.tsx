@@ -17,11 +17,7 @@ export default function FeaturedProjects() {
       className="py-12 md:py-20 bg-brand-beige"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <SectionHeader
-          title="Featured projects"
-          description="Two editors I built at Contentstack, and two projects of my own."
-          descriptionTestId="featured-projects-description"
-        />
+        <SectionHeader title="Featured projects" />
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
           {featuredProjects.map((project, index) => (

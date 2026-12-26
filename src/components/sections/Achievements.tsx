@@ -43,11 +43,7 @@ export default function Achievements() {
       className="bg-brand-beige py-12 md:py-20"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <SectionHeader
-          title="Awards and education"
-          description="Company awards, a hackathon and a bug bounty."
-          descriptionTestId="achievements-description"
-        />
+        <SectionHeader title="Awards and education" />
         <ul>
           {achievementsData.map((achievement) => (
             <AwardRow

@@ -19,14 +19,6 @@ test.describe("Homepage - Featured Projects Section", () => {
     await expect(sectionHeading).toBeVisible();
   });
 
-  test("should display section description", async ({ page }) => {
-    const description = page.getByTestId("featured-projects-description");
-    await expect(description).toBeVisible();
-    await expect(description).toContainText(
-      "Two editors I built at Contentstack",
-    );
-  });
-
   test("should display Virtual IG project", async ({ page }) => {
     const virtualIGCard = page.getByTestId("project-card-virtual-ig");
     await expect(virtualIGCard).toBeVisible();

@@ -38,14 +38,11 @@ test.describe("Homepage - Awards and Education Section", () => {
     await page.goto("/");
   });
 
-  test("should show the heading and description", async ({ page }) => {
+  test("should show the heading", async ({ page }) => {
     const section = page.getByTestId("achievements-section");
     await expect(
       section.getByRole("heading", { name: "Awards and education", level: 2 }),
     ).toBeVisible();
-    await expect(page.getByTestId("achievements-description")).toContainText(
-      "Company awards, a hackathon and a bug bounty",
-    );
   });
 
   for (const achievement of achievements) {

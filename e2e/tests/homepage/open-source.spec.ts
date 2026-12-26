@@ -36,14 +36,11 @@ test.describe("Homepage - Open Source Section", () => {
     await page.goto("/");
   });
 
-  test("should show the heading and description", async ({ page }) => {
+  test("should show the heading", async ({ page }) => {
     const section = page.getByTestId("open-source-section");
     await expect(
       section.getByRole("heading", { name: "Open source", level: 2 }),
     ).toBeVisible();
-    await expect(page.getByTestId("open-source-description")).toContainText(
-      "maintain two npm packages",
-    );
   });
 
   for (const project of projects) {

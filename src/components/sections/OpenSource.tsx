@@ -9,11 +9,7 @@ export default function OpenSource() {
       className="bg-brand-beige py-12 md:py-20"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <SectionHeader
-          title="Open source"
-          description="I contribute to Meta’s StyleX and to Slate.js, and maintain two npm packages."
-          descriptionTestId="open-source-description"
-        />
+        <SectionHeader title="Open source" />
         <OpenSourceCards />
       </div>
     </section>
