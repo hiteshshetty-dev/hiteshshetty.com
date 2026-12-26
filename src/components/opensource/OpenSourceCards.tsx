@@ -26,7 +26,7 @@ function OpenSourceCard({ project }: { project: OpenSourceProject }) {
       target="_blank"
       rel="noopener noreferrer"
       data-testid={`open-source-${project.uuid}`}
-      className="group flex h-full flex-col rounded-2xl border border-brand-navy/10 bg-white p-6 text-brand-navy transition-[box-shadow,border-color] duration-300 hover:border-brand-amber hover:shadow-xl"
+      className="group flex h-full flex-col rounded-2xl border border-brand-navy/10 bg-white p-6 text-brand-navy transition-colors hover:border-brand-navy/40"
     >
       <div className="mb-5 flex items-start justify-between gap-3">
         {project.icon ? (

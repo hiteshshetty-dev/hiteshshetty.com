@@ -36,7 +36,7 @@ export default function Writing() {
               href={`/blogs/${post.slug}`}
               data-umami-event="Blog Click"
               data-umami-event-blog-title={post.title}
-              className={`group flex flex-col overflow-hidden rounded-2xl border border-brand-navy/10 bg-white transition-shadow duration-300 hover:border-brand-amber/50 hover:shadow-lg ${
+              className={`group flex flex-col overflow-hidden rounded-2xl border border-brand-navy/10 bg-white transition-colors hover:border-brand-navy/40 ${
                 // Two columns would leave the third card alone on its row.
                 index === 2 ? "md:max-lg:hidden" : ""
               }`}

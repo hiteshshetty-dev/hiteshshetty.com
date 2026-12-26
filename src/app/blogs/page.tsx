@@ -104,7 +104,7 @@ export default function BlogsPage() {
               <Link
                 key={blog.slug}
                 href={`/blogs/${blog.slug}`}
-                className="group block bg-white rounded-2xl overflow-hidden hover:shadow-xl transition-all duration-300 border border-brand-navy/10 hover:border-brand-amber/50 [will-change:transform,box-shadow]"
+                className="group block bg-white rounded-2xl overflow-hidden border border-brand-navy/10 transition-colors hover:border-brand-navy/40"
                 data-umami-event="Blog Click"
                 data-umami-event-blog-title={blog.title}
               >

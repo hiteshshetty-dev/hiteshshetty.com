@@ -17,7 +17,7 @@ export default function ProjectCard({
 }: ProjectCardProps) {
   return (
     <div
-      className="relative bg-white rounded-2xl border border-brand-navy/10 hover:shadow-lg transition-shadow duration-300 overflow-hidden flex flex-col h-full"
+      className="relative bg-white rounded-2xl border border-brand-navy/10 overflow-hidden flex flex-col h-full"
       data-testid={`project-card-${project.uuid}`}
     >
       <ProjectPreview

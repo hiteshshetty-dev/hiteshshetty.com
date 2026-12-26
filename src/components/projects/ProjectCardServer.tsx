@@ -18,7 +18,7 @@ export default function ProjectCardServer({
   return (
     <div
       data-testid={`project-card-${project.uuid}`}
-      className={`relative bg-white rounded-2xl border border-brand-navy/10 hover:shadow-lg transition-shadow duration-300 overflow-hidden group flex flex-col h-full ${
+      className={`relative bg-white rounded-2xl border border-brand-navy/10 hover:border-brand-navy/40 transition-colors overflow-hidden group flex flex-col h-full ${
         wide ? "lg:col-span-2" : ""
       }`}
     >
