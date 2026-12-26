@@ -14,19 +14,26 @@ test.describe("Homepage - Editable headline", () => {
   }) => {
     const headline = page.getByTestId("hero-headline-text");
     const button = page.getByTestId("hero-headline-edit");
+    const note = page.getByTestId("hero-headline-note");
     await expect(headline).toHaveText(ORIGINAL);
+    await expect(note).toBeHidden();
 
     await headline.click();
+    await expect(note).toContainText(
+      "What you're doing right now is what I build.",
+    );
     const field = page.getByRole("textbox", { name: "Headline" });
     await expect(field).toBeFocused();
     await field.fill("I was here");
     await button.click();
     await expect(field).toBeHidden();
     await expect(headline).toHaveText("I was here");
+    await expect(note).toBeVisible();
 
     await page.getByTestId("hero-headline-reset").click();
     await expect(headline).toHaveText(ORIGINAL);
     await expect(button).toHaveText("Edit this headline");
+    await expect(note).toBeHidden();
   });
 
   test("should work from the keyboard", async ({ page }) => {

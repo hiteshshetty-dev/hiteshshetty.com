@@ -117,7 +117,7 @@ export default function EditableHeadline({
           </span>
         </span>
       </h1>
-      <div className="-mx-2 flex flex-wrap items-center gap-x-3 sm:-mx-3">
+      <div className="-mx-2 flex flex-wrap items-center sm:-mx-3">
         <span className="flex">
           <button
             ref={button}
@@ -146,7 +146,15 @@ export default function EditableHeadline({
           )}
         </span>
         {(isEditing || isChanged) && (
-          <span className="text-sm">Only you can see your version.</span>
+          <p
+            className="px-2 py-1.5 sm:px-3 sm:text-sm"
+            data-testid="hero-headline-note"
+          >
+            <strong className="font-semibold">
+              What you&apos;re doing right now is what I build.
+            </strong>{" "}
+            Only you can see your version.
+          </p>
         )}
       </div>
     </div>
