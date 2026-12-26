@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { HiHome, HiRefresh } from "react-icons/hi";
 
 export default function ErrorPage({
   reset,
@@ -13,48 +12,29 @@ export default function ErrorPage({
     <main
       id="main-content"
       tabIndex={-1}
-      className="min-h-screen flex items-center justify-center bg-gradient-to-br from-brand-beige to-white"
+      className="min-h-[70vh] bg-brand-beige"
     >
-      <div className="text-center px-4 max-w-2xl">
-        <div className="mb-8">
-          <h1 className="text-7xl font-bold text-brand-navy font-sora mb-4">
-            Oops!
-          </h1>
-          <div className="w-24 h-1 bg-brand-rust mx-auto mb-8" />
-        </div>
-
-        <h2 className="text-3xl md:text-4xl font-bold text-brand-navy font-sora mb-4">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-28">
+        <h1 className="mb-4 text-4xl font-bold tracking-tight text-brand-navy md:text-6xl">
           Something went wrong
-        </h2>
-
-        <p className="text-lg text-brand-navy mb-8 max-w-md mx-auto">
-          An unexpected error occurred. Please try again or return to the
-          homepage.
+        </h1>
+        <p className="mb-8 max-w-xl text-lg text-brand-navy">
+          Try again, or go back to the home page.
         </p>
-
-        <div className="flex flex-wrap items-center justify-center gap-4">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
           <button
             type="button"
             onClick={reset}
-            className="inline-flex items-center gap-2 px-8 py-3 bg-brand-amber text-brand-charcoal font-medium rounded-lg hover:bg-brand-amber/90 transition-colors shadow-lg"
+            className="px-6 py-3 bg-brand-amber text-brand-charcoal font-medium rounded-lg hover:bg-brand-amber/90 transition-colors"
           >
-            <HiRefresh size={20} aria-hidden />
-            Try Again
+            Try again
           </button>
           <Link
             href="/"
-            className="inline-flex items-center gap-2 px-8 py-3 bg-brand-navy text-brand-beige font-medium rounded-lg hover:bg-brand-navy/90 transition-colors shadow-lg"
+            className="font-medium text-brand-navy underline underline-offset-4"
           >
-            <HiHome size={20} aria-hidden />
-            Go to Homepage
+            Home page
           </Link>
-        </div>
-
-        <div className="mt-12 flex justify-center gap-2">
-          <div className="w-2 h-2 rounded-full bg-brand-navy" />
-          <div className="w-2 h-2 rounded-full bg-brand-steel" />
-          <div className="w-2 h-2 rounded-full bg-brand-amber" />
-          <div className="w-2 h-2 rounded-full bg-brand-rust" />
         </div>
       </div>
     </main>
