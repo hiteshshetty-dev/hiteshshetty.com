@@ -238,8 +238,8 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
 
             <ProjectGallery key={project.uuid} project={project} />
             {project.diagram === "workflow" && (
-              <div className="mb-6 rounded-xl border border-brand-navy/10 bg-brand-beige p-4 text-brand-navy sm:p-6">
-                <WorkflowDiagram />
+              <div className="mb-8">
+                <WorkflowDiagram compact />
               </div>
             )}
 

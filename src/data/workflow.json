@@ -1,6 +1,6 @@
 {
   "title": "The AI workflow I built",
-  "description": "I designed and built it on Claude Code for a group of 11 engineers.",
+  "description": "I designed and built it on Claude Code for a group of 11 engineers, starting from a boilerplate by a small engineering group I was part of.",
   "start": "Requirements",
   "stages": ["Planning", "Architecture", "Coding", "Code review", "QA", "SRE"],
   "end": "Release-ready",

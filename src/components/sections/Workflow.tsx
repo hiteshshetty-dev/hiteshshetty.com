@@ -1,4 +1,4 @@
-import { HiCheck } from "react-icons/hi";
+import WorkflowDiagram from "@/components/projects/WorkflowDiagram";
 import SectionHeader from "@/components/ui/SectionHeader";
 import workflow from "@/data/workflow.json";
 
@@ -18,38 +18,7 @@ export default function Workflow() {
         />
 
         <div className="mb-10 md:mb-14">
-          <div className="mb-3 flex justify-between text-sm font-medium text-brand-steel-dark">
-            <span>{workflow.start}</span>
-            <span>{workflow.end}</span>
-          </div>
-          <ol className="grid grid-cols-2 gap-px overflow-hidden rounded-xl bg-brand-navy/15 sm:grid-cols-3 lg:grid-cols-6">
-            {workflow.stages.map((stage, index) => (
-              <li
-                key={stage}
-                className="flex items-center justify-between gap-2 bg-brand-beige px-3 py-4 text-sm sm:px-4 sm:text-base md:py-6"
-              >
-                <span className="font-semibold text-brand-navy">
-                  <span className="mr-1.5 text-xs sm:mr-2 sm:text-sm font-medium tabular-nums text-brand-steel-dark">
-                    {index + 1}
-                  </span>
-                  {stage}
-                </span>
-                <span className="grid size-6 shrink-0 place-items-center rounded-full bg-brand-amber text-brand-charcoal">
-                  <HiCheck size={16} aria-hidden />
-                  <span className="sr-only">, then human approval</span>
-                </span>
-              </li>
-            ))}
-          </ol>
-          <p
-            aria-hidden
-            className="mt-3 flex items-center gap-2 text-sm text-brand-navy"
-          >
-            <span className="grid size-5 place-items-center rounded-full bg-brand-amber text-brand-charcoal">
-              <HiCheck size={14} aria-hidden />
-            </span>
-            A person approves every stage
-          </p>
+          <WorkflowDiagram />
         </div>
 
         <dl className="grid gap-6 md:grid-cols-[1fr_2fr] md:gap-10">

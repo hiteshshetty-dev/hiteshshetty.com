@@ -22,8 +22,8 @@ export default function ProjectCard({
       data-testid={`project-card-${project.uuid}`}
     >
       {project.diagram === "workflow" && (
-        <div className="border-b border-brand-navy/10 bg-brand-beige p-5 text-brand-navy md:min-h-64 md:p-6">
-          <WorkflowDiagram />
+        <div className="flex flex-col justify-center border-b border-brand-navy/10 p-4 md:min-h-64 md:p-6">
+          <WorkflowDiagram compact />
         </div>
       )}
       <ProjectPreview
